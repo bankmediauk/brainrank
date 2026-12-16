@@ -23,7 +23,6 @@
   /* Acid lime strictly reserved for brand app icon, logo mark & streak counters */
   --lime: #C6FF3D;
   --lime-glow: rgba(198, 255, 61, 0.35);
-  --lime-ink: #080C01;
 
   /* Category colors */
   --c-space: #8B7BFF;
@@ -32,6 +31,10 @@
   --c-animals: #FF5E89;
   --c-geo: #3DA5FF;
   --c-random: #C054FF;
+
+  /* Active Hero Theme (Defaults to Tech) */
+  --hero-tc: var(--c-tech);
+  --next-tc: var(--c-space);
 
   /* Podium */
   --gold: #FFB454;
@@ -136,60 +139,46 @@ input, select { font: inherit; color: inherit; }
   background: rgba(255,255,255,.05); border: 1px solid var(--line);
 }
 
-/* ───────────────────────── DAILY ROUND CARD ───────────────────────── */
+/* ───────────────────────── DAILY ROUND CARD (MATCHING REFERENCE) ───────────────────────── */
 .hero {
   position: relative; overflow: hidden; padding: 22px; border-radius: var(--r-lg);
-  border: 1.5px solid var(--line);
-  background: linear-gradient(160deg, rgba(20,20,32,.95), rgba(9,9,14,.98));
-  box-shadow: 0 24px 50px -20px rgba(0,0,0,.7);
-  transition: border-color .3s ease, box-shadow .3s ease;
+  display: flex; flex-direction: column;
 }
 
-/* Active State */
+/* Active State: Rich atmospheric category glow, exactly like your reference image */
 .hero.active {
-  border-color: color-mix(in srgb, var(--hero-tc, var(--c-tech)) 45%, var(--line));
-  box-shadow: 0 32px 64px -28px color-mix(in srgb, var(--hero-tc, var(--c-tech)) 40%, transparent);
-}
-.hero.active::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--hero-tc, var(--c-tech)) 24%, transparent), transparent 60%);
+  border: 1.5px solid color-mix(in srgb, var(--hero-tc) 45%, rgba(255,255,255,0.08));
+  background:
+    radial-gradient(120% 90% at 90% 10%, color-mix(in srgb, var(--hero-tc) 28%, transparent), transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, var(--hero-tc) 18%, #10111A), #09090E);
+  box-shadow: 0 28px 60px -25px color-mix(in srgb, var(--hero-tc) 40%, transparent);
 }
 
-/* Recharging State (when completed) */
+/* Completed/Dormant State: Desaturated, warms up as countdown nears 8pm */
 .hero.dormant {
-  /* Border gradually warms up with upcoming theme color based on --charge-p */
-  border: 1px solid color-mix(in srgb, var(--next-tc, var(--c-space)) calc(var(--charge-p, 0.05) * 85%), rgba(255,255,255,0.06));
-  box-shadow: 0 24px 60px -25px color-mix(in srgb, var(--next-tc, var(--c-space)) calc(var(--charge-p, 0.05) * 55%), transparent);
-}
-.hero-charging-fill {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  height: calc(var(--charge-p, 0.05) * 100%);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--next-tc, var(--c-space)) 30%, transparent) 0%, color-mix(in srgb, var(--next-tc, var(--c-space)) 12%, transparent) 100%);
-  border-top: 2px solid color-mix(in srgb, var(--next-tc, var(--c-space)) calc(var(--charge-p, 0.05) * 90%), transparent);
-  pointer-events: none; z-index: 1; transition: height .8s ease;
-}
-.hero-charging-aura {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--next-tc, var(--c-space)) calc(var(--charge-p, 0.05) * 40%), transparent) 0%, transparent 75%);
+  border: 1.5px solid color-mix(in srgb, var(--next-tc) calc(var(--charge-p, 0.05) * 85%), rgba(255,255,255,0.06));
+  background: linear-gradient(160deg, rgba(16,16,24,0.96), rgba(9,9,14,0.98));
+  box-shadow: 0 24px 60px -25px color-mix(in srgb, var(--next-tc) calc(var(--charge-p, 0.05) * 55%), transparent);
 }
 
+/* Faint Watermark positioned at BOTTOM-RIGHT so it never overlaps the title */
 .hero-watermark {
-  position: absolute; right: 14px; top: 14px; width: 95px; height: 95px;
-  opacity: .07; color: var(--hero-tc, var(--c-tech)); pointer-events: none; z-index: 1;
+  position: absolute; right: 14px; bottom: 12px; width: 95px; height: 95px;
+  opacity: .08; color: var(--hero-tc); pointer-events: none; z-index: 1;
 }
-.hero.dormant .hero-watermark { display: none; }
+
 .hero > * { position: relative; z-index: 2; }
 
 .hero-kicker {
   font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--hero-tc, var(--c-tech)); margin-bottom: 6px;
+  color: color-mix(in srgb, var(--hero-tc) 90%, #FFFFFF); margin-bottom: 6px;
 }
 .hero-title {
   font-size: 34px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05;
   text-transform: uppercase; color: #FFFFFF; margin-bottom: 16px;
 }
 
-/* Week Strip with glowing disc */
+/* Week Strip with glowing category dots (no ticks) */
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 20px 0; }
 .day {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
@@ -201,37 +190,58 @@ input, select { font: inherit; color: inherit; }
   background: rgba(255,255,255,.04); border: 1px solid var(--line);
 }
 .day.done .day-box {
-  background: rgba(255,255,255,.08); border-color: var(--hero-tc, var(--lime));
+  background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08);
 }
 .day-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--hero-tc, var(--lime));
-  box-shadow: 0 0 10px var(--hero-tc, var(--lime));
+  background: var(--hero-tc);
+  box-shadow: 0 0 10px var(--hero-tc);
 }
 .day.today:not(.done) .day-box {
-  border-color: var(--hero-tc, var(--lime));
-  box-shadow: 0 0 14px -4px var(--hero-tc, var(--lime));
+  border-color: var(--hero-tc);
+  box-shadow: 0 0 14px -3px var(--hero-tc);
 }
 .day.today .day-lbl { color: var(--fg); font-weight: 900; }
 
-/* Centered Pill BEGIN Button */
+/* Crisp White Pill BEGIN Button (Exactly matching Reference Image 2) */
 .cta-begin {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; height: 54px; border-radius: 999px;
-  background: var(--hero-tc, var(--lime)); color: #080C01;
+  width: 100%; height: 52px; border-radius: 999px;
+  background: #FFFFFF; color: #080C01;
   font-size: 15px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 12px 30px -6px color-mix(in srgb, var(--hero-tc, var(--lime)) 50%, transparent);
+  box-shadow: 0 10px 25px -4px rgba(255,255,255,0.25);
   transition: transform .12s ease, filter .15s ease, box-shadow .15s ease;
 }
-.cta-begin:hover { filter: brightness(1.08); box-shadow: 0 16px 36px -4px color-mix(in srgb, var(--hero-tc, var(--lime)) 65%, transparent); }
+.cta-begin:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .cta-begin:active { transform: scale(.985); }
 .cta-begin svg { width: 19px; height: 19px; stroke-width: 2.8; transition: transform .18s; }
 .cta-begin:hover svg { transform: translateX(3px); }
 
-/* Dormant state score box */
-.dormant-box {
-  display: flex; flex-direction: column; gap: 14px;
+/* Daily Card Bottom Metadata Bar */
+.hero-footer-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted);
 }
+.ticker-played {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--fg-dim);
+}
+.ticker-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--hero-tc); box-shadow: 0 0 8px var(--hero-tc);
+}
+
+/* Dormant State Charge Fill & Elements (Only active when completed) */
+.hero-charging-fill {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: calc(var(--charge-p, 0.05) * 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--next-tc) 32%, transparent) 0%, color-mix(in srgb, var(--next-tc) 12%, transparent) 100%);
+  border-top: 2px solid color-mix(in srgb, var(--next-tc) calc(var(--charge-p, 0.05) * 90%), transparent);
+  pointer-events: none; z-index: 1; transition: height .8s ease; display: none;
+}
+.hero.dormant .hero-charging-fill { display: block; }
+
+.dormant-box { display: flex; flex-direction: column; gap: 14px; }
 .dormant-score-row {
   display: flex; align-items: baseline; justify-content: space-between;
   padding: 12px 16px; border-radius: var(--r-md);
@@ -248,14 +258,6 @@ input, select { font: inherit; color: inherit; }
 }
 .countdown-lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
 .countdown-time { font-family: var(--mono); font-size: 17px; font-weight: 800; color: #FFFFFF; }
-
-.hero-footer-hint {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
-  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted);
-}
-.tomorrow-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-dim); }
-.tomorrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--next-tc, var(--c-space)); box-shadow: 0 0 8px var(--next-tc); }
 
 /* ───────────────────────── SECTION HEADINGS ───────────────────────── */
 .sec-head {
@@ -363,56 +365,59 @@ input, select { font: inherit; color: inherit; }
   box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--c-space) 50%, transparent);
 }
 
-/* ───────────────────────── TOPIC CARDS (SMOOTH COLOR-TO-COLOR GRADIENTS) ───────────────────────── */
+/* ───────────────────────── TOPIC CARDS (DISTINCT PATTERNS & MATCHED ICONS) ───────────────────────── */
 .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
 .topic-card {
   position: relative; overflow: hidden; padding: 18px 16px; border-radius: var(--r-md);
   border: 1px solid rgba(255,255,255,.14); cursor: pointer;
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 12px;
   box-shadow: 0 12px 28px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
   transition: transform .14s ease, border-color .15s ease, filter .15s ease;
 }
-.topic-card:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.topic-card:hover { transform: translateY(-2px); filter: brightness(1.06); }
 .topic-card:active { transform: scale(.98); }
 
-/* Solid Color-to-Color Smooth Gradients */
+/* Distinct Gradients & Angles Across All 6 Topics */
 .topic-space {
-  background: linear-gradient(145deg, #18103A 0%, #4A2B99 100%);
+  background: radial-gradient(ellipse at 85% 15%, #4A2B99 0%, #18103A 65%, #0B071E 100%);
   --tc: var(--c-space);
 }
 .topic-food {
-  background: linear-gradient(145deg, #2E1408 0%, #8A3D0F 100%);
+  background: linear-gradient(40deg, #2A1206 0%, #7A330B 55%, #A84810 100%);
   --tc: var(--c-food);
 }
 .topic-tech {
-  background: linear-gradient(145deg, #08261D 0%, #0E684C 100%);
+  background: linear-gradient(195deg, #0E684C 0%, #08261D 60%, #04140F 100%);
   --tc: var(--c-tech);
 }
 .topic-animals {
-  background: linear-gradient(145deg, #2D0A17 0%, #841A3E 100%);
+  background: radial-gradient(circle at 15% 85%, #841A3E 0%, #2D0A17 65%, #14040A 100%);
   --tc: var(--c-animals);
 }
 .topic-geo {
-  background: linear-gradient(145deg, #091E38 0%, #12518E 100%);
+  background: linear-gradient(130deg, #12518E 0%, #092C50 50%, #041424 100%);
   --tc: var(--c-geo);
 }
 .topic-random {
-  background: linear-gradient(145deg, #220836 0%, #6E1B9E 100%);
+  background: linear-gradient(220deg, #7B1FA2 0%, #381A75 55%, #180933 100%);
   --tc: var(--c-random);
 }
 
 .topic-top { display: flex; align-items: center; justify-content: space-between; }
+
+/* Squircles & Icons Styled with Their Theme Color */
 .topic-icon-squircle {
-  width: 38px; height: 38px; border-radius: 11px;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
-  display: grid; place-items: center; color: #FFFFFF;
-  box-shadow: 0 4px 14px -4px rgba(0,0,0,.5);
+  width: 40px; height: 40px; border-radius: 12px;
+  background: color-mix(in srgb, var(--tc) 20%, rgba(255,255,255,0.06));
+  border: 1.5px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  display: grid; place-items: center; color: var(--tc);
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--tc) 65%, transparent);
 }
 .topic-icon-squircle svg { width: 20px; height: 20px; }
-.topic-arrow svg { width: 17px; height: 17px; color: rgba(255,255,255,.5); }
+.topic-arrow svg { width: 17px; height: 17px; color: color-mix(in srgb, var(--tc) 75%, transparent); }
 .topic-name { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -.01em; }
-.topic-acc { font-size: 12px; font-weight: 800; color: rgba(255,255,255,.85); }
+.topic-acc { font-size: 12px; font-weight: 800; color: color-mix(in srgb, var(--tc) 90%, #FFFFFF); }
 
 /* Command Center Stats */
 .command-center {
@@ -628,13 +633,12 @@ input, select { font: inherit; color: inherit; }
     </button>
   </section>
 
-  <!-- Today's Daily Round Card -->
+  <!-- TODAY'S DAILY ROUND CARD (Restored to Clean Design) -->
   <section class="hero active" id="dailyHero">
-    <!-- Charging Fill & Glow -->
+    <!-- Dormant Charging Fill (Only displays when completed) -->
     <div class="hero-charging-fill" id="chargeFill"></div>
-    <div class="hero-charging-aura" id="chargeAura"></div>
 
-    <!-- Category Watermark -->
+    <!-- Category Watermark (Anchored to Bottom-Right so it never clashes with title) -->
     <div class="hero-watermark" id="heroWatermark"></div>
 
     <!-- Active State Content -->
@@ -646,6 +650,13 @@ input, select { font: inherit; color: inherit; }
         <span>BEGIN</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
+      <div class="hero-footer-bar">
+        <span>Daily Reset · 8:00 PM UK</span>
+        <div class="ticker-played">
+          <span class="ticker-dot"></span>
+          <span id="tickerPlayedText">1,482 PLAYED TODAY</span>
+        </div>
+      </div>
     </div>
 
     <!-- Completed / Dormant State Content -->
@@ -660,10 +671,10 @@ input, select { font: inherit; color: inherit; }
           <span class="countdown-time" id="countdownTimer">00h 01m 12s</span>
         </div>
       </div>
-      <div class="hero-footer-hint">
+      <div class="hero-footer-bar">
         <span>Daily Reset · 8:00 PM UK</span>
-        <div class="tomorrow-pill">
-          <span class="tomorrow-dot"></span>
+        <div class="ticker-played">
+          <span class="ticker-dot" style="background:var(--next-tc);box-shadow:0 0 8px var(--next-tc);"></span>
           <span id="tomorrowCategoryLbl">TOMORROW: SPACE</span>
         </div>
       </div>
@@ -737,13 +748,13 @@ input, select { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <!-- SOLO TRAINING (Smooth Color-to-Color Gradients) -->
+  <!-- SOLO TRAINING (Distinct Patterns & Color-Matched Icons) -->
   <section>
     <div class="sec-head">
       <h2 class="sec-title">SOLO TRAINING</h2>
     </div>
     <div class="topic-grid">
-      <!-- Space -->
+      <!-- Space: Radial top-right glow -->
       <div class="topic-card topic-space" onclick="startPractice('space')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -756,7 +767,7 @@ input, select { font: inherit; color: inherit; }
           <div class="topic-acc" id="accSpace">84% Accuracy</div>
         </div>
       </div>
-      <!-- Food & Drink -->
+      <!-- Food & Drink: Diagonal flame sweep -->
       <div class="topic-card topic-food" onclick="startPractice('food')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -769,7 +780,7 @@ input, select { font: inherit; color: inherit; }
           <div class="topic-acc" id="accFood">76% Accuracy</div>
         </div>
       </div>
-      <!-- Tech -->
+      <!-- Tech: Vertical angular circuit gradient -->
       <div class="topic-card topic-tech" onclick="startPractice('tech')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -782,7 +793,7 @@ input, select { font: inherit; color: inherit; }
           <div class="topic-acc" id="accTech">91% Accuracy</div>
         </div>
       </div>
-      <!-- Animals -->
+      <!-- Animals: Deep center rose pulse -->
       <div class="topic-card topic-animals" onclick="startPractice('animals')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -795,7 +806,7 @@ input, select { font: inherit; color: inherit; }
           <div class="topic-acc" id="accAnimals">68% Accuracy</div>
         </div>
       </div>
-      <!-- Geography -->
+      <!-- Geography: Layered oceanic sweep -->
       <div class="topic-card topic-geo" onclick="startPractice('geo')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -808,7 +819,7 @@ input, select { font: inherit; color: inherit; }
           <div class="topic-acc" id="accGeo">73% Accuracy</div>
         </div>
       </div>
-      <!-- Random (Renamed from Wildcard) -->
+      <!-- Random: Dynamic multi-angled violet mesh -->
       <div class="topic-card topic-random" onclick="startPractice('random')">
         <div class="topic-top">
           <div class="topic-icon-squircle">
@@ -1028,11 +1039,7 @@ const QUESTIONS = {
   ],
   random: []
 };
-// Assemble Random Category
 QUESTIONS.random = [...QUESTIONS.space, ...QUESTIONS.food, ...QUESTIONS.tech, ...QUESTIONS.animals, ...QUESTIONS.geo];
-
-/* Daily Schedule & Category Rotation */
-const DAILY_SCHEDULE = ['tech', 'space', 'geo', 'food', 'animals', 'random'];
 
 /* ───────────────────────── APP STATE ───────────────────────── */
 const STATE = {
@@ -1045,7 +1052,6 @@ const STATE = {
   leagueName: localStorage.getItem('br_league_name') || 'London Creative Elite',
   leagueDuration: localStorage.getItem('br_league_duration') || '7 Days Sprint',
 
-  // Practice Stats
   stats: JSON.parse(localStorage.getItem('br_stats') || JSON.stringify({
     space: { c: 21, t: 25 },
     food: { c: 19, t: 25 },
@@ -1055,7 +1061,6 @@ const STATE = {
     random: { c: 20, t: 25 }
   })),
 
-  // PeerJS 1v1
   peer: null,
   conn: null,
   peerId: null
@@ -1089,7 +1094,6 @@ function init() {
   document.getElementById('btnOpenJoinLeague').onclick = openJoinLeague;
   document.getElementById('btnVersusAction').onclick = shareDuelLink;
 
-  // Live Countdown Ticker
   setInterval(updateLiveCountdown, 1000);
   updateLiveCountdown();
 }
@@ -1149,9 +1153,8 @@ function updateLiveCountdown() {
   const diffMs = reset - now;
   const totalDayMs = 24 * 60 * 60 * 1000;
 
-  // Charge Progress: As 8pm nears, charge approaches 1.0 (100% capacity)
+  // Charge Progress: Approaching 100% capacity right before 8pm
   const chargeProgress = Math.min(1, Math.max(0.04, 1 - (diffMs / totalDayMs)));
-
   document.documentElement.style.setProperty('--charge-p', chargeProgress.toFixed(4));
 
   const hours = String(Math.floor(diffMs / 3600000)).padStart(2, '0');
@@ -1479,8 +1482,7 @@ function handleAnswer(chosenIdx) {
   if (isCorrect) {
     AudioEngine.correct();
     quizState.correctCount++;
-    // HIGHER SCORING SCALE WITH SPEED BONUS
-    // Base 250 PTS + up to 250 PTS for fast answers (max 500 PTS per Question)
+    // Speed bonus: Base 250 PTS + up to 250 PTS for fast answers (max 500 PTS per Question)
     const speedBonus = Math.round((quizState.timerVal / 12) * 250);
     const qPts = 250 + speedBonus;
     quizState.score += qPts;
