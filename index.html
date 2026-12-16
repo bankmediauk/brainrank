@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- PeerJS for Real-Time 1v1 P2P Pairing -->
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
 <style>
 /* ───────────────────────── SYSTEM DESIGN TOKENS ───────────────────────── */
@@ -52,7 +54,7 @@ body {
   display: flex; justify-content: center;
   font-family: var(--font); color: var(--fg); background: var(--canvas);
   -webkit-font-smoothing: antialiased;
-  padding: env(safe-area-inset-top, 12px) 16px 36px 16px;
+  padding: env(safe-area-inset-top, 14px) 16px 44px 16px;
   user-select: none;
 }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -60,7 +62,7 @@ input { font: inherit; color: inherit; }
 
 /* Aurora ambient atmosphere */
 .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.aurora i { position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.55; will-change: transform; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; will-change: transform; }
 .aurora i:nth-child(1) { width: 90vmax; height: 90vmax; left: -30vmax; top: -40vmax; background: radial-gradient(circle, rgba(139, 123, 255, 0.28), transparent 60%); }
 .aurora i:nth-child(2) { width: 80vmax; height: 80vmax; right: -35vmax; top: 20vh; background: radial-gradient(circle, rgba(198, 255, 61, 0.10), transparent 60%); }
 .aurora i:nth-child(3) { width: 85vmax; height: 85vmax; left: -25vmax; bottom: -40vmax; background: radial-gradient(circle, rgba(255, 94, 137, 0.16), transparent 60%); }
@@ -78,398 +80,529 @@ input { font: inherit; color: inherit; }
 }
 
 /* ───────────────────────── BRAND HEADER ───────────────────────── */
-.topbar { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 6px 0; }
 .brand { display: flex; align-items: center; gap: 12px; }
 
 .app-icon {
   width: 44px; height: 44px; border-radius: 14px; position: relative;
   background: linear-gradient(145deg, #1C1D2B, #0B0C14);
-  border: 1.5px solid rgba(255,255,255,.14);
-  box-shadow: 0 10px 24px -6px rgba(0,0,0,.75), inset 0 1.5px 0 rgba(255,255,255,.25);
-  display: grid; place-items: center; overflow: hidden; flex: none;
+  border: 1.5px solid rgba(198, 255, 61, 0.35);
+  display: grid; place-items: center; color: var(--lime);
+  box-shadow: 0 10px 24px -6px var(--lime-glow);
 }
-.app-icon::before {
-  content: ""; position: absolute; inset: -50%;
-  background: conic-gradient(from 180deg at 50% 50%, var(--lime), transparent 50%, var(--lime));
-  opacity: .18; animation: rotateGlow 12s linear infinite;
-}
-@keyframes rotateGlow { to { transform: rotate(360deg); } }
-.app-icon svg { position: relative; z-index: 2; color: var(--lime); filter: drop-shadow(0 0 8px rgba(198,255,61,.6)); }
 
 .wordmark {
-  display: flex; align-items: baseline; gap: 6px;
-  font-size: 22px; font-weight: 900; letter-spacing: -.02em; color: #FFFFFF;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 22px; font-weight: 900; letter-spacing: -0.02em;
 }
-.wordmark .rank-part { display: inline-flex; align-items: center; color: #FFFFFF; }
-.wordmark .k-arrow { display: inline-flex; align-items: center; margin-left: 0.5px; }
-.wordmark .k-arrow svg { width: 17px; height: 21px; }
+.wordmark-brain { color: var(--fg); }
+.wordmark-rank {
+  display: inline-flex; align-items: center;
+  background: #141708; border: 1.2px solid rgba(198, 255, 61, 0.45);
+  border-radius: 9px; padding: 2px 8px 2px 9px;
+  color: var(--lime); font-size: 19px; font-weight: 900;
+  box-shadow: 0 4px 14px -3px rgba(198, 255, 61, 0.3);
+}
+.k-arrow-svg {
+  display: inline-block; vertical-align: middle; margin-left: 2px;
+}
 
 .sound-toggle {
   width: 40px; height: 40px; border-radius: 12px;
-  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
   display: grid; place-items: center; color: var(--fg-dim);
-  transition: all .15s ease;
+  transition: all 0.2s;
 }
-.sound-toggle:active { transform: scale(.95); }
-.sound-toggle.active { color: var(--fg); border-color: var(--line-light); }
+.sound-toggle.active { color: var(--lime); border-color: rgba(198, 255, 61, 0.3); }
 
-/* ───────────────────────── PROFILE STRIP (NO STREAK) ───────────────────────── */
+/* ───────────────────────── PROFILE BAR ───────────────────────── */
 .profile-card {
-  padding: 12px 16px; border-radius: var(--r-md);
   display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-radius: 20px;
 }
-.profile-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+.profile-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
 .profile-avatar {
-  width: 38px; height: 38px; border-radius: 12px;
-  background: linear-gradient(135deg, #1E2232, #10121C);
-  border: 1px solid var(--line-light);
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--lime), #7EFFAC);
+  color: var(--lime-ink); font-weight: 900; font-size: 20px;
   display: grid; place-items: center;
-  font-weight: 900; font-size: 16px; color: var(--fg);
-  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  box-shadow: 0 10px 22px -6px rgba(198, 255, 61, 0.45); flex: none;
 }
-.profile-info { display: flex; flex-direction: column; gap: 1px; flex: 1; }
+.profile-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.name-row { display: flex; align-items: center; gap: 8px; }
 .player-input {
-  background: none; border: 0; outline: none;
-  font-size: 15px; font-weight: 800; letter-spacing: .02em;
-  color: var(--fg); text-transform: uppercase; width: 100%;
+  background: transparent; border: 0; outline: none;
+  font-size: 18px; font-weight: 800; color: var(--fg);
+  padding: 0; width: 100%;
 }
+.edit-pen { color: var(--fg-muted); flex: none; }
 .player-city {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 11px; font-weight: 700; color: var(--fg-muted); letter-spacing: .04em;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 800; color: var(--fg-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
 }
 
-/* ───────────────────────── TODAY'S DAILY ROUND ───────────────────────── */
+/* ───────────────────────── DAILY HERO CARD ───────────────────────── */
 .hero {
-  position: relative; overflow: hidden; padding: 22px; border-radius: var(--r-lg);
-  border: 1.5px solid color-mix(in srgb, var(--hero-tc, var(--c-tech)) 45%, var(--line));
+  position: relative; overflow: hidden;
+  border-radius: var(--r-lg);
+  padding: 24px 22px 20px 22px;
   background:
-    linear-gradient(160deg, rgba(22,22,34,.96), rgba(10,10,16,.96)) padding-box,
-    linear-gradient(140deg, var(--hero-tc, var(--c-tech)), rgba(255,255,255,.08)) border-box;
-  box-shadow: 0 32px 64px -28px color-mix(in srgb, var(--hero-tc, var(--c-tech)) 40%, transparent);
+    linear-gradient(160deg, rgba(20, 20, 30, 0.95), rgba(11, 11, 18, 0.98)) padding-box,
+    linear-gradient(145deg, color-mix(in srgb, var(--hero-tc) 75%, transparent), rgba(255,255,255,0.12)) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 24px 50px -20px color-mix(in srgb, var(--hero-tc) 35%, rgba(0,0,0,0.8));
+  display: flex; flex-direction: column; gap: 16px;
+  transition: all 0.3s ease;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--hero-tc, var(--c-tech)) 24%, transparent), transparent 60%);
+  background: radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--hero-tc) 40%, transparent), transparent 65%);
 }
+
 .hero-watermark {
-  position: absolute; right: 12px; top: 12px; width: 95px; height: 95px;
-  opacity: .07; color: var(--hero-tc, var(--c-tech)); pointer-events: none; z-index: 1;
+  position: absolute; right: 10px; bottom: 12px;
+  width: 115px; height: 115px;
+  pointer-events: none; opacity: 0.085; color: var(--hero-tc);
+  z-index: 1;
 }
-.hero > * { position: relative; z-index: 2; }
+
+/* Charging background for dormant countdown state */
+.charge-bar-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden; opacity: 0.5;
+}
+.charge-bar-fill {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--next-tc) 35%, transparent), transparent);
+  transition: height 1s linear;
+}
 
 .hero-kicker {
-  font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--hero-tc, var(--c-tech)); margin-bottom: 6px;
+  position: relative; z-index: 2;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+  color: var(--fg-dim); text-transform: uppercase;
 }
 .hero-title {
-  font-size: 34px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05;
-  text-transform: uppercase; color: #FFFFFF; margin-bottom: 16px;
+  position: relative; z-index: 2;
+  font-size: 40px; font-weight: 900; line-height: 1;
+  letter-spacing: -0.02em; color: #FFFFFF;
 }
 
-/* Week Strip with clean glowing dots (NO TICKS) */
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 20px 0; }
+/* Week Strip: clean glowing dots, NO TICKS */
+.week {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+  margin-top: 4px;
+}
 .day {
-  display: flex; flex-direction: column; align-items: center; gap: 7px;
-  font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--fg-muted);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.day-lbl {
+  font-size: 11px; font-weight: 800; color: var(--fg-muted);
 }
 .day-box {
-  width: 100%; max-width: 40px; aspect-ratio: 1; border-radius: 12px;
-  display: grid; place-items: center; position: relative;
-  background: rgba(255,255,255,.04); border: 1px solid var(--line);
+  width: 100%; aspect-ratio: 1; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+  display: grid; place-items: center; transition: all 0.2s;
 }
-/* Solid clean glowing dot when done - NO TICKS */
-.day.done .day-box {
-  background: rgba(255,255,255,.08); border-color: var(--hero-tc, var(--lime));
+.day.today .day-box {
+  border-color: var(--hero-tc);
+  box-shadow: 0 0 14px -3px var(--hero-tc);
 }
 .day-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--hero-tc, var(--lime));
-  box-shadow: 0 0 10px var(--hero-tc, var(--lime));
+  background: var(--hero-tc);
+  box-shadow: 0 0 8px var(--hero-tc);
 }
-.day.today:not(.done) .day-box {
-  border-color: var(--hero-tc, var(--lime));
-  box-shadow: 0 0 14px -4px var(--hero-tc, var(--lime));
-}
-.day.today .day-lbl { color: var(--fg); font-weight: 900; }
 
-/* Sleek Centered Pill BEGIN Button */
+/* Centered Pill BEGIN Button */
 .cta-begin {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; height: 54px; border-radius: 999px;
-  background: var(--hero-tc, var(--lime)); color: #080C01;
-  font-size: 15px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 12px 30px -6px color-mix(in srgb, var(--hero-tc, var(--lime)) 50%, transparent);
-  transition: transform .12s ease, filter .15s ease, box-shadow .15s ease;
+  position: relative; z-index: 2;
+  width: 100%; padding: 14px 20px; border-radius: 999px;
+  background: #FFFFFF; color: #07070C;
+  font-size: 15px; font-weight: 900; letter-spacing: 0.06em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 14px 28px -8px rgba(255,255,255,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+  margin-top: 4px;
 }
-.cta-begin:hover { filter: brightness(1.08); box-shadow: 0 16px 36px -4px color-mix(in srgb, var(--hero-tc, var(--lime)) 65%, transparent); }
-.cta-begin:active { transform: scale(.985); }
-.cta-begin svg { width: 19px; height: 19px; stroke-width: 2.8; transition: transform .18s; }
-.cta-begin:hover svg { transform: translateX(3px); }
+.cta-begin:active { transform: scale(0.98); }
+.cta-begin svg { width: 17px; height: 17px; stroke-width: 2.5; }
 
-/* Dormant state charging bar */
-.charge-bar-bg { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: rgba(0,0,0,.35); overflow: hidden; }
-.charge-bar-fill {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 12%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--next-tc, var(--c-space)) 35%, transparent), color-mix(in srgb, var(--next-tc, var(--c-space)) 12%, transparent));
-  border-top: 1.5px solid color-mix(in srgb, var(--next-tc, var(--c-space)) 60%, transparent);
-  transition: height 1s ease;
-}
+/* Dormant state box */
 .countdown-box {
-  margin: 14px 0 18px; padding: 14px; border-radius: var(--r-md);
-  background: rgba(0,0,0,.45); border: 1px solid var(--line);
+  position: relative; z-index: 2;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 14px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.countdown-time { font-family: var(--mono); font-size: 16px; font-weight: 800; color: #FFFFFF; }
+.countdown-time {
+  font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--next-tc);
+}
 
 .hero-footer-hint {
+  position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
-  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted);
+  font-size: 11px; font-weight: 800; color: var(--fg-muted);
+  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px;
 }
-.tomorrow-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-dim); }
-.tomorrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--next-tc, var(--c-space)); box-shadow: 0 0 8px var(--next-tc); }
+.tomorrow-pill {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--fg-dim); font-size: 11px; font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.tomorrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--next-tc);
+  box-shadow: 0 0 6px var(--next-tc);
+}
 
 /* ───────────────────────── SECTION HEADINGS ───────────────────────── */
-.sec-head { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 2px; }
+/* Added extra top spacing so headings are never cramped */
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4px; margin-top: 32px; margin-bottom: 2px;
+}
 .sec-title {
-  font-size: 28px; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; color: #FFFFFF;
+  font-size: 24px; font-weight: 900; letter-spacing: -0.01em; color: #FFFFFF;
 }
-.live-indicator {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2CD598;
+.sec-badge {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+  padding: 4px 10px; border-radius: 20px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+  color: var(--fg-dim); text-transform: uppercase;
 }
-.live-indicator i {
-  width: 7px; height: 7px; border-radius: 50%; background: #2CD598;
-  box-shadow: 0 0 10px #2CD598; animation: pulseLive 2s infinite;
-}
-@keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
 
-/* ───────────────────────── LEAGUES LIST & ROWS ───────────────────────── */
-.league-card { padding: 18px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 14px; }
-.rows-list { display: flex; flex-direction: column; gap: 8px; }
+/* ───────────────────────── LEAGUES & STANDINGS ───────────────────────── */
+.league-card {
+  padding: 16px 16px 12px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.league-header-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.league-title {
+  font-size: 15px; font-weight: 800; color: var(--fg);
+}
+.league-live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 8px var(--lime);
+  display: inline-block; margin-right: 5px;
+}
+
+.rows-list { display: flex; flex-direction: column; gap: 6px; }
 
 .stand-row {
-  display: grid; grid-template-columns: 32px 36px 1fr auto auto; align-items: center; gap: 10px;
-  padding: 10px 12px; border-radius: var(--r-sm);
-  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.04);
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.03); border: 1px solid transparent;
+  transition: all 0.2s;
 }
-.stand-row.me { background: rgba(198, 255, 61, 0.06); border-color: rgba(198, 255, 61, 0.25); }
-
-.pos { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--fg-muted); }
+.stand-row.me {
+  background: rgba(198, 255, 61, 0.06);
+  border-color: rgba(198, 255, 61, 0.25);
+}
+.pos {
+  font-family: var(--mono); font-size: 14px; font-weight: 800;
+  width: 24px; color: var(--fg-muted); flex: none;
+}
 .pos.p1 { color: var(--gold); }
 .pos.p2 { color: var(--silver); }
 .pos.p3 { color: var(--bronze); }
 
 .row-av {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  font-weight: 900; font-size: 14px; color: #FFFFFF;
+  width: 32px; height: 32px; border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 900; color: #fff; flex: none;
 }
-.stand-row.me .row-av { background: var(--lime) !important; color: #080C01; }
-.row-name { font-size: 14px; font-weight: 800; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stand-row.me .row-name { color: #FFFFFF; }
-
+.row-name {
+  font-size: 14px; font-weight: 800; color: var(--fg);
+  flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .streak-pill {
-  display: inline-flex; align-items: center; gap: 4px;
   font-size: 11px; font-weight: 800; color: var(--amber-streak);
-  background: rgba(255, 180, 84, 0.12); padding: 3px 7px; border-radius: 999px;
-  border: 1px solid rgba(255, 180, 84, 0.22);
+  background: rgba(255, 180, 84, 0.12); border: 1px solid rgba(255, 180, 84, 0.25);
+  border-radius: 20px; padding: 2px 7px; flex: none;
 }
-.pts { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--fg); text-align: right; min-width: 62px; }
+.pts {
+  font-family: var(--mono); font-size: 14px; font-weight: 800;
+  color: var(--fg); flex: none;
+}
 
-.league-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-.btn-secondary {
-  height: 44px; border-radius: 14px;
-  background: rgba(255,255,255,.05); border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
-  transition: all .15s ease;
+.compare-divider {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 6px; color: var(--fg-muted); font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
 }
-.btn-secondary:hover { background: rgba(255,255,255,.09); border-color: var(--line-light); }
-.btn-secondary:active { transform: scale(.98); }
+.compare-divider::before, .compare-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
+}
 
 .btn-view-all {
-  width: 100%; height: 44px; border-radius: 14px;
-  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  width: 100%; padding: 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 800; color: var(--fg-dim);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all 0.2s; margin-top: 4px;
+}
+.btn-view-all:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+/* Action buttons below Friends League */
+.league-actions-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.btn-action-pill {
+  padding: 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 800; color: var(--fg);
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
-  transition: all .15s ease; margin-top: 4px;
+  transition: all 0.2s;
 }
-.btn-view-all:hover { background: rgba(255,255,255,.09); border-color: var(--line-light); }
+.btn-action-pill:active { transform: scale(0.98); }
+.btn-action-pill.primary {
+  background: rgba(198, 255, 61, 0.12);
+  border-color: rgba(198, 255, 61, 0.35);
+  color: var(--lime);
+}
 
-/* ───────────────────────── SOLO TRAINING (TOPIC CARDS) ───────────────────────── */
-.topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+/* ───────────────────────── 1V1 VERSUS CARD ───────────────────────── */
+.versus-card {
+  padding: 20px; border-radius: var(--r-lg);
+  background: linear-gradient(150deg, rgba(30, 24, 48, 0.88), rgba(16, 14, 26, 0.94));
+  border: 1px solid rgba(139, 123, 255, 0.3);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.versus-top {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.versus-badge {
+  font-size: 11px; font-weight: 800; color: #B5A8FF;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.versus-room {
+  font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--fg-dim);
+}
 
+.versus-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  padding: 4px 0;
+}
+.player-box {
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line);
+  border-radius: 16px; padding: 12px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.p-avatar {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: #252338; display: grid; place-items: center;
+  font-weight: 900; color: #fff;
+}
+.p-avatar.waiting { border: 1px dashed rgba(255,255,255,0.25); background: transparent; color: var(--fg-muted); }
+.vs-icon {
+  font-weight: 900; font-size: 16px; color: #B5A8FF;
+}
+
+.versus-status-pill {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 11px; font-weight: 800; color: var(--fg-dim);
+  background: rgba(0,0,0,0.3); border-radius: 999px; padding: 8px 12px;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 8px var(--lime);
+}
+
+.btn-versus {
+  width: 100%; padding: 14px; border-radius: 999px;
+  background: #8B7BFF; color: #FFFFFF;
+  font-size: 14px; font-weight: 900; letter-spacing: 0.05em;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 12px 24px -6px rgba(139, 123, 255, 0.45);
+  transition: transform 0.15s;
+}
+.btn-versus:active { transform: scale(0.98); }
+
+/* ───────────────────────── SOLO TRAINING ───────────────────────── */
+.topic-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
 .topic-card {
-  position: relative; overflow: hidden; padding: 18px 16px; border-radius: var(--r-md);
-  border: 1px solid rgba(255,255,255,.10); cursor: pointer;
-  display: flex; flex-direction: column; gap: 10px;
-  transition: transform .14s ease, border-color .15s ease, box-shadow .15s ease;
+  position: relative; overflow: hidden;
+  border-radius: var(--r-md); padding: 16px;
+  border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 110px; cursor: pointer; transition: transform 0.15s, border-color 0.2s;
 }
-.topic-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.22); }
-.topic-card:active { transform: scale(.98); }
+.topic-card:active { transform: scale(0.98); }
+.topic-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 
-/* Unique Rich Saturated Gradients for all 6 Topics */
-.topic-tech {
-  background: linear-gradient(145deg, rgba(44, 213, 152, 0.28) 0%, rgba(14, 18, 22, 0.95) 100%);
-  --tc: var(--c-tech);
-}
-.topic-space {
-  background: linear-gradient(145deg, rgba(139, 123, 255, 0.28) 0%, rgba(16, 14, 26, 0.95) 100%);
-  --tc: var(--c-space);
-}
-.topic-geo {
-  background: linear-gradient(145deg, rgba(61, 165, 255, 0.28) 0%, rgba(12, 16, 26, 0.95) 100%);
-  --tc: var(--c-geo);
-}
-.topic-food {
-  background: linear-gradient(145deg, rgba(255, 154, 77, 0.28) 0%, rgba(24, 16, 12, 0.95) 100%);
-  --tc: var(--c-food);
-}
-.topic-animals {
-  background: linear-gradient(145deg, rgba(255, 94, 137, 0.28) 0%, rgba(24, 12, 18, 0.95) 100%);
-  --tc: var(--c-animals);
-}
-.topic-wild {
-  background: linear-gradient(145deg, rgba(224, 86, 253, 0.28) 0%, rgba(22, 12, 26, 0.95) 100%);
-  --tc: var(--c-wild);
-}
-
-.topic-top { display: flex; align-items: center; justify-content: space-between; }
 .topic-icon-squircle {
-  width: 38px; height: 38px; border-radius: 11px;
-  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
-  display: grid; place-items: center; color: var(--tc);
-  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--tc) 60%, transparent);
+  width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
 }
-.topic-name { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -.01em; }
-.topic-acc { font-size: 12px; font-weight: 800; color: var(--tc); }
+.topic-acc { font-family: var(--mono); font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.85); }
+.topic-name { font-size: 16px; font-weight: 800; color: #FFFFFF; margin-top: 14px; }
 
-/* Command Center Stats Strip */
+/* Distinct jewel gradients */
+.topic-tech { background: linear-gradient(135deg, #134B36 0%, #0B251B 100%); border-color: rgba(44, 213, 152, 0.35); }
+.topic-space { background: linear-gradient(135deg, #2D235C 0%, #171233 100%); border-color: rgba(139, 123, 255, 0.35); }
+.topic-geo { background: linear-gradient(135deg, #113659 0%, #091C30 100%); border-color: rgba(61, 165, 255, 0.35); }
+.topic-food { background: linear-gradient(135deg, #593112 0%, #301A09 100%); border-color: rgba(255, 154, 77, 0.35); }
+.topic-animals { background: linear-gradient(135deg, #541728 0%, #2E0B15 100%); border-color: rgba(255, 94, 137, 0.35); }
+.topic-wild { background: linear-gradient(135deg, #4A1A54 0%, #270D2D 100%); border-color: rgba(224, 86, 253, 0.35); }
+
+/* Command Center Stats */
 .command-center {
-  padding: 16px 18px; border-radius: var(--r-md);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  padding: 14px 16px; border-radius: 18px; margin-top: 2px;
 }
-.cc-stat { display: flex; flex-direction: column; gap: 2px; }
-.cc-val { font-size: 18px; font-weight: 900; color: #FFFFFF; letter-spacing: -.02em; }
-.cc-lbl { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted); }
+.stat-box { display: flex; flex-direction: column; gap: 3px; }
+.stat-lbl { font-size: 10px; font-weight: 800; color: var(--fg-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.stat-val { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--fg); }
 
-/* ───────────────────────── FULL LEADERBOARD MODAL (TOP 100) ───────────────────────── */
+/* ───────────────────────── MODALS & OVERLAYS ───────────────────────── */
 .modal-overlay {
-  position: fixed; inset: 0; z-index: 50;
-  background: rgba(7, 7, 12, 0.88); backdrop-filter: blur(24px);
-  display: flex; justify-content: center; align-items: flex-end;
-  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  z-index: 100; display: none; align-items: center; justify-content: center;
+  padding: 20px;
 }
-.modal-overlay.open { opacity: 1; pointer-events: auto; }
-
-.modal-sheet {
-  width: 100%; max-width: 480px; max-height: 86vh;
-  background: #0E0F18; border: 1px solid var(--line-light);
-  border-radius: 28px 28px 0 0; display: flex; flex-direction: column;
-  box-shadow: 0 -20px 60px rgba(0,0,0,.8);
-  transform: translateY(100%); transition: transform .28s cubic-bezier(.16, 1, .3, 1);
-  overflow: hidden;
+.modal-overlay.open { display: flex; }
+.modal-card {
+  width: 100%; max-width: 440px; max-height: 85vh;
+  background: #11111B; border: 1px solid var(--line-light);
+  border-radius: var(--r-lg); display: flex; flex-direction: column;
+  box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9); overflow: hidden;
 }
-.modal-overlay.open .modal-sheet { transform: translateY(0); }
-
-.modal-header {
+.modal-head {
   padding: 18px 20px; border-bottom: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between;
 }
-.modal-title { font-size: 20px; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; color: #FFFFFF; }
-.modal-close {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,.08); border: 1px solid var(--line);
-  display: grid; place-items: center; color: var(--fg);
-}
-.modal-scroll {
-  padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-  -webkit-overflow-scrolling: touch;
-}
+.modal-title { font-size: 18px; font-weight: 900; color: #fff; }
+.modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
 
-/* ───────────────────────── QUIZ OVERLAY ───────────────────────── */
+/* Interactive Quiz Overlay */
 .quiz-overlay {
-  position: fixed; inset: 0; z-index: 60; background: var(--canvas);
-  display: flex; flex-direction: column; padding: env(safe-area-inset-top, 16px) 16px 24px 16px;
-  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  position: fixed; inset: 0; background: #07070C;
+  z-index: 200; display: none; flex-direction: column;
+  padding: env(safe-area-inset-top, 16px) 18px 28px 18px;
 }
-.quiz-overlay.open { opacity: 1; pointer-events: auto; }
-.quiz-wrap {
-  width: 100%; max-width: 480px; margin: 0 auto;
-  display: flex; flex-direction: column; gap: 20px; height: 100%;
+.quiz-overlay.open { display: flex; }
+.quiz-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 14px;
+}
+.quiz-cat-chip {
+  font-size: 11px; font-weight: 800; color: var(--tc, var(--lime));
+  background: rgba(255,255,255,0.06); padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--line); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.timer-bar {
+  width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+}
+.timer-fill {
+  height: 100%; width: 100%; background: var(--tc, var(--lime));
+  transform-origin: left; transition: transform 0.1s linear;
 }
 
-.quiz-top { display: flex; align-items: center; justify-content: space-between; }
-.quiz-chip {
-  padding: 6px 14px; border-radius: 999px;
-  background: rgba(255,255,255,.08); border: 1px solid var(--line);
-  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tc);
+.quiz-pips { display: flex; gap: 6px; margin-bottom: 18px; }
+.q-pip {
+  flex: 1; height: 4px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12); transition: background 0.2s;
 }
-.quiz-progress { display: flex; gap: 6px; align-items: center; }
-.q-pip { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); transition: background .2s; }
-.q-pip.active { background: var(--tc); }
+.q-pip.active { background: #fff; }
 .q-pip.ok { background: #2CD598; }
 .q-pip.no { background: #FF4D71; }
 
-.timer-track { width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
-.timer-fill {
-  height: 100%; width: 100%; background: var(--tc);
-  transform-origin: left; transform: scaleX(1);
-}
-
 .q-box {
-  padding: 24px; border-radius: var(--r-lg); min-height: 140px;
-  display: flex; flex-direction: column; justify-content: center;
+  padding: 24px 20px; border-radius: var(--r-lg);
+  min-height: 120px; display: flex; align-items: center;
+  margin-bottom: 18px;
 }
-.q-text { font-size: 22px; font-weight: 800; line-height: 1.35; color: #FFFFFF; }
+.q-text { font-size: 18px; font-weight: 800; line-height: 1.35; color: #fff; }
 
-.answers-grid { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.answers-grid { display: flex; flex-direction: column; gap: 10px; }
 .ans-btn {
-  display: flex; align-items: center; gap: 14px;
   padding: 16px 18px; border-radius: var(--r-md);
-  background: rgba(255,255,255,.04); border: 1px solid var(--line);
-  font-size: 16px; font-weight: 700; color: var(--fg); text-align: left;
-  transition: all .15s ease;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px;
+  font-size: 15px; font-weight: 700; color: var(--fg);
+  text-align: left; transition: all 0.15s;
 }
-.ans-btn:hover { background: rgba(255,255,255,.08); border-color: var(--line-light); }
-.ans-btn:active { transform: scale(.985); }
+.ans-btn:active { transform: scale(0.99); }
 .ans-badge {
-  width: 28px; height: 28px; border-radius: 8px; flex: none;
-  background: rgba(255,255,255,.06); border: 1px solid var(--line);
-  display: grid; place-items: center; font-size: 12px; font-weight: 900; color: var(--fg-dim);
+  width: 26px; height: 26px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06); display: grid; place-items: center;
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--fg-dim); flex: none;
 }
-.ans-btn.correct { background: rgba(44, 213, 152, 0.22); border-color: #2CD598; color: #FFFFFF; }
+.ans-btn.correct { background: rgba(44, 213, 152, 0.2); border-color: #2CD598; color: #fff; }
 .ans-btn.correct .ans-badge { background: #2CD598; color: #080C01; }
-.ans-btn.wrong { background: rgba(255, 77, 113, 0.22); border-color: #FF4D71; color: #FFFFFF; }
-.ans-btn.wrong .ans-badge { background: #FF4D71; color: #FFFFFF; }
+.ans-btn.wrong { background: rgba(255, 77, 113, 0.2); border-color: #FF4D71; color: #fff; }
+.ans-btn.wrong .ans-badge { background: #FF4D71; color: #fff; }
 
-/* Results Modal */
+/* Solo Stats Pop Up Card */
 .results-card {
-  padding: 32px 24px; border-radius: var(--r-lg); text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 16px; margin: auto 0;
+  padding: 28px 22px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  margin-top: 20px;
 }
-.res-score { font-size: 56px; font-weight: 900; color: #FFFFFF; letter-spacing: -.03em; }
-.res-title { font-size: 20px; font-weight: 800; color: var(--tc); text-transform: uppercase; }
+.res-title { font-size: 24px; font-weight: 900; color: #fff; }
+.res-score { font-family: var(--mono); font-size: 46px; font-weight: 900; color: var(--tc, var(--lime)); }
+.res-acc-pill {
+  font-size: 12px; font-weight: 800; color: var(--amber-streak);
+  background: rgba(255, 180, 84, 0.12); border: 1px solid rgba(255, 180, 84, 0.3);
+  padding: 4px 12px; border-radius: 999px;
+}
+.res-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+/* 1V1 Roundup Modal */
+.roundup-overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(18px); z-index: 300; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.roundup-overlay.open { display: flex; }
+.roundup-card {
+  width: 100%; max-width: 400px;
+  background: #12101E; border: 1px solid rgba(139, 123, 255, 0.35);
+  border-radius: var(--r-lg); padding: 28px 22px;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.roundup-scores {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 12px; padding: 12px 0;
+}
+.r-player { display: flex; flex-direction: column; gap: 4px; }
+.r-name { font-size: 13px; font-weight: 800; color: var(--fg-dim); }
+.r-pts { font-family: var(--mono); font-size: 32px; font-weight: 900; color: #fff; }
+.r-vs { font-size: 14px; font-weight: 900; color: #8B7BFF; }
 
 /* Toast */
 .toast {
-  position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 100;
-  padding: 12px 22px; border-radius: 999px;
-  background: #FFFFFF; color: #080C01; font-size: 13px; font-weight: 800;
-  box-shadow: 0 10px 30px rgba(0,0,0,.9); pointer-events: none;
-  opacity: 0; transition: opacity .2s, transform .2s;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: #1D1E2C; border: 1px solid var(--line-light);
+  color: #fff; font-size: 13px; font-weight: 800;
+  padding: 10px 18px; border-radius: 999px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.8);
+  pointer-events: none; opacity: 0; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 500;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 4px); }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 </style>
 </head>
-
 <body>
-<div class="aurora"><i></i><i></i><i></i></div>
-<div class="toast" id="toastBox">Link copied to clipboard!</div>
 
-<div class="app">
+<div class="aurora" aria-hidden="true">
+  <i></i><i></i><i></i>
+</div>
 
-  <!-- ── 1. BRAND & WORDMARK ── -->
+<div class="app" id="viewHome">
+
+  <!-- ── 1. BRAND HEADER ── -->
   <header class="topbar">
     <div class="brand">
       <div class="app-icon">
@@ -480,14 +613,15 @@ input { font: inherit; color: inherit; }
         </svg>
       </div>
       <div class="wordmark">
-        <span>BRAIN</span>
-        <span class="rank-part">
-          <span>RAN</span>
-          <span class="k-arrow">
-            <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 3v16M4 11l10-8M4 11l10 8M10 3h4v4"/>
-            </svg>
-          </span>
+        <span class="wordmark-brain">BRAIN</span>
+        <span class="wordmark-rank">
+          RAN
+          <svg class="k-arrow-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="4" x2="4" y2="20"/>
+            <line x1="4" y1="12" x2="16" y2="20"/>
+            <line x1="4" y1="12" x2="20" y2="4"/>
+            <polyline points="12 4 20 4 20 12"/>
+          </svg>
         </span>
       </div>
     </div>
@@ -500,23 +634,25 @@ input { font: inherit; color: inherit; }
     </button>
   </header>
 
-  <!-- ── 2. PROFILE STRIP (NO STREAK) ── -->
+  <!-- ── 2. PLAYER PROFILE CARD ── -->
   <section class="profile-card glass">
     <div class="profile-left">
       <div class="profile-avatar" id="avatarLetter">P</div>
       <div class="profile-info">
-        <input type="text" class="player-input" id="playerName" value="PLAYER" maxlength="12" spellcheck="false" />
+        <div class="name-row">
+          <input type="text" class="player-input" id="playerName" value="PLAYER" maxlength="12" spellcheck="false" />
+          <svg class="edit-pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>
+        </div>
         <span class="player-city">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20"/></svg>
-          London
+          London · Ranked
         </span>
       </div>
     </div>
   </section>
 
-  <!-- ── 3. TODAY'S DAILY ROUND ── -->
+  <!-- ── 3. TODAY'S DAILY ROUND (HERO) ── -->
   <section class="hero" id="heroCard">
-    <!-- Unmistakable Category Watermark -->
     <div class="hero-watermark" id="heroWatermark"></div>
 
     <div class="charge-bar-bg" id="chargeBg" hidden>
@@ -563,31 +699,44 @@ input { font: inherit; color: inherit; }
   <!-- ── 4. FRIENDS LEAGUE ── -->
   <section class="sec-head">
     <h2 class="sec-title">FRIENDS LEAGUE</h2>
-    <span class="live-indicator"><i></i>4 online</span>
+    <span class="sec-badge"><i class="league-live-dot"></i>4 LIVE</span>
   </section>
 
   <section class="league-card glass">
+    <div class="league-header-row">
+      <span class="league-title">London Creative Elite · Div 1</span>
+      <span style="font-size: 11px; font-weight: 800; color: var(--fg-muted);">14 DAYS LEFT</span>
+    </div>
+
     <div class="rows-list" id="friendsRows"></div>
 
-    <div class="league-actions">
-      <button class="btn-secondary" id="btnInviteFriends">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-        <span>Invite Friends</span>
+    <div class="league-actions-row">
+      <button class="btn-action-pill primary" id="btnCreateLeagueModal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Create League</span>
       </button>
-      <button class="btn-secondary" id="btnJoinLeague">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        <span>Join League</span>
+      <button class="btn-action-pill" id="btnInviteFriends">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Invite Friends</span>
       </button>
     </div>
   </section>
 
-  <!-- ── 5. CITY WIDE LEAGUE (LONDON) ── -->
+  <!-- ── 5. CITY LEAGUE (TOP 3 + YOU) ── -->
   <section class="sec-head">
     <h2 class="sec-title">LONDON LEAGUE</h2>
+    <span class="sec-badge">CITY WIDE</span>
   </section>
 
   <section class="league-card glass">
-    <div class="rows-list" id="cityPreviewRows"></div>
+    <!-- Top 3 podium leaders -->
+    <div class="rows-list" id="cityTop3Rows"></div>
+
+    <!-- Divider comparing you -->
+    <div class="compare-divider">YOUR POSITION</div>
+
+    <!-- You pinned row -->
+    <div class="rows-list" id="cityYouRow"></div>
 
     <button class="btn-view-all" id="btnOpenCityModal">
       <span>View All 100 Players</span>
@@ -595,9 +744,45 @@ input { font: inherit; color: inherit; }
     </button>
   </section>
 
-  <!-- ── 6. SOLO TRAINING (6 UNIQUE TOPIC CARDS) ── -->
+  <!-- ── 6. 1V1 VERSUS (REAL-TIME DUEL) ── -->
+  <section class="sec-head">
+    <h2 class="sec-title">1V1 VERSUS</h2>
+    <span class="sec-badge">P2P PAIRING</span>
+  </section>
+
+  <section class="versus-card">
+    <div class="versus-top">
+      <span class="versus-badge">HEAD-TO-HEAD DUEL</span>
+      <span class="versus-room" id="versusRoom">ROOM: RANK-8492</span>
+    </div>
+
+    <div class="versus-grid">
+      <div class="player-box">
+        <div class="p-avatar" id="versusMeAvatar">P</div>
+        <span style="font-size: 13px; font-weight: 800;" id="versusMeName">PLAYER</span>
+      </div>
+      <div class="vs-icon">VS</div>
+      <div class="player-box">
+        <div class="p-avatar waiting" id="opponentAvatar">?</div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--fg-muted);" id="opponentName">INVITE MATE</span>
+      </div>
+    </div>
+
+    <div class="versus-status-pill">
+      <div class="live-dot"></div>
+      <span id="versusPillText">SEND LINK TO A FRIEND TO DUEL</span>
+    </div>
+
+    <button class="btn-versus" id="btnStartVersus">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span id="btnVersusText">COPY 1V1 DUEL LINK</span>
+    </button>
+  </section>
+
+  <!-- ── 7. SOLO TRAINING ── -->
   <section class="sec-head">
     <h2 class="sec-title">SOLO TRAINING</h2>
+    <span class="sec-badge">PRACTICE</span>
   </section>
 
   <div class="topic-grid">
@@ -605,6 +790,7 @@ input { font: inherit; color: inherit; }
     <div class="topic-card topic-tech" onclick="startPractice('tech')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
+          <!-- Silicon Chip SVG -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
         </div>
         <span class="topic-acc">82%</span>
@@ -616,9 +802,10 @@ input { font: inherit; color: inherit; }
     <div class="topic-card topic-space" onclick="startPractice('space')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="6"/></svg>
+          <!-- Saturn Orbit SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="5"/></svg>
         </div>
-        <span class="topic-acc">74%</span>
+        <span class="topic-acc">76%</span>
       </div>
       <div class="topic-name">Space</div>
     </div>
@@ -627,9 +814,10 @@ input { font: inherit; color: inherit; }
     <div class="topic-card topic-geo" onclick="startPractice('geo')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <!-- Globe Meridians SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
         </div>
-        <span class="topic-acc">68%</span>
+        <span class="topic-acc">69%</span>
       </div>
       <div class="topic-name">Geography</div>
     </div>
@@ -638,26 +826,22 @@ input { font: inherit; color: inherit; }
     <div class="topic-card topic-food" onclick="startPractice('food')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 15v6M5 3h14l-2 8a5 5 0 0 1-10 0L5 3z"/><path d="M16 2l2 4"/></svg>
+          <!-- Stemmed Coupe SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 15v6M5 4h14l-2 7a5 5 0 0 1-10 0L5 4z"/></svg>
         </div>
-        <span class="topic-acc">79%</span>
+        <span class="topic-acc">91%</span>
       </div>
       <div class="topic-name">Food & Drink</div>
     </div>
 
-    <!-- 5. Animals (Clean Unmistakable Paw Print SVG) -->
+    <!-- 5. Animals -->
     <div class="topic-card topic-animals" onclick="startPractice('animals')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <ellipse cx="12" cy="15.5" rx="4.2" ry="3.2"/>
-            <ellipse cx="7.2" cy="10" rx="1.8" ry="2.4" transform="rotate(-15 7.2 10)"/>
-            <ellipse cx="10.5" cy="7.8" rx="1.8" ry="2.4" transform="rotate(-5 10.5 7.8)"/>
-            <ellipse cx="13.5" cy="7.8" rx="1.8" ry="2.4" transform="rotate(5 13.5 7.8)"/>
-            <ellipse cx="16.8" cy="10" rx="1.8" ry="2.4" transform="rotate(15 16.8 10)"/>
-          </svg>
+          <!-- Paw Print SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4"/><ellipse cx="7" cy="9" rx="2" ry="2.5"/><ellipse cx="10.5" cy="6.5" rx="2" ry="2.5"/><ellipse cx="13.5" cy="6.5" rx="2" ry="2.5"/><ellipse cx="17" cy="9" rx="2" ry="2.5"/></svg>
         </div>
-        <span class="topic-acc">71%</span>
+        <span class="topic-acc">85%</span>
       </div>
       <div class="topic-name">Animals</div>
     </div>
@@ -666,86 +850,147 @@ input { font: inherit; color: inherit; }
     <div class="topic-card topic-wild" onclick="startPractice('wild')">
       <div class="topic-top">
         <div class="topic-icon-squircle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <!-- Crossed Vectors SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20L20 4M14 4h6v6M4 4l16 16M14 20h6v-6"/></svg>
         </div>
-        <span class="topic-acc">85%</span>
+        <span class="topic-acc">74%</span>
       </div>
       <div class="topic-name">Mix & Duel</div>
     </div>
   </div>
 
   <!-- Command Center Stats Strip -->
-  <div class="command-center glass">
-    <div class="cc-stat">
-      <span class="cc-val" id="statAccuracy">77.8%</span>
-      <span class="cc-lbl">Accuracy</span>
+  <section class="command-center glass">
+    <div class="stat-box">
+      <span class="stat-lbl">World Rank</span>
+      <span class="stat-val">#1,420</span>
     </div>
-    <div class="cc-stat">
-      <span class="cc-val" id="statBestCat" style="color:var(--c-tech)">Tech</span>
-      <span class="cc-lbl">Best Topic</span>
+    <div class="stat-box">
+      <span class="stat-lbl">Accuracy</span>
+      <span class="stat-val" style="color:var(--lime);">78.2%</span>
     </div>
-    <div class="cc-stat">
-      <span class="cc-val" id="statWorldRank">#1,420</span>
-      <span class="cc-lbl">World Rank</span>
+    <div class="stat-box">
+      <span class="stat-lbl">Best Field</span>
+      <span class="stat-val" style="color:var(--c-food);">Food 91%</span>
     </div>
-  </div>
+  </section>
 
 </div>
 
-<!-- ── FULL 100 PLAYERS MODAL ── -->
+<!-- ── CITY TOP 100 PLAYERS MODAL ── -->
 <div class="modal-overlay" id="cityModal">
-  <div class="modal-sheet">
-    <div class="modal-header">
+  <div class="modal-card">
+    <div class="modal-head">
       <span class="modal-title">London Top 100</span>
-      <button class="modal-close" id="btnCloseCityModal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <button id="btnCloseCityModal" style="color:var(--fg-dim);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="modal-scroll" id="cityAll100Rows"></div>
+    <div class="modal-body" id="cityAll100Rows"></div>
+  </div>
+</div>
+
+<!-- ── CREATE LEAGUE MODAL ── -->
+<div class="modal-overlay" id="createLeagueModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span class="modal-title">Create a Friends League</span>
+      <button id="btnCloseCreateModal" style="color:var(--fg-dim);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label style="font-size:12px; font-weight:800; color:var(--fg-muted);">LEAGUE NAME</label>
+      <input type="text" id="newLeagueName" placeholder="e.g. Design Team Cup" style="background:rgba(255,255,255,0.05); border:1px solid var(--line); border-radius:12px; padding:12px; color:#fff;" />
+
+      <label style="font-size:12px; font-weight:800; color:var(--fg-muted); margin-top:8px;">DURATION</label>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+        <button class="btn-action-pill primary" style="padding:10px;">7 Days</button>
+        <button class="btn-action-pill" style="padding:10px;">14 Days</button>
+        <button class="btn-action-pill" style="padding:10px;">30 Days</button>
+      </div>
+
+      <button class="cta-begin" id="btnSubmitCreateLeague" style="margin-top:14px;">
+        <span>LAUNCH LEAGUE</span>
+      </button>
+    </div>
   </div>
 </div>
 
 <!-- ── INTERACTIVE QUIZ OVERLAY ── -->
 <div class="quiz-overlay" id="quizOverlay">
-  <div class="quiz-wrap">
-    <div class="quiz-top">
-      <span class="quiz-chip" id="quizCatChip">TECH</span>
-      <div class="quiz-progress" id="quizPips"></div>
-      <button class="modal-close" id="btnQuitQuiz">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
+  <div class="quiz-top">
+    <span class="quiz-cat-chip" id="quizCatChip">TECH</span>
+    <button id="btnQuitQuiz" style="color:var(--fg-dim);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
 
-    <div class="timer-track">
-      <div class="timer-fill" id="timerFill"></div>
-    </div>
+  <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+  <div class="quiz-pips" id="quizPips"></div>
 
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
     <div class="q-box glass" id="qCard">
       <div class="q-text" id="qPrompt">Loading...</div>
     </div>
 
     <div class="answers-grid" id="ansList"></div>
 
+    <!-- SOLO STATS POP UP -->
     <div class="results-card glass" id="resCard" hidden>
       <div class="res-title" id="resTitle">ROUND COMPLETED</div>
-      <div class="res-score" id="resScore">6/7</div>
-      <button class="cta-begin" id="btnReturnHome">
-        <span>RETURN TO HOME</span>
-      </button>
+      <div class="res-score" id="resScore">4/5</div>
+      <div class="res-acc-pill" id="resAccPill">80% ACCURACY</div>
+
+      <div class="res-actions">
+        <button class="cta-begin" id="btnPlayAgainSolo">
+          <span>PLAY AGAIN</span>
+        </button>
+        <button class="btn-action-pill" id="btnReturnHome">
+          <span>RETURN TO HOME</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
+
+<!-- ── 1V1 GAME ROUNDUP MODAL ── -->
+<div class="roundup-overlay" id="roundupModal">
+  <div class="roundup-card">
+    <div style="font-size:36px;" id="roundupIcon">🏆</div>
+    <div style="font-size:22px; font-weight:900; color:#fff;" id="roundupTitle">YOU WON!</div>
+
+    <div class="roundup-scores">
+      <div class="r-player">
+        <span class="r-name" id="rMeName">PLAYER</span>
+        <span class="r-pts" id="rMePts">4</span>
+      </div>
+      <div class="r-vs">VS</div>
+      <div class="r-player">
+        <span class="r-name" id="rOppName">MATE</span>
+        <span class="r-pts" id="rOppPts">2</span>
+      </div>
+    </div>
+
+    <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
+      <button class="cta-begin" id="btnPlayAgainDuel"><span>PLAY AGAIN</span></button>
+      <button class="btn-action-pill" id="btnRoundupClose"><span>RETURN HOME</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
 
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 
-/* ───────────── TOPIC CONFIGURATIONS (WATERMARKS & COLORS) ───────────── */
+/* ───────────── TOPIC CONFIGURATIONS (WATERMARKS & ICONS) ───────────── */
 const TOPIC_CONFIG = {
   tech: {
     name: 'Tech',
     color: 'var(--c-tech)',
-    // Clean microchip processor with pin bus
+    // Clean silicon microchip with pin bus
     watermark: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="22" y="22" width="56" height="56" rx="10"/><rect x="38" y="38" width="24" height="24" rx="4"/><path d="M35 12v10M50 12v10M65 12v10M35 78v10M50 78v10M65 78v10M12 35h10M12 50h10M12 65h10M78 35h10M78 50h10M78 65h10"/></svg>`
   },
   space: {
@@ -757,125 +1002,151 @@ const TOPIC_CONFIG = {
   geo: {
     name: 'Geography',
     color: 'var(--c-geo)',
-    // Globe latitude/longitude contours
+    // Globe with latitude and longitude contours
     watermark: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="50" cy="50" r="40"/><path d="M10 50h80M50 10a40 40 0 0 1 0 80M50 10a40 40 0 0 0 0 80"/></svg>`
   },
   food: {
     name: 'Food & Drink',
     color: 'var(--c-food)',
-    // Classic cocktail coupe with lemon garnish
+    // Classic stemmed cocktail coupe with lemon twist
     watermark: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M30 82h40M50 58v24M22 24h56l-8 26a20 20 0 0 1-40 0L22 24z"/><path d="M66 16l8 14"/></svg>`
   },
   animals: {
     name: 'Animals',
     color: 'var(--c-animals)',
-    // Distinct, unmistakable Paw Print SVG
+    // Crisp, unmistakable paw print SVG
     watermark: `<svg viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="65" rx="20" ry="15"/><ellipse cx="28" cy="38" rx="8" ry="11" transform="rotate(-15 28 38)"/><ellipse cx="43" cy="28" rx="8" ry="11" transform="rotate(-5 43 28)"/><ellipse cx="57" cy="28" rx="8" ry="11" transform="rotate(5 57 28)"/><ellipse cx="72" cy="38" rx="8" ry="11" transform="rotate(15 72 38)"/></svg>`
   },
   wild: {
     name: 'Mix & Duel',
     color: 'var(--c-wild)',
-    // Crossed vectors / shuffle
+    // Crossed duel speed vectors
     watermark: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 80L80 20M60 20h20v20M20 20l60 60M60 80h20V60"/></svg>`
   }
 };
 
-const DAILY_SCHEDULE = ['tech', 'space', 'geo', 'food', 'animals', 'tech', 'space'];
+/* ───────────── ROTATING DAILY SCHEDULE ───────────── */
+const DAILY_SCHEDULE = ['tech', 'space', 'geo', 'food', 'animals', 'tech', 'wild'];
 
-/* ───────────── QUESTIONS BANK (VARIED FORMATS, NO TRIVIAL SINGLE WORDS) ───────────── */
+/* ───────────── MASTER QUESTION BANK ───────────── */
 const QUESTIONS = {
   tech: [
-    { q: "Which came first in technology?", options: ["Nintendo founded (1889)", "Eiffel Tower completed (1889)"], ans: 1 },
-    { q: "Who sent the very first ARPANET email in 1971?", options: ["Ray Tomlinson", "Vint Cerf", "Tim Berners-Lee", "Alan Kay"], ans: 0 },
-    { q: "What was Google's original search engine code name in 1996?", options: ["BackRub", "PageCrawler", "WebMatrix"], ans: 0 },
-    { q: "Which language was originally named 'Oak' before release?", options: ["Java", "Python", "Ruby", "C++"], ans: 0 },
-    { q: "In what year did Steve Jobs unveil the first original iPhone?", options: ["2007", "2005", "2008"], ans: 0 },
-    { q: "What did the first computer bug in 1947 physically consist of?", options: ["A trapped moth", "A loose copper wire", "A blown vacuum tube"], ans: 0 },
-    { q: "Which company created the very first commercial computer mouse?", options: ["Xerox PARC", "Apple", "IBM", "Microsoft"], ans: 0 }
+    { q: 'In 1994, what was the first ever item purchased securely on the web?', options: ['A Sting CD', 'A Pepperoni Pizza', 'A Book from Amazon', 'A Bag of Coffee'], ans: 0 },
+    { q: 'Before choosing "Google", what was Larry and Sergey’s search engine called?', options: ['WebCrawler', 'BackRub', 'PageRank One', 'IndexFlow'], ans: 1 },
+    { q: 'Which year was the original iPhone released to the public?', options: ['2005', '2006', '2007', '2008'], ans: 2 },
+    { q: 'What does the "HTTP" stand for in web URLs?', options: ['HyperText Transfer Protocol', 'High Transmission Text Protocol', 'HyperText Technical Process', 'Hyper Transfer Terminal Packet'], ans: 0 },
+    { q: 'What was Amazon original business name before Jeff Bezos changed it?', options: ['Relentless', 'Cadabra', 'BookDepot', 'EarthStore'], ans: 1 },
+    { q: 'Which computer pioneer cracked the Enigma cipher during WWII?', options: ['Ada Lovelace', 'Alan Turing', 'John von Neumann', 'Claude Shannon'], ans: 1 },
+    { q: 'What was the very first video uploaded to YouTube called?', options: ['Hello World', 'Me at the zoo', 'First Test 001', 'Guitar Jam'], ans: 1 }
   ],
   space: [
-    { q: "Which planet rotates clockwise (retrograde) compared to most others?", options: ["Venus", "Mars", "Jupiter"], ans: 0 },
-    { q: "Which occurred first in the space race?", options: ["Sputnik 1 Orbit (1957)", "NASA Founded (1958)"], ans: 0 },
-    { q: "Olympus Mons, the solar system's largest volcano, is located on which planet?", options: ["Mars", "Venus", "Mercury"], ans: 0 },
-    { q: "How long does sunlight approximately take to reach Earth?", options: ["8 minutes 20 seconds", "45 seconds", "1 hour"], ans: 0 },
-    { q: "In what year did Apollo 11 make humanity's first lunar landing?", options: ["1969", "1966", "1972"], ans: 0 },
-    { q: "What is the hottest planet in our solar system?", options: ["Venus (465°C)", "Mercury (430°C)", "Mars (20°C)"], ans: 0 },
-    { q: "Roughly how many Earths could fit inside the Sun?", options: ["1.3 million", "100,000", "10 million"], ans: 0 }
+    { q: 'Which planet in our solar system has the most confirmed moons?', options: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'], ans: 1 },
+    { q: 'Approximately how long does sunlight take to reach Earth?', options: ['4 minutes', '8 minutes 20 seconds', '12 minutes', '1 hour'], ans: 1 },
+    { q: 'What is the hottest planet in our solar system?', options: ['Mercury', 'Venus', 'Mars', 'Jupiter'], ans: 1 },
+    { q: 'What galaxy is on a collision course with our Milky Way?', options: ['Triangulum', 'Sombrero', 'Andromeda', 'Centaurus A'], ans: 2 },
+    { q: 'Who was the first human being to journey into outer space?', options: ['Neil Armstrong', 'Buzz Aldrin', 'Yuri Gagarin', 'John Glenn'], ans: 2 }
   ],
   geo: [
-    { q: "Which country has the most natural pyramids in the world?", options: ["Sudan (255)", "Egypt (138)", "Mexico (90)"], ans: 0 },
-    { q: "What is the only sea on Earth with no land boundaries?", options: ["Sargasso Sea", "Coral Sea", "Weddell Sea"], ans: 0 },
-    { q: "Which African country was never formally colonised by European powers?", options: ["Ethiopia", "Kenya", "Nigeria", "Ghana"], ans: 0 },
-    { q: "What is the coldest permanently inhabited settlement on Earth?", options: ["Oymyakon, Siberia", "Nuuk, Greenland", "Yellowknife, Canada"], ans: 0 },
-    { q: "Which city straddles two distinct continents (Europe & Asia)?", options: ["Istanbul", "Tbilisi", "Baku", "Athens"], ans: 0 },
-    { q: "What is the world's longest mountain range on land?", options: ["The Andes (7,000 km)", "The Himalayas", "The Rockies"], ans: 0 },
-    { q: "Which country spans the most time zones (including territories)?", options: ["France (12)", "Russia (11)", "United States (11)"], ans: 0 }
+    { q: 'Which country on Earth contains the highest number of pyramids?', options: ['Egypt', 'Sudan', 'Mexico', 'Peru'], ans: 1 },
+    { q: 'What is the only sea on planet Earth with no coastline borders?', options: ['Sargasso Sea', 'Caspian Sea', 'Aral Sea', 'Bering Sea'], ans: 0 },
+    { q: 'What is the capital city of Australia?', options: ['Sydney', 'Melbourne', 'Canberra', 'Brisbane'], ans: 2 },
+    { q: 'Which African nation was never formally colonized during the Scramble for Africa?', options: ['Ethiopia', 'Kenya', 'Nigeria', 'Ghana'], ans: 0 },
+    { q: 'What is the deepest known location in Earth’s oceans?', options: ['Java Trench', 'Puerto Rico Trench', 'Mariana Trench', 'Tonga Trench'], ans: 2 }
   ],
   food: [
-    { q: "Which popular chocolate confection was invented during the Spanish Civil War?", options: ["M&M's", "Kit Kat", "Snickers"], ans: 0 },
-    { q: "Real wasabi is notoriously difficult to grow. What is 95% of paste made of?", options: ["Horseradish & mustard", "Green pea puree", "Turnip powder"], ans: 0 },
-    { q: "Which fruit has its seeds strictly on the outside?", options: ["Strawberry", "Blackberry", "Fig", "Raspberry"], ans: 0 },
-    { q: "In which country was the French croissant originally developed?", options: ["Austria (Kipferl)", "France", "Switzerland"], ans: 0 },
-    { q: "What makes tonic water glow under ultraviolet fluorescent light?", options: ["Quinine", "Citric acid", "Carbonation"], ans: 0 },
-    { q: "Which came first in mass grocery retail?", options: ["Sliced bread (1928)", "Canned beer (1935)"], ans: 0 },
-    { q: "Which spice is harvested from the stigmas of the Crocus flower?", options: ["Saffron", "Cardamom", "Star Anise"], ans: 0 }
+    { q: 'Which country consumes the most olive oil per person annually?', options: ['Italy', 'Spain', 'Greece', 'Portugal'], ans: 2 },
+    { q: 'Where were French Fries originally invented?', options: ['France', 'Belgium', 'Netherlands', 'United States'], ans: 1 },
+    { q: 'What is the most expensive spice in the world by weight?', options: ['Vanilla', 'Saffron', 'Cardamom', 'Truffle Salt'], ans: 1 },
+    { q: 'Apples, peaches, and strawberries all belong to which plant family?', options: ['The Nightshade family', 'The Rose family', 'The Mint family', 'The Citrus family'], ans: 1 },
+    { q: 'Which country produces the most coffee beans globally?', options: ['Colombia', 'Vietnam', 'Ethiopia', 'Brazil'], ans: 3 }
   ],
   animals: [
-    { q: "Which animal has square pupils allowing a 320-degree panoramic field of vision?", options: ["Goat", "Octopus", "Horse"], ans: 0 },
-    { q: "A group of flamingos is officially designated as what?", options: ["A Flamboyance", "A Stand", "A Colony"], ans: 0 },
-    { q: "Which sea creature has three hearts and blue copper-based blood?", options: ["Octopus", "Great White Shark", "Blue Whale"], ans: 0 },
-    { q: "Which bird can fly backwards and hover completely in place?", options: ["Hummingbird", "Kingfisher", "Swallow"], ans: 0 },
-    { q: "What color is a polar bear's actual skin under its translucent fur?", options: ["Jet black", "Pale pink", "Snow white"], ans: 0 },
-    { q: "Which animal produces the loudest sound relative to its size?", options: ["Pistol shrimp", "Howler monkey", "Blue whale"], ans: 0 },
-    { q: "How many brains does a giant Pacific octopus effectively possess?", options: ["9 (1 central + 8 in arms)", "3", "1"], ans: 0 }
+    { q: 'Which creature possesses the largest eyes in the animal kingdom?', options: ['Colossal Squid', 'Blue Whale', 'Ostrich', 'Giant Octopus'], ans: 0 },
+    { q: 'A group of ravens is officially called what?', options: ['A Murder', 'An Unkindness', 'A Parliament', 'A Clowder'], ans: 1 },
+    { q: 'Which mammal is known to lay eggs instead of giving live birth?', options: ['Armadillo', 'Platypus', 'Koala', 'Pangolin'], ans: 1 },
+    { q: 'How many hearts does an octopus have?', options: ['1', '2', '3', '4'], ans: 2 },
+    { q: 'What color is the skin of a polar bear beneath its fur?', options: ['White', 'Pink', 'Black', 'Grey'], ans: 2 }
   ],
   wild: [
-    { q: "Which occurred first in world history?", options: ["Wright Brothers Flight (1903)", "Titanic Maiden Voyage (1912)"], ans: 0 },
-    { q: "How many times can you fold a standard sheet of paper to reach the Moon?", options: ["42 folds", "1,000 folds", "10,000 folds"], ans: 0 },
-    { q: "When was the last execution by guillotine carried out in France?", options: ["1977", "1945", "1899"], ans: 0 },
-    { q: "Which chemical element was discovered on the Sun before Earth?", options: ["Helium", "Neon", "Hydrogen"], ans: 0 },
-    { q: "What did British inventor Percy Spencer melt in his pocket leading to the microwave?", options: ["A chocolate bar", "A piece of cheese", "A candle"], ans: 0 },
-    { q: "Which company originally turned down purchasing Google for $750,000?", options: ["Excite", "Yahoo", "AltaVista"], ans: 0 },
-    { q: "Which planet in the solar system could theoretically float in water?", options: ["Saturn (Density 0.687 g/cm³)", "Uranus", "Neptune"], ans: 0 }
+    { q: 'Which arrived first in history?', options: ['The Guillotine', 'Nintendo Founded', 'The Telephone', 'The Eiffel Tower'], ans: 2 },
+    { q: 'What came first: the lighter or the match?', options: ['The Lighter (1823)', 'The Match (1826)'], ans: 0 },
+    { q: 'Which animal runs faster at top speed?', options: ['Grizzly Bear (35 mph)', 'Usain Bolt (27.78 mph)'], ans: 0 },
+    { q: 'Which landmark is older?', options: ['Great Pyramid of Giza', 'Woolly Mammoth Extinction'], ans: 1 },
+    { q: 'Which country has more lakes than the rest of the world combined?', options: ['Russia', 'Canada', 'Finland', 'Sweden'], ans: 1 }
   ]
 };
 
-/* ───────────── STATE MANAGEMENT ───────────── */
+/* ───────────── FRIENDS & CITY STANDINGS DATA ───────────── */
+const FRIENDS_ROWS = [
+  { name: 'Marcus K.', pts: 1420, streak: 9, col: '#8B7BFF' },
+  { name: 'Sophie L.', pts: 1390, streak: 7, col: '#FF9A4D' },
+  { name: 'Liam V.', pts: 1340, streak: 12, col: '#2CD598' },
+  { name: 'Player (You)', pts: 1280, streak: 7, col: 'var(--lime)', me: true },
+  { name: 'Jack R.', pts: 1190, streak: 4, col: '#FF5E89' }
+];
+
+// Generate 100 London Players
+const FIRST_NAMES = ['Oliver', 'George', 'Harry', 'Jack', 'Jacob', 'Noah', 'Charlie', 'Muhammad', 'Thomas', 'Oscar', 'William', 'James', 'Leo', 'Alfie', 'Henry', 'Joshua', 'Freddie', 'Archie', 'Ethan', 'Isaac', 'Alexander', 'Joseph', 'Edward', 'Samuel', 'Max', 'Amelia', 'Olivia', 'Isla', 'Emily', 'Ava', 'Ella', 'Jessica', 'Poppy', 'Mia', 'Sophia', 'Charlotte', 'Grace', 'Lily', 'Evie', 'Freya', 'Daisy', 'Florence', 'Alice', 'Phoebe', 'Ruby', 'Sienna', 'Sofia', 'Isabelle', 'Chloe'];
+const SURNAMES = ['Smith', 'Jones', 'Taylor', 'Brown', 'Williams', 'Wilson', 'Johnson', 'Davies', 'Patel', 'Robinson', 'Wright', 'Thompson', 'Evans', 'Walker', 'White', 'Roberts', 'Green', 'Hall', 'Thomas', 'Clarke', 'Jackson', 'Wood', 'Harris', 'Martin', 'Cooper'];
+const COLORS = ['#8B7BFF', '#FF9A4D', '#2CD598', '#FF5E89', '#3DA5FF', '#E056FD'];
+
+const ALL_CITY_ROWS = [];
+let basePts = 2480;
+for (let i = 1; i <= 100; i++) {
+  const fn = FIRST_NAMES[i % FIRST_NAMES.length];
+  const sn = SURNAMES[(i * 3) % SURNAMES.length];
+  basePts -= Math.floor(Math.random() * 14) + 6;
+  ALL_CITY_ROWS.push({
+    rank: i,
+    name: `${fn} ${sn.charAt(0)}.`,
+    pts: basePts,
+    streak: Math.max(1, 14 - Math.floor(i / 7)),
+    col: COLORS[i % COLORS.length]
+  });
+}
+
+/* ───────────── PERSISTED STATE ───────────── */
 const S = {
   name: localStorage.getItem('br_name') || 'PLAYER',
-  pts: parseInt(localStorage.getItem('br_pts') || '840', 10),
-  streak: parseInt(localStorage.getItem('br_streak') || '5', 10),
+  streak: parseInt(localStorage.getItem('br_streak') || '7', 10),
+  pts: parseInt(localStorage.getItem('br_pts') || '1280', 10),
   days: JSON.parse(localStorage.getItem('br_days') || '{}'),
-  sound: localStorage.getItem('br_sound') !== 'off'
+  sound: localStorage.getItem('br_sound') !== 'false',
+  roomCode: 'RANK-' + Math.floor(1000 + Math.random() * 9000),
+  peer: null,
+  conn: null,
+  isHost: true,
+  opponentName: 'MATE',
+  opponentScore: null,
+  myDuelScore: null
 };
 
 function save() {
   localStorage.setItem('br_name', S.name);
-  localStorage.setItem('br_pts', S.pts);
   localStorage.setItem('br_streak', S.streak);
+  localStorage.setItem('br_pts', S.pts);
   localStorage.setItem('br_days', JSON.stringify(S.days));
-  localStorage.setItem('br_sound', S.sound ? 'on' : 'off');
-}
-
-/* ───────────── 8:00 PM UK DATE PARTITION ───────────── */
-function getCycleDate() {
-  const now = new Date();
-  const d = new Date(now);
-  if (now.getHours() < 20) d.setDate(d.getDate() - 1);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function getCycleIndex() {
-  const d = new Date();
-  if (d.getHours() < 20) d.setDate(d.getDate() - 1);
-  return d.getDay();
+  localStorage.setItem('br_sound', S.sound);
 }
 
 function toast(msg) {
-  const t = $('toastBox');
+  const t = $('toast');
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ───────────── 8:00 PM UK CYCLE CALCULATOR ───────────── */
+function getCycleDate() {
+  const now = new Date();
+  if (now.getHours() < 20) now.setDate(now.getDate() - 1);
+  return now.toISOString().split('T')[0];
+}
+
+function getCycleIndex() {
+  const now = new Date();
+  if (now.getHours() < 20) now.setDate(now.getDate() - 1);
+  return Math.abs(now.getFullYear() * 365 + now.getMonth() * 30 + now.getDate()) % 7;
 }
 
 /* ───────────── RENDER HOME ───────────── */
@@ -888,7 +1159,6 @@ function renderHome() {
   const cycleDate = getCycleDate();
   const isDone = !!S.days[cycleDate];
 
-  // Set category CSS variable on hero
   $('heroCard').style.setProperty('--hero-tc', todayCfg.color);
   $('heroCard').style.setProperty('--next-tc', nextCfg.color);
   $('heroCatTitle').textContent = todayCfg.name.toUpperCase();
@@ -925,17 +1195,15 @@ function renderHome() {
   }
 
   renderFriends();
-  renderCityPreview();
+  renderCityComparison();
   renderAll100City();
 }
 
-/* ───────────── 8:00 PM LIVE COUNTDOWN ───────────── */
+/* ───────────── 8:00 PM LIVE COUNTDOWN & CHARGING REVEAL ───────────── */
 function updateCountdown() {
   const now = new Date();
   const target = new Date(now);
-  if (now.getHours() >= 20) {
-    target.setDate(target.getDate() + 1);
-  }
+  if (now.getHours() >= 20) target.setDate(target.getDate() + 1);
   target.setHours(20, 0, 0, 0);
 
   const diff = Math.max(0, target - now);
@@ -945,27 +1213,27 @@ function updateCountdown() {
   const s = pad(Math.floor((diff % 60000) / 1000));
   $('countdownTimer').textContent = `${h}h ${m}m ${s}s`;
 
-  // Battery charge progress
-  const pct = Math.min(100, Math.max(10, Math.round((1 - diff / 86400000) * 100)));
+  // Gradual color charging fill
+  const pct = Math.min(100, Math.max(12, Math.round((1 - diff / 86400000) * 100)));
   $('chargeFill').style.height = `${pct}%`;
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-/* ───────────── FRIENDS LEAGUE ───────────── */
-const FRIENDS = [
-  { name: 'Kieran W.', pts: 1420, streak: 8, col: '#8B7BFF' },
-  { name: 'Maya Chen', pts: 1280, streak: 6, col: '#FF9A4D' },
-  { name: 'Harrison F.', pts: 1040, streak: 4, col: '#3DA5FF' },
-  { name: 'Sora Tanaka', pts: 720, streak: 2, col: '#FF5E89' }
-];
-
+/* ───────────── RENDER STANDINGS ───────────── */
 function renderFriends() {
-  const rows = [...FRIENDS, { name: `${S.name} (You)`, pts: S.pts, streak: S.streak, col: 'var(--lime)', isMe: true }];
-  rows.sort((a, b) => b.pts - a.pts);
+  FRIENDS_ROWS.forEach(r => {
+    if (r.me) {
+      r.name = `${S.name} (You)`;
+      r.pts = S.pts;
+      r.streak = S.streak;
+    }
+  });
 
-  $('friendsRows').innerHTML = rows.map((r, i) => `
-    <div class="stand-row ${r.isMe ? 'me' : ''}">
+  FRIENDS_ROWS.sort((a, b) => b.pts - a.pts);
+
+  $('friendsRows').innerHTML = FRIENDS_ROWS.map((r, i) => `
+    <div class="stand-row ${r.me ? 'me' : ''}">
       <span class="pos p${i + 1}">0${i + 1}</span>
       <div class="row-av" style="background:${r.col}">${r.name.charAt(0)}</div>
       <span class="row-name">${r.name}</span>
@@ -975,37 +1243,10 @@ function renderFriends() {
   `).join('');
 }
 
-/* ───────────── TOP 100 LONDON LEAGUE GENERATION ───────────── */
-const CITY_SAMPLE_NAMES = [
-  "Oliver Smith", "Amelia Jones", "George Taylor", "Isla Williams", "Leo Davies",
-  "Ava Wilson", "Arthur Evans", "Mia Thomas", "Noah Roberts", "Freya Walker",
-  "Muhammad Khan", "Grace Wright", "Harry Robinson", "Lily Thompson", "Charlie White",
-  "Sophia Hughes", "Jack Edwards", "Ivy Green", "Freddie Hall", "Florence Martin",
-  "Oscar Wood", "Evie Clarke", "Theo Jackson", "Phoebe Clark", "Jacob Lewis",
-  "Emily Harris", "Archie Turner", "Ella Cooper", "Finley King", "Charlotte Baker",
-  "Alexander Ward", "Sienna Patel", "Teddy Phillips", "Ruby Morris", "Lucas Ali",
-  "Alice Scott", "Henry Watson", "Harper Bennett", "Daniel Young", "Maya Price",
-  "James Adams", "Willow Campbell", "Thomas Russell", "Chloe Phillips", "Logan Cox",
-  "Eleanor Stewart", "Edward Gray", "Millie Rose", "Mason Murphy", "Eva Bailey"
-];
-
-function generate100CityRows() {
-  const rows = [];
-  const baseColors = ['#8B7BFF', '#FF9A4D', '#2CD598', '#FF5E89', '#3DA5FF', '#E056FD'];
-  for (let i = 1; i <= 100; i++) {
-    const name = CITY_SAMPLE_NAMES[(i - 1) % CITY_SAMPLE_NAMES.length] + (i > 50 ? ' II' : '');
-    const pts = Math.max(380, 2940 - (i * 24) + Math.floor(Math.sin(i) * 15));
-    const streak = Math.max(1, 14 - Math.floor(i / 8));
-    const col = baseColors[(i - 1) % baseColors.length];
-    rows.push({ rank: i, name, pts, streak, col });
-  }
-  return rows;
-}
-const ALL_CITY_ROWS = generate100CityRows();
-
-function renderCityPreview() {
-  const preview = ALL_CITY_ROWS.slice(0, 3);
-  $('cityPreviewRows').innerHTML = preview.map((r, i) => `
+function renderCityComparison() {
+  // Top 3 Leaders
+  const top3 = ALL_CITY_ROWS.slice(0, 3);
+  $('cityTop3Rows').innerHTML = top3.map((r, i) => `
     <div class="stand-row">
       <span class="pos p${i + 1}">0${i + 1}</span>
       <div class="row-av" style="background:${r.col}">${r.name.charAt(0)}</div>
@@ -1014,6 +1255,17 @@ function renderCityPreview() {
       <span class="pts">${r.pts} pts</span>
     </div>
   `).join('');
+
+  // Your Pinned Row in London (#38)
+  $('cityYouRow').innerHTML = `
+    <div class="stand-row me">
+      <span class="pos">38</span>
+      <div class="row-av" style="background:var(--lime); color:var(--lime-ink);">${S.name.charAt(0)}</div>
+      <span class="row-name">${S.name} (You)</span>
+      <span class="streak-pill">⚡ ${S.streak}</span>
+      <span class="pts">${S.pts} pts</span>
+    </div>
+  `;
 }
 
 function renderAll100City() {
@@ -1040,12 +1292,11 @@ let quizState = {
   t0: 0
 };
 
-// Web Audio synthesizer for tactile sound
 let audioCtx = null;
 function playChime(success) {
   if (!S.sound) return;
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.connect(gain); gain.connect(audioCtx.destination);
@@ -1094,7 +1345,6 @@ function renderQ() {
   const q = quizState.qs[quizState.idx];
   $('qPrompt').textContent = q.q;
 
-  // Update pips
   [...$('quizPips').children].forEach((pip, i) => {
     pip.className = 'q-pip';
     if (i === quizState.idx) pip.classList.add('active');
@@ -1123,17 +1373,13 @@ function renderQ() {
       } else {
         btn.classList.add('wrong');
         $('quizPips').children[quizState.idx]?.classList.add('no');
-        // Highlight correct option
         list.children[q.ans]?.classList.add('correct');
       }
 
       setTimeout(() => {
         quizState.idx++;
-        if (quizState.idx < quizState.qs.length) {
-          renderQ();
-        } else {
-          finishQuiz();
-        }
+        if (quizState.idx < quizState.qs.length) renderQ();
+        else finishQuiz();
       }, 950);
     });
     list.appendChild(btn);
@@ -1173,16 +1419,113 @@ function finishQuiz() {
     S.streak++;
     S.pts += quizState.score * 20;
     save();
+  } else if (quizState.mode === 'duel') {
+    S.myDuelScore = quizState.score;
+    if (S.conn && S.conn.open) {
+      S.conn.send({ type: 'score', score: quizState.score });
+    }
+    checkRoundup();
+    return;
   }
 
   $('qCard').hidden = true;
   $('ansList').hidden = true;
   $('resCard').hidden = false;
   $('resScore').textContent = `${quizState.score}/${quizState.qs.length}`;
-  $('resTitle').textContent = quizState.score >= (quizState.qs.length * 0.7) ? 'EXCELLENT ROUND' : 'ROUND COMPLETED';
+  const acc = Math.round((quizState.score / quizState.qs.length) * 100);
+  $('resAccPill').textContent = `${acc}% ACCURACY`;
+  $('resTitle').textContent = acc >= 70 ? 'EXCELLENT ROUND' : 'ROUND COMPLETED';
 }
 
-/* ───────────── EVENT LISTENERS ───────────── */
+/* ───────────── 1V1 REAL-TIME PEERJS MULTIPLAYER ───────────── */
+function initPeer1v1() {
+  const params = new URLSearchParams(window.location.search);
+  const joinRoom = params.get('duel');
+
+  if (joinRoom) {
+    S.isHost = false;
+    $('versusRoom').textContent = `JOINING: ${joinRoom}`;
+    $('versusPillText').textContent = 'CONNECTING TO MATE...';
+
+    S.peer = new Peer();
+    S.peer.on('open', () => {
+      S.conn = S.peer.connect('br-' + joinRoom);
+      bindConn();
+    });
+  } else {
+    S.isHost = true;
+    $('versusRoom').textContent = `ROOM: ${S.roomCode}`;
+    S.peer = new Peer('br-' + S.roomCode);
+    S.peer.on('connection', conn => {
+      S.conn = conn;
+      bindConn();
+    });
+  }
+}
+
+function bindConn() {
+  S.conn.on('open', () => {
+    S.conn.send({ type: 'hello', name: S.name });
+    $('versusPillText').textContent = 'MATE CONNECTED! GET READY...';
+  });
+
+  S.conn.on('data', data => {
+    if (data.type === 'hello') {
+      S.opponentName = data.name;
+      $('opponentName').textContent = data.name;
+      $('opponentAvatar').textContent = data.name.charAt(0);
+      $('opponentAvatar').classList.remove('waiting');
+
+      if (S.isHost) {
+        const duelQs = QUESTIONS.wild.slice(0, 5);
+        setTimeout(() => {
+          S.conn.send({ type: 'start', qs: duelQs });
+          startDuelRound(duelQs);
+        }, 1200);
+      }
+    }
+    if (data.type === 'start') {
+      startDuelRound(data.qs);
+    }
+    if (data.type === 'score') {
+      S.opponentScore = data.score;
+      checkRoundup();
+    }
+  });
+}
+
+function startDuelRound(qs) {
+  quizState.mode = 'duel';
+  quizState.catKey = 'wild';
+  quizState.qs = qs;
+  quizState.idx = 0;
+  quizState.score = 0;
+  openQuiz();
+}
+
+function checkRoundup() {
+  if (S.myDuelScore !== null && S.opponentScore !== null) {
+    $('quizOverlay').classList.remove('open');
+    $('rMeName').textContent = S.name;
+    $('rMePts').textContent = S.myDuelScore;
+    $('rOppName').textContent = S.opponentName;
+    $('rOppPts').textContent = S.opponentScore;
+
+    if (S.myDuelScore > S.opponentScore) {
+      $('roundupIcon').textContent = '🏆';
+      $('roundupTitle').textContent = 'YOU WON!';
+    } else if (S.myDuelScore < S.opponentScore) {
+      $('roundupIcon').textContent = '🥈';
+      $('roundupTitle').textContent = `${S.opponentName} WON!`;
+    } else {
+      $('roundupIcon').textContent = '🤝';
+      $('roundupTitle').textContent = 'IT’S A TIE!';
+    }
+    $('roundupModal').classList.add('open');
+  }
+}
+
+/* ───────────── LISTENERS ───────────── */
 $('btnPlayDaily').addEventListener('click', startDaily);
 
 $('btnReturnHome').addEventListener('click', () => {
@@ -1190,12 +1533,15 @@ $('btnReturnHome').addEventListener('click', () => {
   renderHome();
 });
 
+$('btnPlayAgainSolo').addEventListener('click', () => {
+  startPractice(quizState.catKey);
+});
+
 $('btnQuitQuiz').addEventListener('click', () => {
   cancelAnimationFrame(quizState.timerRAF);
   $('quizOverlay').classList.remove('open');
 });
 
-// Sound Toggle
 $('btnSound').addEventListener('click', () => {
   S.sound = !S.sound;
   save();
@@ -1203,41 +1549,62 @@ $('btnSound').addEventListener('click', () => {
   toast(S.sound ? 'Sound effects ON' : 'Sound effects MUTED');
 });
 
-// Player Name Input
+// Profile name input
 const nameInput = $('playerName');
 nameInput.value = S.name;
 nameInput.addEventListener('input', () => {
   S.name = nameInput.value.trim().toUpperCase() || 'PLAYER';
   save();
   $('avatarLetter').textContent = S.name.charAt(0);
+  $('versusMeAvatar').textContent = S.name.charAt(0);
+  $('versusMeName').textContent = S.name;
   renderFriends();
+  renderCityComparison();
 });
 
-// Invite button
+// 1V1 Duel Link Copy
+$('btnStartVersus').addEventListener('click', () => {
+  const duelUrl = window.location.origin + window.location.pathname + '?duel=' + S.roomCode;
+  navigator.clipboard?.writeText(duelUrl);
+  toast('1v1 duel link copied to clipboard!');
+});
+
+// Modals
+$('btnOpenCityModal').addEventListener('click', () => $('cityModal').classList.add('open'));
+$('btnCloseCityModal').addEventListener('click', () => $('cityModal').classList.remove('open'));
+$('cityModal').addEventListener('click', e => { if (e.target === $('cityModal')) $('cityModal').classList.remove('open'); });
+
+$('btnCreateLeagueModal').addEventListener('click', () => $('createLeagueModal').classList.add('open'));
+$('btnCloseCreateModal').addEventListener('click', () => $('createLeagueModal').classList.remove('open'));
+$('btnSubmitCreateLeague').addEventListener('click', () => {
+  const name = $('newLeagueName').value.trim() || 'Custom Friends League';
+  $('createLeagueModal').classList.remove('open');
+  toast(`League "${name}" created!`);
+});
+
 $('btnInviteFriends').addEventListener('click', () => {
   navigator.clipboard?.writeText(window.location.href);
-  toast('Invite link copied to clipboard!');
+  toast('League invite link copied!');
 });
 
-// Join league
-$('btnJoinLeague').addEventListener('click', () => {
-  const code = prompt('Enter 6-digit league invite code:');
-  if (code) toast(`Joined league "${code.toUpperCase()}"!`);
+$('btnPlayAgainDuel').addEventListener('click', () => {
+  $('roundupModal').classList.remove('open');
+  if (S.isHost) {
+    const duelQs = QUESTIONS.wild.slice(0, 5);
+    if (S.conn && S.conn.open) S.conn.send({ type: 'start', qs: duelQs });
+    startDuelRound(duelQs);
+  } else {
+    toast('Waiting for host to replay...');
+  }
 });
 
-// City 100 Modal
-$('btnOpenCityModal').addEventListener('click', () => {
-  $('cityModal').classList.add('open');
-});
-$('btnCloseCityModal').addEventListener('click', () => {
-  $('cityModal').classList.remove('open');
-});
-$('cityModal').addEventListener('click', (e) => {
-  if (e.target === $('cityModal')) $('cityModal').classList.remove('open');
+$('btnRoundupClose').addEventListener('click', () => {
+  $('roundupModal').classList.remove('open');
 });
 
-// Initialize Home
+// Initialize
 renderHome();
+try { initPeer1v1(); } catch(e) {}
 })();
 </script>
 </body>
