@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- PeerJS for Real-Time 1v1 P2P Pairing on GitHub Pages -->
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
 <style>
 :root {
   --canvas: #090a10;
@@ -21,6 +24,7 @@
   --gold: #f5b942;
   --silver: #c2c4d6;
   --bronze: #e08b52;
+  --purple: #7c6bff;
   --radius: 22px;
   --radius-sm: 14px;
   --tc: #ff8a3d;
@@ -46,7 +50,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient Deep Atmospheric Lighting */
 body::before {
   content: '';
   position: fixed;
@@ -94,7 +97,6 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .brand-icon svg {
@@ -115,10 +117,8 @@ body::before {
   display: inline-flex;
   align-items: center;
   color: var(--lime);
-  position: relative;
 }
 
-/* Custom Ascending Arrow off K */
 .k-arrow {
   display: inline-block;
   margin-left: 1px;
@@ -181,10 +181,9 @@ body::before {
   font-size: 12px;
   font-weight: 800;
   color: #ffb454;
-  letter-spacing: 0.02em;
 }
 
-/* SECTION HEADINGS - MATCHING DAILY ROUND SCALE */
+/* LARGE SECTION HEADINGS */
 .sec-head {
   display: flex;
   align-items: baseline;
@@ -240,7 +239,6 @@ body::before {
   gap: 18px;
   overflow: hidden;
   box-shadow: 0 16px 40px -10px color-mix(in srgb, var(--tc) 28%, transparent);
-  transition: all 0.35s ease;
 }
 
 .hero-watermark {
@@ -268,12 +266,6 @@ body::before {
   text-transform: uppercase;
 }
 
-.hero-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .hero-cat {
   font-size: 32px;
   font-weight: 900;
@@ -288,7 +280,6 @@ body::before {
   color: var(--fg-dim);
 }
 
-/* WEEK STRIP */
 .week-strip {
   display: flex;
   justify-content: space-between;
@@ -309,8 +300,17 @@ body::before {
   color: var(--fg-muted);
 }
 
+.day-cell.done .day-dot {
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+}
+
 .day-cell.today {
   color: var(--fg);
+}
+
+.day-cell.today .day-dot {
+  background: var(--fg);
 }
 
 .day-dot {
@@ -320,16 +320,6 @@ body::before {
   background: rgba(255,255,255,0.15);
 }
 
-.day-cell.done .day-dot {
-  background: var(--lime);
-  box-shadow: 0 0 8px var(--lime);
-}
-
-.day-cell.today .day-dot {
-  background: var(--fg);
-}
-
-/* HERO ACTIONS */
 .hero-footer {
   display: flex;
   align-items: center;
@@ -351,33 +341,20 @@ body::before {
   gap: 8px;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(255,255,255,0.22);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
-.btn-begin:active {
-  transform: scale(0.97);
-}
-
-.btn-begin svg {
-  width: 16px;
-  height: 16px;
-}
+.btn-begin:active { transform: scale(0.97); }
+.btn-begin svg { width: 16px; height: 16px; }
 
 .hero-countdown {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 700;
   color: var(--fg-dim);
-  letter-spacing: 0.02em;
 }
 
-/* LEAGUE CARDS & STANDINGS */
-.league-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
+/* LEAGUE TABLES */
 .league-card {
   background: var(--glass);
   border: 1px solid var(--glass-border);
@@ -398,7 +375,6 @@ body::before {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid transparent;
-  transition: background 0.15s;
 }
 
 .standing-row.is-me {
@@ -450,12 +426,9 @@ body::before {
   font-size: 12px;
   font-weight: 700;
   color: #ffb454;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
 }
 
-/* BOLD LARGE POINTS TEXT */
+/* BIG POINTS TEXT */
 .standing-pts {
   text-align: right;
   display: flex;
@@ -477,7 +450,6 @@ body::before {
   font-weight: 800;
   color: var(--fg-muted);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .league-actions {
@@ -500,11 +472,6 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: background 0.15s;
-}
-
-.btn-secondary:active {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .btn-expand {
@@ -524,7 +491,7 @@ body::before {
   gap: 6px;
 }
 
-/* 1V1 VERSUS MODE (KAHOOT STYLE) */
+/* 1V1 VERSUS MODE CARD */
 .versus-card {
   background: linear-gradient(135deg, #1b162c 0%, #12101e 100%);
   border: 1px solid rgba(124, 107, 255, 0.28);
@@ -598,7 +565,6 @@ body::before {
   font-size: 14px;
   font-weight: 900;
   color: #7c6bff;
-  letter-spacing: 0.05em;
 }
 
 .btn-versus {
@@ -618,7 +584,21 @@ body::before {
   box-shadow: 0 8px 24px rgba(124, 107, 255, 0.35);
 }
 
-/* TOPIC / SOLO TRAINING CARDS - SOLID DUAL COLOR GRADIENT */
+.versus-status-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(200, 255, 42, 0.1);
+  border: 1px solid rgba(200, 255, 42, 0.3);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+/* TOPIC CARDS - SOLID DUAL COLOR GRADIENT */
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -627,7 +607,6 @@ body::before {
 
 .topic-card {
   position: relative;
-  /* Solid color-to-color jewel gradient */
   background: linear-gradient(145deg, #161724 0%, color-mix(in srgb, var(--tc) 42%, #0e0f18) 100%);
   border: 1px solid color-mix(in srgb, var(--tc) 50%, rgba(255,255,255,0.1));
   border-radius: var(--radius-sm);
@@ -639,12 +618,10 @@ body::before {
   cursor: pointer;
   overflow: hidden;
   box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--tc) 22%, transparent);
-  transition: transform 0.15s, border-color 0.15s;
+  transition: transform 0.15s;
 }
 
-.topic-card:active {
-  transform: scale(0.97);
-}
+.topic-card:active { transform: scale(0.97); }
 
 .topic-icon {
   width: 34px;
@@ -676,7 +653,7 @@ body::before {
   color: color-mix(in srgb, var(--tc) 70%, #bbb);
 }
 
-/* QUIZ VIEW OVERLAY */
+/* FULLSCREEN QUIZ OVERLAY */
 .quiz-overlay {
   position: fixed;
   inset: 0;
@@ -689,9 +666,7 @@ body::before {
   margin: 0 auto;
 }
 
-.quiz-overlay.open {
-  display: flex;
-}
+.quiz-overlay.open { display: flex; }
 
 .quiz-header {
   display: flex;
@@ -770,21 +745,118 @@ body::before {
   transition: all 0.15s;
 }
 
-.opt-btn:active {
-  transform: scale(0.98);
-  border-color: var(--tc);
+.opt-btn:active { transform: scale(0.98); border-color: var(--tc); }
+.opt-btn.correct { background: rgba(200, 255, 42, 0.15); border-color: var(--lime); color: var(--lime); }
+.opt-btn.wrong { background: rgba(255, 83, 118, 0.15); border-color: #ff5376; color: #ff5376; }
+
+/* 1V1 GAME ROUNDUP MODAL */
+.roundup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 10, 16, 0.94);
+  backdrop-filter: blur(24px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
-.opt-btn.correct {
-  background: rgba(200, 255, 42, 0.15);
-  border-color: var(--lime);
-  color: var(--lime);
+.roundup-overlay.open { display: flex; }
+
+.roundup-card {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(145deg, #191b2c 0%, #10121d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
 }
 
-.opt-btn.wrong {
-  background: rgba(255, 83, 118, 0.15);
-  border-color: #ff5376;
-  color: #ff5376;
+.roundup-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.roundup-result-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.roundup-scores {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px 12px;
+}
+
+.r-player {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.r-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--fg-dim);
+}
+
+.r-pts {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.r-vs {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--fg-muted);
+}
+
+.roundup-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-playagain {
+  width: 100%;
+  background: var(--lime);
+  color: #000;
+  border: none;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-home {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--fg);
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 /* FOOTER */
@@ -805,7 +877,6 @@ body::before {
   <header class="topbar">
     <div class="brand-wrap">
       <div class="brand-icon">
-        <!-- Bespoke Geometric Brain -->
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--lime);">
           <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04" />
           <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04" />
@@ -831,7 +902,6 @@ body::before {
 
   <!-- TODAY'S DAILY ROUND (HERO) -->
   <section class="daily-hero" id="dailyHero">
-    <!-- Watermark Food & Drink -->
     <svg class="hero-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 22h8M12 11v11M19 3l-7 8-7-8h14z" />
       <path d="M5 3c0 2 2 3 7 3s7-1 7-3" />
@@ -839,12 +909,12 @@ body::before {
 
     <div class="hero-kicker">
       <span class="kicker-tag">TODAY'S DAILY ROUND</span>
-      <span class="hero-countdown" id="heroCountdown">RESETS AT 8:00 PM</span>
+      <span class="hero-countdown">RESETS AT 8:00 PM</span>
     </div>
 
     <div class="hero-title-group">
       <div class="hero-cat" id="heroCat">FOOD & DRINK</div>
-      <div class="hero-sub">7 Quick Questions · Compete on Today's Board</div>
+      <div class="hero-sub">7 Global Questions · Same Round for Everyone Today</div>
     </div>
 
     <div class="week-strip">
@@ -875,9 +945,7 @@ body::before {
     </div>
   </div>
 
-  <div class="league-card" id="friendsList">
-    <!-- Populated by JS -->
-  </div>
+  <div class="league-card" id="friendsList"></div>
 
   <div class="league-actions">
     <button class="btn-secondary" id="btnInvite">
@@ -892,26 +960,24 @@ body::before {
 
   <!-- CITY WIDE LEAGUE -->
   <div class="sec-head" style="margin-top: 20px;">
-    <div class="sec-title" id="cityNameHeading">LONDON</div>
+    <div class="sec-title">LONDON</div>
     <span style="font-size: 12px; font-weight: 800; color: var(--fg-dim);">CITY STANDINGS</span>
   </div>
 
-  <div class="league-card" id="cityList">
-    <!-- Populated by JS -->
-  </div>
+  <div class="league-card" id="cityList"></div>
   <button class="btn-expand" id="btnToggleCity">
     <span>EXPAND (10 PLAYERS)</span>
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
   </button>
 
-  <!-- 1V1 VERSUS (KAHOOT STYLE) -->
+  <!-- 1V1 VERSUS (REAL-TIME PAIRING) -->
   <div class="sec-head" style="margin-top: 18px;">
     <div class="sec-title">1V1 VERSUS</div>
   </div>
 
   <section class="versus-card">
     <div class="versus-top">
-      <span class="versus-badge">LIVE MATCHMAKER</span>
+      <span class="versus-badge">P2P REAL-TIME DUEL</span>
       <span class="versus-room" id="versusRoom">ROOM: RANK-8492</span>
     </div>
 
@@ -922,14 +988,19 @@ body::before {
       </div>
       <div class="vs-icon">VS</div>
       <div class="player-box">
-        <div class="p-avatar waiting">?</div>
-        <span style="font-size: 13px; font-weight: 700; color: var(--fg-muted);">INVITE MATE</span>
+        <div class="p-avatar waiting" id="opponentAvatar">?</div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--fg-muted);" id="opponentName">INVITE MATE</span>
       </div>
+    </div>
+
+    <div class="versus-status-pill" id="versusPill">
+      <div class="live-dot"></div>
+      <span id="versusPillText">WAITING FOR MATE TO TAP LINK...</span>
     </div>
 
     <button class="btn-versus" id="btnStartVersus">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      <span>COPY 1V1 DUEL LINK</span>
+      <span id="btnVersusText">COPY 1V1 DUEL LINK</span>
     </button>
   </section>
 
@@ -938,9 +1009,7 @@ body::before {
     <div class="sec-title">SOLO TRAINING</div>
   </div>
 
-  <div class="topic-grid" id="topicGrid">
-    <!-- Solid color-to-color jewel gradient topic cards -->
-  </div>
+  <div class="topic-grid" id="topicGrid"></div>
 
   <footer class="foot">
     BRAINRANK · DAILY AT 8:00 PM
@@ -960,9 +1029,32 @@ body::before {
 
   <div class="quiz-body">
     <span class="q-tag" id="qTag">QUESTION 1 OF 7</span>
-    <div class="q-prompt" id="qPrompt">Which country consumes the most olive oil per person in the world?</div>
-    <div class="q-options" id="qOptions">
-      <!-- Options rendered here -->
+    <div class="q-prompt" id="qPrompt">Question text</div>
+    <div class="q-options" id="qOptions"></div>
+  </div>
+</div>
+
+<!-- 1V1 GAME ROUNDUP MODAL -->
+<div class="roundup-overlay" id="roundupModal">
+  <div class="roundup-card">
+    <div class="roundup-icon" id="roundupIcon">🏆</div>
+    <div class="roundup-result-title" id="roundupTitle">YOU WON!</div>
+
+    <div class="roundup-scores">
+      <div class="r-player">
+        <span class="r-name" id="rMeName">RUAN</span>
+        <span class="r-pts" id="rMePts">1420</span>
+      </div>
+      <div class="r-vs">VS</div>
+      <div class="r-player">
+        <span class="r-name" id="rOppName">JACK</span>
+        <span class="r-pts" id="rOppPts">1190</span>
+      </div>
+    </div>
+
+    <div class="roundup-actions">
+      <button class="btn-playagain" id="btnPlayAgain">PLAY AGAIN</button>
+      <button class="btn-home" id="btnRoundupClose">RETURN TO HOME</button>
     </div>
   </div>
 </div>
@@ -974,15 +1066,59 @@ const $ = id => document.getElementById(id);
 // STATE
 const S = {
   name: localStorage.getItem('br_name') || 'RUAN',
-  city: 'LONDON',
   cityExpanded: false,
+  mode: 'daily', // 'daily' | 'duel' | 'solo'
   qIdx: 0,
   score: 0,
   timer: 12,
-  timerId: null
+  timerId: null,
+  activeQuestions: [],
+  // 1v1 P2P state
+  peer: null,
+  conn: null,
+  isHost: false,
+  roomCode: 'RANK-' + Math.floor(1000 + Math.random() * 9000),
+  opponentName: 'MATE',
+  opponentScore: null,
+  myFinalScore: null
 };
 
-// CATEGORIES & THEME COLORS
+// MASTER QUESTION BANK
+const QUESTION_BANK = [
+  { tag: 'FOOD & DRINK · RECORD HOLDER', prompt: 'Which country consumes the most olive oil per person in the world?', opts: ['Italy', 'Spain', 'Greece', 'Portugal'], ans: 2 },
+  { tag: 'FOOD & DRINK · NUTRITION', prompt: 'Which fruit contains more Vitamin C by weight than an orange?', opts: ['Kiwi', 'Banana', 'Watermelon', 'Apple'], ans: 0 },
+  { tag: 'FOOD & DRINK · HISTORY', prompt: 'Champagne bottles were originally engineered with thicker glass because:', opts: ['To stay cool', 'Pressure kept exploding bottles', 'Ship cargo regulations', 'Tax tier limits'], ans: 1 },
+  { tag: 'TECH · REVOLUTION', prompt: 'What was the first commercial product ever scanned with a barcode in 1974?', opts: ['Pack of Wrigley’s Gum', 'Can of Coca-Cola', 'Crest Toothpaste', 'Paperback Book'], ans: 0 },
+  { tag: 'TECH · HARDWARE', prompt: 'The first computer mouse invented by Doug Engelbart in 1964 was carved from:', opts: ['Bakelite Plastic', 'Carved Wood', 'Cast Aluminum', 'Solid Brass'], ans: 1 },
+  { tag: 'SPACE · SCALE', prompt: 'How long does it take for sunlight leaving the Sun’s surface to reach Earth?', opts: ['8 minutes 20 seconds', '1 minute 12 seconds', '14 minutes', 'Instantaneous'], ans: 0 },
+  { tag: 'ANIMALS · ODDITY', prompt: 'Which of these animals has square pupils providing a 320-degree field of view?', opts: ['Octopus', 'Goat', 'Chameleon', 'Barn Owl'], ans: 1 },
+  { tag: 'GEOGRAPHY · BORDERS', prompt: 'Which country in the world has the most natural pyramids?', opts: ['Egypt', 'Sudan', 'Mexico', 'Peru'], ans: 1 },
+  { tag: 'SPACE · PLANETS', prompt: 'Which planet in our solar system rotates clockwise on its axis?', opts: ['Mars', 'Venus', 'Neptune', 'Mercury'], ans: 1 },
+  { tag: 'TECH · INTERNET', prompt: 'What was Amazon’s original founding name before Jeff Bezos changed it?', opts: ['Relentless', 'Cadabra', 'BookNet', 'Aardvark'], ans: 1 }
+];
+
+// DETERMINISTIC GLOBAL DAILY QUESTIONS (Everyone around the world gets the exact same 7 questions)
+function getGlobalDailyQuestions() {
+  const now = new Date();
+  // 8:00 PM UK day partition
+  const dayKey = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}-${now.getUTCHours() >= 20 ? 1 : 0}`;
+  let hash = 0;
+  for (let i = 0; i < dayKey.length; i++) {
+    hash = (hash << 5) - hash + dayKey.charCodeAt(i);
+    hash |= 0;
+  }
+  
+  // Seeded shuffle of question bank
+  const pool = [...QUESTION_BANK];
+  const selected = [];
+  for (let i = 0; i < 7; i++) {
+    const idx = Math.abs(hash + i * 17) % pool.length;
+    selected.push(pool.splice(idx, 1)[0]);
+  }
+  return selected;
+}
+
+// TOPICS
 const TOPICS = [
   { id: 'space', name: 'SPACE', color: '#7c6bff', stat: '82% ACCURACY', icon: '🪐' },
   { id: 'food', name: 'FOOD & DRINK', color: '#ff8a3d', stat: '91% ACCURACY', icon: '🍸' },
@@ -1013,53 +1149,25 @@ const CITY_FULL = [
   { name: 'SAMMY_B', pts: 840, streak: 1 }
 ];
 
-// SAMPLE QUESTIONS
-const SAMPLE_QUESTIONS = [
-  {
-    tag: 'FOOD & DRINK · RECORD HOLDER',
-    prompt: 'Which country consumes the most olive oil per capita annually?',
-    opts: ['Italy', 'Spain', 'Greece', 'Portugal'],
-    ans: 2
-  },
-  {
-    tag: 'FOOD & DRINK · ORIGINS',
-    prompt: 'Which fruit contains more vitamin C than an orange by weight?',
-    opts: ['Kiwi', 'Banana', 'Watermelon', 'Apple'],
-    ans: 0
-  },
-  {
-    tag: 'FOOD & DRINK · TIMELINE',
-    prompt: 'Champagne bottles were originally made with thicker glass because:',
-    opts: ['To keep wine cool', 'Pressure kept exploding bottles', 'Ship cargo rules', 'Tax classification'],
-    ans: 1
-  }
-];
-
-// 8:00 PM UK RESET CALCULATION
+// 8:00 PM RESET COUNTDOWN
 function update8pmCountdown() {
   const now = new Date();
   const reset = new Date();
-  reset.setHours(20, 0, 0, 0); // 8:00 PM today
-
-  if (now > reset) {
-    reset.setDate(reset.getDate() + 1); // 8:00 PM tomorrow
-  }
+  reset.setHours(20, 0, 0, 0);
+  if (now > reset) reset.setDate(reset.getDate() + 1);
 
   const diff = reset - now;
   const h = Math.floor(diff / (1000 * 60 * 60));
   const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
   const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-  const str = `${h}h ${m}m ${s}s left`;
-  $('resetTimer').textContent = str;
+  $('resetTimer').textContent = `${h}h ${m}m ${s}s left`;
 }
 setInterval(update8pmCountdown, 1000);
 update8pmCountdown();
 
-// RENDER FRIENDS LEAGUE
+// RENDER LEAGUES
 function renderFriends() {
-  const list = $('friendsList');
-  list.innerHTML = FRIENDS.map((p, idx) => `
+  $('friendsList').innerHTML = FRIENDS.map((p, idx) => `
     <div class="standing-row ${p.isMe ? 'isMe' : ''}">
       <div class="rank-num">${String(idx + 1).padStart(2, '0')}</div>
       <div class="avatar-initial">${p.name.charAt(0)}</div>
@@ -1077,11 +1185,9 @@ function renderFriends() {
   `).join('');
 }
 
-// RENDER CITY LEAGUE
 function renderCity() {
-  const list = $('cityList');
   const items = S.cityExpanded ? CITY_FULL : CITY_FULL.slice(0, 3);
-  list.innerHTML = items.map((p, idx) => `
+  $('cityList').innerHTML = items.map((p, idx) => `
     <div class="standing-row ${p.name === S.name ? 'isMe' : ''}">
       <div class="rank-num">${String(idx + 1).padStart(2, '0')}</div>
       <div class="avatar-initial">${p.name.charAt(0)}</div>
@@ -1103,17 +1209,14 @@ function renderCity() {
     : '<span>EXPAND ALL (10 PLAYERS)</span>';
 }
 
-// TOGGLE CITY EXPAND
 $('btnToggleCity').addEventListener('click', () => {
   S.cityExpanded = !S.cityExpanded;
   renderCity();
 });
 
-// RENDER TOPIC CARDS
 function renderTopics() {
-  const grid = $('topicGrid');
-  grid.innerHTML = TOPICS.map(t => `
-    <div class="topic-card" style="--tc: ${t.color}" onclick="startQuiz('${t.name}', '${t.color}')">
+  $('topicGrid').innerHTML = TOPICS.map(t => `
+    <div class="topic-card" style="--tc: ${t.color}" onclick="startSolo('${t.name}', '${t.color}')">
       <div class="topic-icon">${t.icon}</div>
       <div class="topic-meta">
         <div class="topic-name">${t.name}</div>
@@ -1123,62 +1226,122 @@ function renderTopics() {
   `).join('');
 }
 
-// NAME INPUT SYNC
+// NAME INPUT
 $('playerName').addEventListener('input', e => {
   S.name = e.target.value.toUpperCase() || 'PLAYER';
   localStorage.setItem('br_name', S.name);
   $('avatarInitial').textContent = S.name.charAt(0);
   $('versusMeAvatar').textContent = S.name.charAt(0);
   $('versusMeName').textContent = S.name;
-  
-  const meFriend = FRIENDS.find(f => f.isMe);
-  if (meFriend) meFriend.name = S.name;
+  const me = FRIENDS.find(f => f.isMe);
+  if (me) me.name = S.name;
   renderFriends();
   renderCity();
 });
 
-// INVITE / 1V1 BUTTON HANDLERS
-$('btnInvite').addEventListener('click', () => {
-  navigator.clipboard?.writeText(window.location.href);
-  alert('Invite link copied! Send it to your friend.');
-});
+// ==========================================
+// REAL-TIME 1V1 PEERJS ENGINE (KAHOOT STYLE)
+// ==========================================
+function initPeer1v1() {
+  const params = new URLSearchParams(window.location.search);
+  const joinRoom = params.get('duel');
 
-$('btnLeagueCode').addEventListener('click', () => {
-  alert('League code "RNK-77" copied to clipboard!');
-});
+  if (joinRoom) {
+    // JOINER FLOW: Connect to Host
+    S.isHost = false;
+    S.roomCode = joinRoom;
+    $('versusRoom').textContent = `JOINING: ${joinRoom}`;
+    $('versusPill').style.display = 'flex';
+    $('versusPillText').textContent = 'CONNECTING TO MATE...';
 
+    S.peer = new Peer();
+    S.peer.on('open', () => {
+      S.conn = S.peer.connect('br-' + joinRoom);
+      setupConnectionHandlers();
+    });
+  } else {
+    // HOST FLOW: Create Host Peer
+    S.isHost = true;
+    $('versusRoom').textContent = `ROOM: ${S.roomCode}`;
+    S.peer = new Peer('br-' + S.roomCode);
+    S.peer.on('connection', conn => {
+      S.conn = conn;
+      setupConnectionHandlers();
+    });
+  }
+}
+
+function setupConnectionHandlers() {
+  S.conn.on('open', () => {
+    // Connected! Send my player name
+    S.conn.send({ type: 'hello', name: S.name });
+    $('versusPill').style.display = 'flex';
+    $('versusPillText').textContent = 'MATE CONNECTED! GET READY...';
+  });
+
+  S.conn.on('data', data => {
+    if (data.type === 'hello') {
+      S.opponentName = data.name;
+      $('opponentName').textContent = data.name;
+      $('opponentAvatar').textContent = data.name.charAt(0);
+      $('opponentAvatar').classList.remove('waiting');
+
+      if (S.isHost) {
+        // Host selects questions and signals both to start
+        const duelQs = getGlobalDailyQuestions().slice(0, 5);
+        setTimeout(() => {
+          S.conn.send({ type: 'start_duel', questions: duelQs });
+          startDuelRound(duelQs);
+        }, 1200);
+      }
+    }
+
+    if (data.type === 'start_duel') {
+      startDuelRound(data.questions);
+    }
+
+    if (data.type === 'finish_score') {
+      S.opponentScore = data.score;
+      checkRoundupReady();
+    }
+  });
+}
+
+// COPY 1V1 DUEL LINK
 $('btnStartVersus').addEventListener('click', () => {
-  navigator.clipboard?.writeText(window.location.origin + '?duel=RANK-8492');
-  alert('1v1 Match link copied! Send it to your mate on WhatsApp or iMessage to join.');
+  const url = `${window.location.origin}${window.location.pathname}?duel=${S.roomCode}`;
+  navigator.clipboard?.writeText(url);
+  $('btnVersusText').textContent = 'LINK COPIED! SEND TO MATE';
+  $('versusPill').style.display = 'flex';
+  $('versusPillText').textContent = 'WAITING FOR MATE TO OPEN LINK...';
+  setTimeout(() => {
+    $('btnVersusText').textContent = 'COPY 1V1 DUEL LINK';
+  }, 4000);
 });
 
-// QUIZ RUNTIME
-window.startQuiz = function(cat, col) {
+// START DUEL
+function startDuelRound(questions) {
+  S.mode = 'duel';
+  S.activeQuestions = questions;
   S.qIdx = 0;
   S.score = 0;
-  document.documentElement.style.setProperty('--tc', col);
+  S.opponentScore = null;
+  S.myFinalScore = null;
+  document.documentElement.style.setProperty('--tc', '#7c6bff');
   $('quizOverlay').classList.add('open');
   loadQuestion();
-};
+}
 
-$('btnBegin').addEventListener('click', () => {
-  startQuiz('FOOD & DRINK', '#ff8a3d');
-});
-
-$('btnCloseQuiz').addEventListener('click', () => {
-  clearInterval(S.timerId);
-  $('quizOverlay').classList.remove('open');
-});
-
+// QUIZ RUNTIME
 function loadQuestion() {
   clearInterval(S.timerId);
   S.timer = 12;
   $('quizTimer').textContent = S.timer;
 
-  const q = SAMPLE_QUESTIONS[S.qIdx % SAMPLE_QUESTIONS.length];
-  $('qTag').textContent = `${q.tag} · ${S.qIdx + 1}/7`;
+  const q = S.activeQuestions[S.qIdx];
+  $('qTag').textContent = `${q.tag} · ${S.qIdx + 1}/${S.activeQuestions.length}`;
   $('qPrompt').textContent = q.prompt;
-  $('quizFill').style.width = `${((S.qIdx + 1) / 7) * 100}%`;
+  $('quizFill').style.width = `${((S.qIdx + 1) / S.activeQuestions.length) * 100}%`;
 
   $('qOptions').innerHTML = q.opts.map((opt, i) => `
     <button class="opt-btn" onclick="chooseOpt(${i})">${opt}</button>
@@ -1196,7 +1359,7 @@ function loadQuestion() {
 
 window.chooseOpt = function(idx) {
   clearInterval(S.timerId);
-  const q = SAMPLE_QUESTIONS[S.qIdx % SAMPLE_QUESTIONS.length];
+  const q = S.activeQuestions[S.qIdx];
   const btns = document.querySelectorAll('.opt-btn');
 
   btns.forEach((btn, i) => {
@@ -1209,19 +1372,118 @@ window.chooseOpt = function(idx) {
 
   setTimeout(() => {
     S.qIdx++;
-    if (S.qIdx < 7) {
+    if (S.qIdx < S.activeQuestions.length) {
       loadQuestion();
     } else {
-      alert(`Daily Round Complete! You scored ${S.score} pts today.`);
-      $('quizOverlay').classList.remove('open');
+      finishRound();
     }
-  }, 1100);
+  }, 1000);
 };
 
-// INITIALIZE
+function finishRound() {
+  $('quizOverlay').classList.remove('open');
+
+  if (S.mode === 'duel') {
+    S.myFinalScore = S.score;
+    // Send score to mate
+    if (S.conn && S.conn.open) {
+      S.conn.send({ type: 'finish_score', score: S.myFinalScore });
+    }
+    checkRoundupReady();
+  } else {
+    alert(`Round Complete! You scored ${S.score} pts.`);
+  }
+}
+
+// 1V1 GAME ROUNDUP
+function checkRoundupReady() {
+  if (S.myFinalScore !== null && S.opponentScore !== null) {
+    showRoundup();
+  } else {
+    // Waiting on opponent
+    $('roundupTitle').textContent = 'WAITING FOR MATE...';
+    $('rMeName').textContent = S.name;
+    $('rMePts').textContent = S.myFinalScore;
+    $('rOppName').textContent = S.opponentName;
+    $('rOppPts').textContent = '...';
+    $('roundupModal').classList.add('open');
+  }
+}
+
+function showRoundup() {
+  $('rMeName').textContent = S.name;
+  $('rMePts').textContent = S.myFinalScore;
+  $('rOppName').textContent = S.opponentName;
+  $('rOppPts').textContent = S.opponentScore;
+
+  if (S.myFinalScore > S.opponentScore) {
+    $('roundupIcon').textContent = '🏆';
+    $('roundupTitle').textContent = 'YOU WON!';
+  } else if (S.myFinalScore < S.opponentScore) {
+    $('roundupIcon').textContent = '🥈';
+    $('roundupTitle').textContent = `${S.opponentName} WON!`;
+  } else {
+    $('roundupIcon').textContent = '🤝';
+    $('roundupTitle').textContent = 'IT’S A TIE!';
+  }
+
+  $('roundupModal').classList.add('open');
+}
+
+$('btnPlayAgain').addEventListener('click', () => {
+  $('roundupModal').classList.remove('open');
+  const duelQs = getGlobalDailyQuestions().slice(0, 5);
+  if (S.conn && S.conn.open) {
+    S.conn.send({ type: 'start_duel', questions: duelQs });
+  }
+  startDuelRound(duelQs);
+});
+
+$('btnRoundupClose').addEventListener('click', () => {
+  $('roundupModal').classList.remove('open');
+});
+
+// START DAILY ROUND
+$('btnBegin').addEventListener('click', () => {
+  S.mode = 'daily';
+  S.activeQuestions = getGlobalDailyQuestions();
+  S.qIdx = 0;
+  S.score = 0;
+  document.documentElement.style.setProperty('--tc', '#ff8a3d');
+  $('quizOverlay').classList.add('open');
+  loadQuestion();
+});
+
+// START SOLO TRAINING
+window.startSolo = function(name, col) {
+  S.mode = 'solo';
+  S.activeQuestions = QUESTION_BANK.slice(0, 5);
+  S.qIdx = 0;
+  S.score = 0;
+  document.documentElement.style.setProperty('--tc', col);
+  $('quizOverlay').classList.add('open');
+  loadQuestion();
+};
+
+$('btnCloseQuiz').addEventListener('click', () => {
+  clearInterval(S.timerId);
+  $('quizOverlay').classList.remove('open');
+});
+
+$('btnInvite').addEventListener('click', () => {
+  navigator.clipboard?.writeText(window.location.href);
+  alert('Invite link copied!');
+});
+
+$('btnLeagueCode').addEventListener('click', () => {
+  alert('League code "RNK-77" copied to clipboard!');
+});
+
+// INIT
 renderFriends();
 renderCity();
 renderTopics();
+initPeer1v1();
 })();
 </script>
 
