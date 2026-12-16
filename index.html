@@ -1,1301 +1,885 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0D0D0F">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>BRAINRANK · One Round Every Day</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D0D0F'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23C6FF3D' stroke-width='2.5'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23FFFFFF'%3EB%3C/text%3E%3C/svg%3E">
-<style>
-:root {
-  --bg: #0D0D0F;
-  --surface: #141419;
-  --surface-hover: #1A1A22;
-  --border: rgba(255, 255, 255, 0.12);
-  --tx: #F4F4F0;
-  --tx-muted: #8E8E98;
-  --lime: #C6FF3D;
-  --ok: #2CD598;
-  --no: #FF4772;
-  --font: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  
-  /* Topic Palette */
-  --c-play: #FF5B84;
-  --c-space: #7062FE;
-  --c-food: #FF8A3D;
-  --c-tech: #2CD598;
-  --c-animals: #FF5B84;
-  --c-geo: #3EA3FE;
-}
-
-[data-theme="cyber"] {
-  --bg: #070913;
-  --surface: #0E1322;
-  --border: rgba(0, 242, 255, 0.2);
-  --lime: #00F2FF;
-  --c-play: #00F2FF;
-  --c-space: #845EC2;
-  --c-food: #FF6F91;
-  --c-tech: #00F2FF;
-  --c-animals: #FF9671;
-  --c-geo: #2C73D2;
-}
-
-[data-theme="sunset"] {
-  --bg: #110B11;
-  --surface: #1C111E;
-  --border: rgba(255, 138, 61, 0.2);
-  --lime: #FFB454;
-  --c-play: #FF5400;
-  --c-space: #9D4EDD;
-  --c-food: #FF5400;
-  --c-tech: #FF9E00;
-  --c-animals: #FF0054;
-  --c-geo: #3F88C5;
-}
-
-[data-theme="pastel"] {
-  --bg: #14161D;
-  --surface: #1E222D;
-  --border: rgba(255, 255, 255, 0.14);
-  --lime: #FEE440;
-  --c-play: #F15BB5;
-  --c-space: #9B5DE5;
-  --c-food: #FEE440;
-  --c-tech: #00F5D4;
-  --c-animals: #F15BB5;
-  --c-geo: #00BBF9;
-}
-
-[data-theme="mono"] {
-  --bg: #000000;
-  --surface: #111111;
-  --border: rgba(255, 255, 255, 0.2);
-  --lime: #FFFFFF;
-  --c-play: #FFFFFF;
-  --c-space: #3A3A3A;
-  --c-food: #525252;
-  --c-tech: #6B6B6B;
-  --c-animals: #848484;
-  --c-geo: #A0A0A0;
-}
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  min-height: 100%;
-  background: var(--bg);
-  color: var(--tx);
-  font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  display: flex;
-  justify-content: center;
-  padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0)) max(28px, env(safe-area-inset-bottom, 0)) max(16px, env(safe-area-inset-left, 0));
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(112, 98, 254, 0.08), transparent 45%),
-    radial-gradient(ellipse at 100% 50%, rgba(198, 255, 61, 0.05), transparent 40%),
-    var(--bg);
-}
-
-.app {
-  width: 100%;
-  max-width: 480px;
-  padding: 16px 0 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* BRAND HEADER */
-.header-card {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 4px 0 8px;
-}
-
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  width: 46px;
-  height: 46px;
-  background: #0D0D0F;
-  border: 2px solid var(--lime);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 16px rgba(198, 255, 61, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-}
-
-.brand-title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  line-height: 1;
-}
-
-.wordmark-brain {
-  font-size: 38px;
-  font-weight: 900;
-  font-stretch: 66%;
-  letter-spacing: -1.2px;
-  color: #FFFFFF;
-}
-
-.wordmark-rank {
-  background: #FFFFFF;
-  color: #0D0D0F;
-  font-size: 34px;
-  font-weight: 900;
-  font-stretch: 66%;
-  letter-spacing: -0.8px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
-}
-
-.brand-meta {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tx-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.brand-meta .xp-val {
-  color: var(--lime);
-}
-
-.streak-badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-weight: 850;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.streak-badge svg {
-  color: #FF8A3D;
-}
-
-/* PLAYER BAR */
-.player-bar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.player-kicker {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--tx-muted);
-}
-
-.player-input {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
-  font-family: var(--font);
-  font-size: 18px;
-  font-weight: 850;
-  font-stretch: 68%;
-  letter-spacing: -0.2px;
-  outline: none;
-  width: 140px;
-  transition: border-color 0.15s;
-}
-
-.player-input:focus {
-  border-bottom-color: var(--lime);
-}
-
-/* PLAY BUTTON */
-.btn-main-play {
-  width: 100%;
-  height: 64px;
-  background: var(--c-play);
-  border: 2.5px solid #FFFFFF;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  color: #0D0D0F;
-  font-family: var(--font);
-  font-size: 28px;
-  font-weight: 900;
-  font-stretch: 65%;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(255, 91, 132, 0.35);
-  transition: transform 0.1s, filter 0.1s;
-}
-
-.btn-main-play:active {
-  transform: scale(0.985);
-  filter: brightness(0.92);
-}
-
-.btn-main-play .play-meta {
-  font-size: 12px;
-  font-weight: 850;
-  background: #0D0D0F;
-  color: #FFFFFF;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.08em;
-}
-
-/* SECTION LABEL */
-.section-label {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tx-muted);
-  margin-top: 4px;
-}
-
-/* TOPIC STRIPS */
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.topic-card {
-  width: 100%;
-  min-height: 74px;
-  border-radius: 12px;
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.12s, filter 0.12s;
-  position: relative;
-  overflow: hidden;
-}
-
-.topic-card:active {
-  transform: scale(0.985);
-  filter: brightness(0.92);
-}
-
-.topic-card::after {
-  content: "→";
-  margin-left: auto;
-  font-size: 22px;
-  font-weight: 900;
-  opacity: 0.85;
-}
-
-.topic-icon-wrap {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.topic-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.topic-title {
-  font-size: 26px;
-  font-weight: 900;
-  font-stretch: 66%;
-  letter-spacing: -0.4px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.topic-blurb {
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.88;
-  line-height: 1.2;
-}
-
-.card-space { background: var(--c-space); color: #FFFFFF; }
-.card-food { background: var(--c-food); color: #0D0D0F; }
-.card-tech { background: var(--c-tech); color: #0D0D0F; }
-.card-animals { background: var(--c-animals); color: #0D0D0F; }
-.card-geo { background: var(--c-geo); color: #0D0D0F; }
-
-/* LEADERBOARD BUTTON */
-.btn-dark-board {
-  width: 100%;
-  height: 58px;
-  background: var(--surface);
-  border: 2px solid #FFFFFF;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  color: #FFFFFF;
-  font-family: var(--font);
-  font-size: 24px;
-  font-weight: 900;
-  font-stretch: 66%;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: transform 0.1s;
-}
-
-.btn-dark-board:active {
-  transform: scale(0.985);
-}
-
-/* FOOTER CONTROLS */
-.footer-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-
-.palette-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.palette-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tx-muted);
-}
-
-.palette-swatches {
-  display: flex;
-  gap: 6px;
-}
-
-.swatch-btn {
-  width: 32px;
-  height: 22px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  cursor: pointer;
-  display: flex;
-  overflow: hidden;
-  padding: 0;
-  background: none;
-}
-
-.swatch-btn.active {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 1px;
-}
-
-.swatch-btn span {
-  flex: 1;
-  height: 100%;
-}
-
-.sound-btn {
-  background: transparent;
-  border: none;
-  border-top: 1px solid var(--border);
-  color: var(--tx-muted);
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-  text-align: center;
-  padding: 12px 0 4px;
-  transition: color 0.15s;
-}
-
-.sound-btn:hover {
-  color: #FFFFFF;
-}
-
-/* QUIZ VIEW */
-.quiz-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  animation: viewIn 0.18s ease-out;
-}
-
-.quiz-topbar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.quiz-meta-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tx-muted);
-}
-
-.quiz-pips {
-  display: flex;
-  gap: 6px;
-}
-
-.quiz-pip {
-  flex: 1;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  transition: background 0.15s;
-}
-
-.quiz-pip.active { background: #FFFFFF; }
-.quiz-pip.correct { background: var(--ok); }
-.quiz-pip.wrong { background: var(--no); }
-
-.timer-track {
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.timer-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--lime);
-  transition: width 0.1s linear;
-}
-
-.question-card {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  padding: 28px 22px;
-  text-align: center;
-  min-height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.question-prompt {
-  font-size: clamp(23px, 6.2vw, 30px);
-  font-weight: 850;
-  font-stretch: 66%;
-  line-height: 1.14;
-  letter-spacing: -0.2px;
-}
-
-.answer-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.answer-tile {
-  width: 100%;
-  min-height: 62px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: #FFFFFF;
-  font-family: var(--font);
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: left;
-  transition: transform 0.1s, border-color 0.1s, background 0.1s;
-}
-
-.answer-tile:active {
-  transform: scale(0.985);
-}
-
-.answer-badge {
-  width: 34px;
-  height: 34px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-
-.answer-tile.correct {
-  background: rgba(44, 213, 152, 0.15);
-  border-color: var(--ok);
-  color: var(--ok);
-}
-
-.answer-tile.wrong {
-  background: rgba(255, 71, 114, 0.15);
-  border-color: var(--no);
-  color: var(--no);
-}
-
-/* LEADERBOARD VIEW */
-.board-screen {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 18px;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  animation: viewIn 0.18s ease-out;
-}
-
-.board-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.board-title {
-  font-size: 28px;
-  font-weight: 900;
-  font-stretch: 66%;
-  letter-spacing: -0.5px;
-}
-
-.board-tabs {
-  display: flex;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  padding: 3px;
-  gap: 4px;
-}
-
-.board-tab {
-  background: none;
-  border: none;
-  color: var(--tx-muted);
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.board-tab.active {
-  background: #FFFFFF;
-  color: #0D0D0F;
-}
-
-.board-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.board-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 4px;
-  border-top: 1px solid var(--border);
-}
-
-.board-item:first-child {
-  border-top: none;
-}
-
-.board-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.board-pos {
-  width: 28px;
-  font-size: 18px;
-  font-weight: 900;
-  font-stretch: 68%;
-  color: var(--lime);
-}
-
-.board-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 850;
-  font-size: 15px;
-  color: #0D0D0F;
-}
-
-.board-user {
-  font-size: 16px;
-  font-weight: 750;
-}
-
-.board-score {
-  font-size: 20px;
-  font-weight: 900;
-  font-stretch: 68%;
-}
-
-/* RESULTS VIEW */
-.results-screen {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 18px;
-  padding: 32px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
-  animation: viewIn 0.18s ease-out;
-}
-
-.res-kicker {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tx-muted);
-}
-
-.res-score {
-  font-size: 92px;
-  font-weight: 900;
-  font-stretch: 64%;
-  line-height: 1;
-  color: var(--lime);
-  letter-spacing: -2px;
-}
-
-.res-pill {
-  font-size: 16px;
-  font-weight: 850;
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border);
-  padding: 6px 18px;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
-}
-
-@keyframes viewIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-[hidden] { display: none !important; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BRAINRANK - Daily Trivia</title>
+  <meta name="theme-color" content="#0D0D0F">
+  <meta name="description" content="Mobile-first daily trivia. One round a day at 8 PM. 7 questions, 12 seconds each.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght,wdth@0,400..900,62..100;1,400..900,62..100&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0D0D0F;
+      --text: #F4F4F0;
+      --text-muted: #A9A9B2;
+      --correct: #3DDC84;
+      --wrong: #FF5A5F;
+      --lime: #C6FF3D;
+      --a: #5CC8FF;
+      --b: #8EA2FF;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Archivo', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    .font-condensed {
+      font-family: 'Archivo', sans-serif;
+      font-stretch: 64%;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .liquid-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 18px;
+    }
+    .radial-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--a) 18%, transparent) 0%, transparent 55%),
+        radial-gradient(circle at 100% 40%, color-mix(in srgb, var(--b) 12%, transparent) 0%, transparent 50%);
+    }
+    .btn-press:active {
+      transform: scale(0.98);
+      transition: transform 0.08s ease;
+    }
+  </style>
 </head>
 <body>
+  <div class="radial-ambient" id="ambient-bg"></div>
+  <div id="root" class="relative z-10 min-h-screen flex flex-col items-center"></div>
 
-<main class="app">
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
 
-  <!-- HEADER -->
-  <header class="header-card">
-    <div class="brand-lockup">
-      <!-- Dark icon with neon lime border & custom brain glyph -->
-      <div class="brand-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1.2.48 2.3 1.26 3.1A4.5 4.5 0 0 0 4 13.5c0 1.3.56 2.47 1.45 3.3A4.5 4.5 0 0 0 9.5 21"/>
-          <path d="M14.5 2A4.5 4.5 0 0 1 19 6.5c0 1.2-.48 2.3-1.26 3.1A4.5 4.5 0 0 1 20 13.5c0 1.3-.56 2.47-1.45 3.3A4.5 4.5 0 0 1 14.5 21"/>
-          <path d="M12 2v19"/>
-          <path d="M8 8c1.3 1 2.4 1 4 1"/>
-          <path d="M16 8c-1.3 1-2.4 1-4 1"/>
-          <path d="M8 15c1.3 0 2.4 0 4-1"/>
-          <path d="M16 15c-1.3 0-2.4 0-4-1"/>
-        </svg>
-      </div>
-      <div class="brand-title-wrap">
-        <div class="brand-row">
-          <span class="wordmark-brain">BRAIN</span>
-          <span class="wordmark-rank">RANK</span>
-        </div>
-        <div class="brand-meta">
-          <span id="rankTitle">Rookie</span>
-          <span>·</span>
-          <span class="xp-val"><strong id="xpDisplay">120</strong> XP</span>
-        </div>
-      </div>
-    </div>
-    <div class="streak-badge" aria-label="7 day streak">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2c1.5 3 4 5 4 9 0 3.5-2.5 6-4 8-1.5-2-4-4.5-4-8 0-4 2.5-6 4-9z"/>
-      </svg>
-      <span id="streakCount">7</span>
-    </div>
-  </header>
+    const THEMES = [
+      { name: "Geography", a: "#5CC8FF", b: "#8EA2FF" },
+      { name: "People", a: "#FFD84D", b: "#FFB454" },
+      { name: "Nature", a: "#6EE7A0", b: "#5EEAD4" },
+      { name: "Science", a: "#B79CFF", b: "#8EA2FF" },
+      { name: "History", a: "#FFB454", b: "#FF8A6B" },
+      { name: "Food & Drink", a: "#FF8A6B", b: "#FF9EC4" },
+      { name: "Entertainment", a: "#FF9EC4", b: "#B79CFF" },
+      { name: "Sport", a: "#4FD1C5", b: "#6EE7A0" },
+      { name: "Pictures", a: "#8EA2FF", b: "#4FD1C5", emoji: "🏛️" },
+      { name: "Art & Books", a: "#E0B88A", b: "#FFD84D" }
+    ];
 
-  <!-- MAIN HOME VIEW -->
-  <div id="viewHome" style="display:flex;flex-direction:column;gap:16px;">
-    <!-- PLAYER BAR -->
-    <div class="player-bar">
-      <span class="player-kicker">Your Name</span>
-      <input type="text" class="player-input" id="playerName" value="PLAYER" maxlength="14" spellcheck="false">
-    </div>
+    const SAMPLE_QUESTIONS = {
+      "Geography": [
+        { id: 1, text: "Which sea borders the north of Turkey?", options: ["Black Sea", "Red Sea", "Baltic Sea", "Caspian Sea"], correct: 0 },
+        { id: 2, text: "What is the capital city of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Brisbane"], correct: 2 },
+        { id: 3, text: "Which European river flows through four national capitals?", options: ["Rhine", "Danube", "Volga", "Elbe"], correct: 1 },
+        { id: 4, text: "Which African country has the longest coastline?", options: ["Madagascar", "Somalia", "South Africa", "Egypt"], correct: 1 },
+        { id: 5, text: "What is the highest mountain peak in North America?", options: ["Mount Logan", "Denali", "Mount Rainier", "Mount Whitney"], correct: 1 },
+        { id: 6, text: "Which island country is located nearest to Mozambique?", options: ["Seychelles", "Mauritius", "Madagascar", "Comoros"], correct: 2 },
+        { id: 7, text: "In which country is the world's most remote inhabited island group, Tristan da Cunha?", options: ["United Kingdom", "France", "Norway", "Chile"], correct: 0 }
+      ],
+      "Science": [
+        { id: 1, text: "What is the most abundant gas in Earth's atmosphere?", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Argon"], correct: 1 },
+        { id: 2, text: "What is the chemical symbol for potassium?", options: ["P", "Po", "K", "Pt"], correct: 2 },
+        { id: 3, text: "Which planet in our solar system has the most moons?", options: ["Jupiter", "Saturn", "Uranus", "Neptune"], correct: 1 },
+        { id: 4, text: "What subatomic particle carries no electrical charge?", options: ["Proton", "Electron", "Neutron", "Positron"], correct: 2 },
+        { id: 5, text: "What is the hardest known natural mineral?", options: ["Quartz", "Diamond", "Corundum", "Topaz"], correct: 1 },
+        { id: 6, text: "How long does sunlight take to reach Earth?", options: ["About 8 minutes", "About 2 minutes", "About 15 minutes", "Instantaneous"], correct: 0 },
+        { id: 7, text: "Which enzyme in human saliva begins the breakdown of starches?", options: ["Pepsin", "Amylase", "Lipase", "Trypsin"], correct: 1 }
+      ]
+    };
 
-    <!-- DAILY PLAY BUTTON -->
-    <button class="btn-main-play" id="btnPlayDaily">
-      <span>DAILY ROUND</span>
-      <span class="play-meta">7 Qs · 12s</span>
-      <span>→</span>
-    </button>
-
-    <div class="section-label">Or Choose A Topic</div>
-
-    <!-- CHUNKY COLOR-BLOCK TOPIC STRIPS -->
-    <div class="topic-list">
-      <!-- SPACE -->
-      <div class="topic-card card-space" data-topic="space">
-        <div class="topic-icon-wrap">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
-            <circle cx="12" cy="12" r="6"/>
-          </svg>
-        </div>
-        <div class="topic-text">
-          <span class="topic-title">Space</span>
-          <span class="topic-blurb">Planets, probes and one very large volcano</span>
-        </div>
-      </div>
-
-      <!-- FOOD & DRINK -->
-      <div class="topic-card card-food" data-topic="food">
-        <div class="topic-icon-wrap">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-            <line x1="6" y1="1" x2="6" y2="4"/>
-            <line x1="10" y1="1" x2="10" y2="4"/>
-            <line x1="14" y1="1" x2="14" y2="4"/>
-          </svg>
-        </div>
-        <div class="topic-text">
-          <span class="topic-title">Food & Drink</span>
-          <span class="topic-blurb">Spices, cheese and where it all started</span>
-        </div>
-      </div>
-
-      <!-- TECH -->
-      <div class="topic-card card-tech" data-topic="tech">
-        <div class="topic-icon-wrap">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"/>
-            <rect x="9" y="9" width="6" height="6"/>
-            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-          </svg>
-        </div>
-        <div class="topic-text">
-          <span class="topic-title">Tech</span>
-          <span class="topic-blurb">Code, chips and the early web</span>
-        </div>
-      </div>
-
-      <!-- ANIMALS -->
-      <div class="topic-card card-animals" data-topic="animals">
-        <div class="topic-icon-wrap">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <circle cx="11" cy="4" r="2"/>
-            <circle cx="18" cy="8" r="2"/>
-            <circle cx="20" cy="16" r="2"/>
-            <path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/>
-          </svg>
-        </div>
-        <div class="topic-text">
-          <span class="topic-title">Animals</span>
-          <span class="topic-blurb">Hearts, herds and surprising records</span>
-        </div>
-      </div>
-
-      <!-- GEOGRAPHY -->
-      <div class="topic-card card-geo" data-topic="geo">
-        <div class="topic-icon-wrap">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="2" y1="12" x2="22" y2="12"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-        </div>
-        <div class="topic-text">
-          <span class="topic-title">Geography</span>
-          <span class="topic-blurb">Rivers, borders and tiny countries</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- LEADERBOARD BUTTON -->
-    <button class="btn-dark-board" id="btnOpenBoard">
-      <span>LEADERBOARD</span>
-      <span>→</span>
-    </button>
-
-    <!-- FOOTER CONTROLS -->
-    <footer class="footer-controls">
-      <div class="palette-row">
-        <span class="palette-label">COLOURS · <strong id="activeThemeLabel">MIDNIGHT</strong></span>
-        <div class="palette-swatches">
-          <button class="swatch-btn active" data-theme-name="midnight" aria-label="Midnight theme">
-            <span style="background:#101018"></span><span style="background:#C6FF3D"></span>
-          </button>
-          <button class="swatch-btn" data-theme-name="cyber" aria-label="Cyber theme">
-            <span style="background:#070913"></span><span style="background:#00F2FF"></span>
-          </button>
-          <button class="swatch-btn" data-theme-name="sunset" aria-label="Sunset theme">
-            <span style="background:#110B11"></span><span style="background:#FF8A3D"></span>
-          </button>
-          <button class="swatch-btn" data-theme-name="pastel" aria-label="Pastel theme">
-            <span style="background:#14161D"></span><span style="background:#FEE440"></span>
-          </button>
-          <button class="swatch-btn" data-theme-name="mono" aria-label="Monochrome theme">
-            <span style="background:#000000"></span><span style="background:#FFFFFF"></span>
-          </button>
-        </div>
-      </div>
-      <button class="sound-btn" id="btnToggleSound">SOUND ON</button>
-    </footer>
-  </div>
-
-  <!-- QUIZ VIEW -->
-  <div id="viewQuiz" class="quiz-screen" hidden>
-    <div class="quiz-topbar">
-      <div class="quiz-meta-line">
-        <span id="quizCategoryName">SPACE</span>
-        <span id="quizProgressLabel">QUESTION 1 OF 7</span>
-      </div>
-      <div class="quiz-pips" id="quizPips">
-        <div class="quiz-pip active"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-      </div>
-      <div class="timer-track">
-        <div class="timer-fill" id="quizTimerFill"></div>
-      </div>
-    </div>
-
-    <div class="question-card">
-      <div class="question-prompt" id="questionPrompt">Which planet has the solar system's largest volcano, Olympus Mons?</div>
-    </div>
-
-    <div class="answer-list" id="answerList">
-      <button class="answer-tile"><span class="answer-badge">A</span><span class="answer-text">Venus</span></button>
-      <button class="answer-tile"><span class="answer-badge">B</span><span class="answer-text">Mars</span></button>
-      <button class="answer-tile"><span class="answer-badge">C</span><span class="answer-text">Jupiter</span></button>
-      <button class="answer-tile"><span class="answer-badge">D</span><span class="answer-text">Mercury</span></button>
-    </div>
-  </div>
-
-  <!-- LEADERBOARD VIEW -->
-  <div id="viewBoard" class="board-screen" hidden>
-    <div class="board-header">
-      <h2 class="board-title">LEADERBOARD</h2>
-      <div class="board-tabs">
-        <button class="board-tab active" id="tabFriends">Friends</button>
-        <button class="board-tab" id="tabCity">City</button>
-      </div>
-    </div>
-
-    <div class="board-rows" id="boardRows">
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">1</span>
-          <div class="board-avatar" style="background:#C6FF3D;">S</div>
-          <span class="board-user">Sam M.</span>
-        </div>
-        <span class="board-score">41 pts</span>
-      </div>
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">2</span>
-          <div class="board-avatar" style="background:#7062FE;color:#FFF;">P</div>
-          <span class="board-user" id="boardSelfName">PLAYER (You)</span>
-        </div>
-        <span class="board-score">38 pts</span>
-      </div>
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">3</span>
-          <div class="board-avatar" style="background:#FF8A3D;">E</div>
-          <span class="board-user">Elena R.</span>
-        </div>
-        <span class="board-score">34 pts</span>
-      </div>
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">4</span>
-          <div class="board-avatar" style="background:#2CD598;">D</div>
-          <span class="board-user">David K.</span>
-        </div>
-        <span class="board-score">29 pts</span>
-      </div>
-    </div>
-
-    <button class="btn-dark-board" id="btnCloseBoard" style="margin-top:10px;">
-      <span>BACK TO HOME</span>
-      <span>→</span>
-    </button>
-  </div>
-
-  <!-- RESULTS VIEW -->
-  <div id="viewResults" class="results-screen" hidden>
-    <div class="res-kicker">ROUND FINISHED</div>
-    <div class="res-score" id="resScore">6/7</div>
-    <div class="res-pill">+120 XP EARNED</div>
-    <p style="color:#B4B4BC;font-size:15px;max-width:280px;line-height:1.4;">
-      Cracking round! Your answers are locked in and your leaderboard standing is updated.
-    </p>
-    <button class="btn-dark-board" id="btnFinishRound" style="margin-top:12px;">
-      <span>CONTINUE</span>
-      <span>→</span>
-    </button>
-  </div>
-
-</main>
-
-<script>
-// Web Audio Synthesizer
-let soundEnabled = true;
-let audioCtx = null;
-
-function initAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-}
-
-function playBeep(freq, type, duration, delay = 0) {
-  if (!soundEnabled) return;
-  initAudio();
-  setTimeout(() => {
-    try {
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {}
-  }, delay);
-}
-
-function playTap() { playBeep(520, "triangle", 0.04); }
-function playCorrect() {
-  playBeep(523.25, "sine", 0.12, 0);
-  playBeep(659.25, "sine", 0.16, 80);
-  playBeep(783.99, "sine", 0.22, 160);
-}
-function playWrong() {
-  playBeep(180, "sawtooth", 0.18, 0);
-  playBeep(140, "sawtooth", 0.24, 110);
-}
-
-// Question Banks
-const QUESTIONS = {
-  space: [
-    { q: "Which planet has the solar system's largest volcano, Olympus Mons?", options: ["Venus", "Mars", "Jupiter", "Mercury"], ans: 1 },
-    { q: "Approximately how long does sunlight take to reach Earth?", options: ["8 seconds", "8 minutes", "8 hours", "1 day"], ans: 1 },
-    { q: "What is the nearest spiral galaxy to our Milky Way?", options: ["Triangulum", "Andromeda", "Sombrero", "Whirlpool"], ans: 1 },
-    { q: "Which planet rotates on its side at an axial tilt of 98 degrees?", options: ["Neptune", "Uranus", "Saturn", "Venus"], ans: 1 },
-    { q: "What was the first artificial satellite launched into space in 1957?", options: ["Vanguard", "Sputnik 1", "Explorer 1", "Vostok"], ans: 1 },
-    { q: "What is the boundary around a black hole where nothing escapes?", options: ["Photon Sphere", "Event Horizon", "Singularity", "Accretion Disk"], ans: 1 },
-    { q: "Which of Jupiter's moons is the most volcanically active body in our system?", options: ["Europa", "Io", "Ganymede", "Callisto"], ans: 1 }
-  ],
-  food: [
-    { q: "Where was the Caesar salad originally invented in the 1920s?", options: ["Rome, Italy", "Tijuana, Mexico", "Paris, France", "New York, USA"], ans: 1 },
-    { q: "Which precious spice is harvested from the purple Crocus sativus flower?", options: ["Cardamom", "Saffron", "Vanilla", "Cinnamon"], ans: 1 },
-    { q: "What type of pasta translates from Italian to 'little worms'?", options: ["Spaghetti", "Vermicelli", "Fettuccine", "Linguine"], ans: 1 },
-    { q: "Which fruit is hailed as the 'King of Fruits' across Southeast Asia?", options: ["Mango", "Durian", "Jackfruit", "Rambutan"], ans: 1 },
-    { q: "In traditional sushi making, what does 'Nori' refer to?", options: ["Raw Tuna", "Seaweed Sheet", "Seasoned Rice", "Pickled Ginger"], ans: 1 },
-    { q: "Roquefort blue cheese is traditionally made from the milk of which animal?", options: ["Cow", "Sheep", "Goat", "Buffalo"], ans: 1 },
-    { q: "What citrus oil provides Earl Grey tea with its signature aroma?", options: ["Bergamot", "Lemon zest", "Blood Orange", "Yuzu"], ans: 0 }
-  ],
-  tech: [
-    { q: "In what year was the original Apple iPhone released?", options: ["2005", "2007", "2009", "2010"], ans: 1 },
-    { q: "What does HTTP stand for in internet protocol addresses?", options: ["HyperText Transfer Protocol", "High Tech Transmission Path", "Hyperlink Text Process", "Host Terminal Port"], ans: 0 },
-    { q: "Who created the open-source Linux operating system kernel in 1991?", options: ["Steve Wozniak", "Linus Torvalds", "Richard Stallman", "Ken Thompson"], ans: 1 },
-    { q: "Which language was originally code-named 'Mocha' by Netscape?", options: ["Python", "JavaScript", "Ruby", "Java"], ans: 1 },
-    { q: "What standard port is used for encrypted HTTPS web traffic?", options: ["80", "443", "8080", "22"], ans: 1 },
-    { q: "Which technology company developed TypeScript?", options: ["Google", "Microsoft", "Meta", "Apple"], ans: 1 },
-    { q: "What does CSS stand for in web engineering?", options: ["Computer Screen Styles", "Cascading Style Sheets", "Creative Site Syntax", "Core Sheet System"], ans: 1 }
-  ],
-  animals: [
-    { q: "How many hearts does an octopus possess?", options: ["One", "Three", "Four", "Eight"], ans: 1 },
-    { q: "What is the only mammal capable of sustained flapping flight?", options: ["Flying Squirrel", "Bat", "Sugar Glider", "Colugo"], ans: 1 },
-    { q: "What colour is a polar bear's skin beneath its dense fur?", options: ["White", "Black", "Pink", "Pale Grey"], ans: 1 },
-    { q: "Which bird has the largest wingspan of any living species?", options: ["Wandering Albatross", "Golden Eagle", "Andean Condor", "Pelican"], ans: 0 },
-    { q: "A gathering of flamingos is formally known as what?", options: ["Gaggle", "Flamboyance", "Symphony", "Parade"], ans: 1 },
-    { q: "Which marsupial delivers the strongest bite relative to its body mass?", options: ["Kangaroo", "Tasmanian Devil", "Wombat", "Koala"], ans: 1 },
-    { q: "What is the world's fastest land mammal?", options: ["Pronghorn", "Cheetah", "Springbok", "Lion"], ans: 1 }
-  ],
-  geo: [
-    { q: "What is the smallest independent sovereign state in the world by area?", options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], ans: 1 },
-    { q: "Which international river flows through the highest number of countries?", options: ["Nile", "Danube", "Amazon", "Rhine"], ans: 1 },
-    { q: "What is the planned federal capital city of Australia?", options: ["Sydney", "Canberra", "Melbourne", "Brisbane"], ans: 1 },
-    { q: "In which massive mountain system does Mount Everest reside?", options: ["Andes", "Himalayas", "Alps", "Rockies"], ans: 1 },
-    { q: "Which East African nation was historically known as Abyssinia?", options: ["Kenya", "Ethiopia", "Sudan", "Eritrea"], ans: 1 },
-    { q: "What is the world's oldest and deepest freshwater lake by volume?", options: ["Lake Superior", "Lake Baikal", "Lake Victoria", "Lake Tanganyika"], ans: 1 },
-    { q: "Which South American plateau is the driest non-polar desert on Earth?", options: ["Sahara", "Atacama", "Gobi", "Mojave"], ans: 1 }
-  ]
-};
-
-// State
-let currentTopicKey = "space";
-let questionBank = QUESTIONS.space;
-let currentQuestionIndex = 0;
-let roundScore = 0;
-let timerTimer = null;
-let timerSeconds = 12;
-
-// Elements
-const viewHome = document.getElementById("viewHome");
-const viewQuiz = document.getElementById("viewQuiz");
-const viewBoard = document.getElementById("viewBoard");
-const viewResults = document.getElementById("viewResults");
-const playerNameInput = document.getElementById("playerName");
-const boardSelfName = document.getElementById("boardSelfName");
-
-// Name update
-playerNameInput.addEventListener("input", (e) => {
-  const val = e.target.value.trim().toUpperCase() || "PLAYER";
-  boardSelfName.textContent = `${val} (You)`;
-});
-
-// Sound Toggle
-const btnToggleSound = document.getElementById("btnToggleSound");
-btnToggleSound.addEventListener("click", () => {
-  soundEnabled = !soundEnabled;
-  btnToggleSound.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
-  playTap();
-});
-
-// Swatches
-document.querySelectorAll(".swatch-btn").forEach((swatch) => {
-  swatch.addEventListener("click", () => {
-    playTap();
-    document.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("active"));
-    swatch.classList.add("active");
-    const theme = swatch.getAttribute("data-theme-name");
-    document.documentElement.setAttribute("data-theme", theme === "midnight" ? "" : theme);
-    document.getElementById("activeThemeLabel").textContent = theme.toUpperCase();
-  });
-});
-
-// Navigation
-function openQuiz(topicKey) {
-  playTap();
-  currentTopicKey = topicKey;
-  questionBank = QUESTIONS[topicKey] || QUESTIONS.space;
-  currentQuestionIndex = 0;
-  roundScore = 0;
-
-  document.getElementById("quizCategoryName").textContent = topicKey.toUpperCase();
-  viewHome.hidden = true;
-  viewBoard.hidden = true;
-  viewResults.hidden = true;
-  viewQuiz.hidden = false;
-
-  renderQuestion();
-}
-
-document.querySelectorAll(".topic-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    const topic = card.getAttribute("data-topic");
-    openQuiz(topic);
-  });
-});
-
-document.getElementById("btnPlayDaily").addEventListener("click", () => {
-  openQuiz("geo");
-});
-
-document.getElementById("btnOpenBoard").addEventListener("click", () => {
-  playTap();
-  viewHome.hidden = true;
-  viewBoard.hidden = false;
-});
-
-document.getElementById("btnCloseBoard").addEventListener("click", () => {
-  playTap();
-  viewBoard.hidden = true;
-  viewHome.hidden = false;
-});
-
-document.getElementById("btnFinishRound").addEventListener("click", () => {
-  playTap();
-  viewResults.hidden = true;
-  viewHome.hidden = false;
-});
-
-// Quiz Engine
-function renderQuestion() {
-  clearInterval(timerTimer);
-  const qData = questionBank[currentQuestionIndex];
-  
-  document.getElementById("quizProgressLabel").textContent = `QUESTION ${currentQuestionIndex + 1} OF ${questionBank.length}`;
-  document.getElementById("questionPrompt").textContent = qData.q;
-
-  // Pips
-  const pips = document.querySelectorAll(".quiz-pip");
-  pips.forEach((pip, idx) => {
-    pip.className = "quiz-pip";
-    if (idx <= currentQuestionIndex) pip.classList.add("active");
-  });
-
-  // Render Answers
-  const answerList = document.getElementById("answerList");
-  answerList.innerHTML = "";
-  const letters = ["A", "B", "C", "D"];
-
-  qData.options.forEach((opt, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "answer-tile";
-    btn.innerHTML = `<span class="answer-badge">${letters[idx]}</span><span>${opt}</span>`;
-    btn.addEventListener("click", () => submitAnswer(idx, btn));
-    answerList.appendChild(btn);
-  });
-
-  // Start 12s timer
-  timerSeconds = 12;
-  const fill = document.getElementById("quizTimerFill");
-  fill.style.width = "100%";
-
-  timerTimer = setInterval(() => {
-    timerSeconds -= 0.1;
-    const pct = Math.max(0, (timerSeconds / 12) * 100);
-    fill.style.width = `${pct}%`;
-    if (timerSeconds <= 0) {
-      clearInterval(timerTimer);
-      onTimeout();
+    function getQuestionsForTheme(themeName) {
+      if (SAMPLE_QUESTIONS[themeName]) return SAMPLE_QUESTIONS[themeName];
+      return [
+        { id: 1, text: "What is the primary foundation of " + themeName + " studies?", options: ["Observation", "Hypothesis", "Calculation", "Tradition"], correct: 0 },
+        { id: 2, text: "Which milestone marked the modern breakthrough in this field?", options: ["1859", "1905", "1969", "1945"], correct: 1 },
+        { id: 3, text: "Which standard metric is universally applied here?", options: ["Relative index", "Absolute scale", "Median ratio", "Deviation mark"], correct: 1 },
+        { id: 4, text: "Who was credited with pioneering this discipline in Britain?", options: ["Alan Turing", "Charles Babbage", "Ada Lovelace", "Humphry Davy"], correct: 2 },
+        { id: 5, text: "Which region historically influenced this tradition most?", options: ["The Mediterranean", "Northern Europe", "Central Asia", "The Levant"], correct: 0 },
+        { id: 6, text: "What primary classification applies to top tier entries?", options: ["Grade A", "Standard II", "Class 1", "Alpha Core"], correct: 2 },
+        { id: 7, text: "What is the rarest recorded occurrence in this category?", options: ["Double event", "Singular shift", "Zero anomaly", "Triple peak"], correct: 1 }
+      ];
     }
-  }, 100);
-}
 
-function submitAnswer(choiceIdx, btnElem) {
-  clearInterval(timerTimer);
-  const qData = questionBank[currentQuestionIndex];
-  const allTiles = document.querySelectorAll(".answer-tile");
-  allTiles.forEach((b) => (b.disabled = true));
+    function getLondonDateDetails() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric',
+        hour12: false
+      });
+      const parts = formatter.formatToParts(now).reduce((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+      const hour = parseInt(parts.hour, 10);
+      const minute = parseInt(parts.minute, 10);
+      const second = parseInt(parts.second, 10);
 
-  const pips = document.querySelectorAll(".quiz-pip");
-  if (choiceIdx === qData.ans) {
-    btnElem.classList.add("correct");
-    playCorrect();
-    roundScore++;
-    if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("correct");
-  } else {
-    btnElem.classList.add("wrong");
-    if (allTiles[qData.ans]) allTiles[qData.ans].classList.add("correct");
-    playWrong();
-    if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("wrong");
-  }
+      let secondsUntilClose;
+      let roundDateKey;
+      let dayOfYear;
 
-  setTimeout(nextStep, 1200);
-}
+      const d = new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+      const startOfYear = new Date(Date.UTC(parts.year, 0, 1));
+      dayOfYear = Math.floor((d - startOfYear) / (1000 * 60 * 60 * 24));
 
-function onTimeout() {
-  const qData = questionBank[currentQuestionIndex];
-  const allTiles = document.querySelectorAll(".answer-tile");
-  allTiles.forEach((b) => (b.disabled = true));
-  if (allTiles[qData.ans]) allTiles[qData.ans].classList.add("correct");
-  playWrong();
+      if (hour < 20) {
+        secondsUntilClose = ((19 - hour) * 3600) + ((59 - minute) * 60) + (60 - second);
+        roundDateKey = parts.year + "-" + parts.month + "-" + parts.day + "-prev";
+      } else {
+        secondsUntilClose = ((23 - hour + 20) * 3600) + ((59 - minute) * 60) + (60 - second);
+        roundDateKey = parts.year + "-" + parts.month + "-" + parts.day + "-cur";
+        dayOfYear += 1;
+      }
 
-  const pips = document.querySelectorAll(".quiz-pip");
-  if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("wrong");
+      const themeIndex = Math.abs(dayOfYear) % THEMES.length;
+      const theme = THEMES[themeIndex];
+      const nextTheme = THEMES[(themeIndex + 1) % THEMES.length];
 
-  setTimeout(nextStep, 1200);
-}
+      return {
+        theme,
+        nextTheme,
+        roundDateKey,
+        secondsUntilClose,
+        hoursLeft: Math.floor(secondsUntilClose / 3600),
+        minutesLeft: Math.floor((secondsUntilClose % 3600) / 60)
+      };
+    }
 
-function nextStep() {
-  currentQuestionIndex++;
-  if (currentQuestionIndex < questionBank.length) {
-    renderQuestion();
-  } else {
-    finishQuiz();
-  }
-}
+    const DEFAULT_MEMBERS = [
+      { id: "m1", name: "Sam", streak: 12, played: true, score: 6, gradient: ["#FFD84D", "#FFB454"] },
+      { id: "m2", name: "Elena", streak: 5, played: true, score: 5, gradient: ["#5CC8FF", "#8EA2FF"] },
+      { id: "m3", name: "Marcus", streak: 3, played: false, score: 0, gradient: ["#6EE7A0", "#5EEAD4"] },
+      { id: "m4", name: "Chloe", streak: 19, played: false, score: 0, gradient: ["#FF8A6B", "#FF9EC4"] }
+    ];
 
-function finishQuiz() {
-  viewQuiz.hidden = true;
-  viewResults.hidden = false;
-  document.getElementById("resScore").textContent = `${roundScore}/${questionBank.length}`;
+    function App() {
+      const [player, setPlayer] = useState(() => {
+        try {
+          const saved = localStorage.getItem("brainrank_player");
+          return saved ? JSON.parse(saved) : null;
+        } catch { return null; }
+      });
 
-  // Update XP
-  const xpGain = roundScore * 20;
-  const xpElem = document.getElementById("xpDisplay");
-  const currentXP = parseInt(xpElem.textContent, 10) || 120;
-  xpElem.textContent = currentXP + xpGain;
-}
-</script>
+      const [league, setLeague] = useState(() => {
+        try {
+          const saved = localStorage.getItem("brainrank_league");
+          return saved ? JSON.parse(saved) : { code: "YUKO", members: DEFAULT_MEMBERS };
+        } catch { return { code: "YUKO", members: DEFAULT_MEMBERS }; }
+      });
 
+      const [history, setHistory] = useState(() => {
+        try {
+          const saved = localStorage.getItem("brainrank_history");
+          return saved ? JSON.parse(saved) : {};
+        } catch { return {}; }
+      });
+
+      const [screen, setScreen] = useState("home");
+      const [activeBoard, setActiveBoard] = useState(null);
+      const [roundState, setRoundState] = useState(getLondonDateDetails);
+      const [lastScore, setLastScore] = useState(null);
+
+      const [qIndex, setQIndex] = useState(0);
+      const [timeLeft, setTimeLeft] = useState(12);
+      const [selectedChoice, setSelectedChoice] = useState(null);
+      const [isAnswerLocked, setIsAnswerLocked] = useState(false);
+      const [answersHistory, setAnswersHistory] = useState([]);
+      const timerRef = useRef(null);
+
+      useEffect(() => {
+        const root = document.documentElement;
+        root.style.setProperty("--a", roundState.theme.a);
+        root.style.setProperty("--b", roundState.theme.b);
+
+        const interval = setInterval(() => {
+          setRoundState(getLondonDateDetails());
+        }, 1000);
+        return () => clearInterval(interval);
+      }, [roundState.theme]);
+
+      const todayPlayed = Boolean(history[roundState.roundDateKey]?.completed);
+      const todayAttempt = history[roundState.roundDateKey];
+
+      const handleSavePlayer = (displayName, city, leagueCode) => {
+        const newPlayer = {
+          id: "p_me",
+          name: displayName.trim(),
+          city: city.trim().toLowerCase(),
+          cityDisplay: city.trim(),
+          streak: 1
+        };
+        const code = (leagueCode || "YUKO").toUpperCase().slice(0, 4);
+        const newLeague = {
+          code,
+          members: [
+            ...DEFAULT_MEMBERS,
+            { id: "p_me", name: displayName.trim(), streak: 1, played: false, score: 0, gradient: [roundState.theme.a, roundState.theme.b] }
+          ]
+        };
+        localStorage.setItem("brainrank_player", JSON.stringify(newPlayer));
+        localStorage.setItem("brainrank_league", JSON.stringify(newLeague));
+        setPlayer(newPlayer);
+        setLeague(newLeague);
+      };
+
+      const handleStartQuiz = () => {
+        if (todayPlayed) return;
+        setQIndex(0);
+        setTimeLeft(12);
+        setSelectedChoice(null);
+        setIsAnswerLocked(false);
+        setAnswersHistory([]);
+        setScreen("quiz");
+      };
+
+      useEffect(() => {
+        if (screen !== "quiz" || isAnswerLocked) return;
+
+        timerRef.current = setInterval(() => {
+          setTimeLeft((prev) => {
+            if (prev <= 1) {
+              clearInterval(timerRef.current);
+              handleChoiceSelect(-1);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+
+        return () => clearInterval(timerRef.current);
+      }, [screen, qIndex, isAnswerLocked]);
+
+      const questions = useMemo(() => {
+        return getQuestionsForTheme(roundState.theme.name);
+      }, [roundState.theme.name]);
+
+      const currentQ = questions[qIndex];
+
+      const handleChoiceSelect = (index) => {
+        if (isAnswerLocked) return;
+        setIsAnswerLocked(true);
+        clearInterval(timerRef.current);
+        setSelectedChoice(index);
+
+        const isCorrect = index === currentQ.correct;
+        const newHistory = [...answersHistory, { qIndex, choice: index, correct: isCorrect }];
+        setAnswersHistory(newHistory);
+
+        setTimeout(() => {
+          if (qIndex + 1 < questions.length) {
+            setQIndex(qIndex + 1);
+            setTimeLeft(12);
+            setSelectedChoice(null);
+            setIsAnswerLocked(false);
+          } else {
+            const finalScore = newHistory.filter(a => a.correct).length;
+            const updatedHistory = {
+              ...history,
+              [roundState.roundDateKey]: {
+                completed: true,
+                score: finalScore,
+                answers: newHistory,
+                date: new Date().toISOString()
+              }
+            };
+            setHistory(updatedHistory);
+            localStorage.setItem("brainrank_history", JSON.stringify(updatedHistory));
+
+            if (player) {
+              const updatedPlayer = { ...player, streak: (player.streak || 0) + 1 };
+              setPlayer(updatedPlayer);
+              localStorage.setItem("brainrank_player", JSON.stringify(updatedPlayer));
+            }
+
+            setLastScore(finalScore);
+            setScreen("result");
+          }
+        }, 1100);
+      };
+
+      if (!player) {
+        return <FirstRunScreen onSave={handleSavePlayer} theme={roundState.theme} />;
+      }
+
+      return (
+        <div className="w-full max-w-[440px] px-4 py-5 flex flex-col pb-12">
+          {screen === "home" && (
+            <HomeScreen 
+              player={player} 
+              league={league} 
+              roundState={roundState} 
+              todayPlayed={todayPlayed} 
+              todayAttempt={todayAttempt}
+              onPlay={handleStartQuiz} 
+              onOpenBoard={(type) => { setActiveBoard(type); setScreen("board"); }} 
+            />
+          )}
+
+          {screen === "quiz" && (
+            <QuizScreen 
+              theme={roundState.theme}
+              question={currentQ}
+              qIndex={qIndex}
+              total={questions.length}
+              timeLeft={timeLeft}
+              selectedChoice={selectedChoice}
+              isAnswerLocked={isAnswerLocked}
+              onSelect={handleChoiceSelect}
+            />
+          )}
+
+          {screen === "result" && (
+            <ResultScreen 
+              score={lastScore !== null ? lastScore : (todayAttempt?.score || 0)} 
+              answers={answersHistory.length > 0 ? answersHistory : (todayAttempt?.answers || [])}
+              onBack={() => setScreen("home")} 
+            />
+          )}
+
+          {screen === "board" && (
+            <BoardModal 
+              type={activeBoard} 
+              player={player} 
+              league={league} 
+              todayPlayed={todayPlayed}
+              onClose={() => setScreen("home")} 
+            />
+          )}
+        </div>
+      );
+    }
+
+    function FirstRunScreen({ onSave, theme }) {
+      const [name, setName] = useState("");
+      const [city, setCity] = useState("");
+      const [code, setCode] = useState("");
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!name.trim() || !city.trim()) return;
+        onSave(name, city, code);
+      };
+
+      return (
+        <div className="w-full max-w-[400px] px-4 py-12 flex flex-col">
+          <div className="flex items-center gap-2 mb-8">
+            <div className="w-8 h-8 rounded-lg bg-[#C6FF3D] flex items-center justify-center font-bold text-[#0D0D0F] border border-black/20 text-lg font-condensed">
+              B
+            </div>
+            <span className="font-condensed text-2xl tracking-tight text-[#C6FF3D]">BRAINRANK</span>
+          </div>
+
+          <h1 className="font-condensed text-3xl mb-2 text-[#F4F4F0]">Enter daily trivia.</h1>
+          <p className="text-sm text-[#A9A9B2] mb-8 leading-relaxed">
+            One round every day at 8:00 PM. 7 questions, 12 seconds each. Compete in private leagues and your city.
+          </p>
+
+          <form onSubmit={handleSubmit} className="liquid-card p-6 flex flex-col gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A9A9B2] mb-2">Display name</label>
+              <input 
+                type="text" 
+                required 
+                maxLength={20}
+                placeholder="e.g. Ruan"
+                value={name} 
+                onChange={(e) => setName(e.target.value)}
+                className="w-full bg-[#16161A] border border-white/10 rounded-xl px-4 py-3.5 text-base text-[#F4F4F0] focus:outline-none focus:border-[var(--a)]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A9A9B2] mb-2">City</label>
+              <input 
+                type="text" 
+                required 
+                placeholder="e.g. London or Exeter"
+                value={city} 
+                onChange={(e) => setCity(e.target.value)}
+                className="w-full bg-[#16161A] border border-white/10 rounded-xl px-4 py-3.5 text-base text-[#F4F4F0] focus:outline-none focus:border-[var(--a)]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#A9A9B2] mb-2">League code (optional)</label>
+              <input 
+                type="text" 
+                maxLength={4}
+                placeholder="Leave blank to create one"
+                value={code} 
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                className="w-full uppercase bg-[#16161A] border border-white/10 rounded-xl px-4 py-3.5 text-base tracking-widest text-[#F4F4F0] focus:outline-none focus:border-[var(--a)]"
+              />
+            </div>
+
+            <button 
+              type="submit"
+              className="btn-press w-full mt-2 py-4 rounded-xl font-condensed text-lg text-[#101018] tracking-wide font-bold"
+              style={{ background: "linear-gradient(135deg, " + theme.a + ", " + theme.b + ")" }}
+            >
+              Continue
+            </button>
+          </form>
+        </div>
+      );
+    }
+
+    function HomeScreen({ player, league, roundState, todayPlayed, todayAttempt, onPlay, onOpenBoard }) {
+      const { theme, nextTheme, hoursLeft, minutesLeft, secondsUntilClose } = roundState;
+      const isLastHour = hoursLeft === 0;
+
+      const totalSeconds = 24 * 3600;
+      const progressRatio = Math.max(0, Math.min(1, secondsUntilClose / totalSeconds));
+      const circumference = 2 * Math.PI * 40;
+      const strokeDashoffset = circumference * (1 - progressRatio);
+
+      const members = useMemo(() => {
+        const list = league.members.filter(m => m.id !== "p_me");
+        const me = {
+          id: "p_me",
+          name: player.name,
+          streak: player.streak || 1,
+          played: todayPlayed,
+          score: todayAttempt?.score || 0,
+          gradient: [theme.a, theme.b],
+          isMe: true
+        };
+        return [me, ...list];
+      }, [league.members, player, todayPlayed, todayAttempt, theme]);
+
+      return (
+        <div className="w-full flex flex-col gap-4">
+          <header className="liquid-card px-4 py-3 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-[7px] bg-[#C6FF3D] flex items-center justify-center font-bold text-[#0D0D0F] border border-black/20 text-base font-condensed">
+                B
+              </div>
+              <span className="font-condensed text-xl tracking-tight text-[#C6FF3D]">BRAINRANK</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">
+              <svg className="w-3.5 h-3.5 text-[#FFB454]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c.5 3-1.5 5-1.5 8 0 2.5 1.8 4 3.5 4 2.8 0 4.5-2.5 4.5-6.5 3 4 3 9-1 12.5C13.5 23 8 21 8 16c0-4 3-7 4-14z"/>
+              </svg>
+              <span className="text-[#F4F4F0]">{player.streak || 1}</span>
+            </div>
+          </header>
+
+          <div className="liquid-card p-5 flex flex-col gap-4 relative overflow-hidden">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.a }}></span>
+                <span className="text-xs uppercase tracking-wider text-[#A9A9B2] font-semibold">Today's round</span>
+              </div>
+              {theme.emoji && <span className="text-lg">{theme.emoji}</span>}
+            </div>
+
+            <div>
+              <h2 
+                className="font-condensed text-4xl leading-tight bg-clip-text text-transparent"
+                style={{ backgroundImage: "linear-gradient(135deg, " + theme.a + ", " + theme.b + ")" }}
+              >
+                {theme.name}
+              </h2>
+              <p className="text-sm text-[#A9A9B2] mt-1">7 questions, 12 seconds each</p>
+            </div>
+
+            {!todayPlayed ? (
+              <div className="flex flex-col items-center gap-4 py-2">
+                <div className="relative w-24 h-24 flex items-center justify-center">
+                  <svg className="w-24 h-24 -rotate-90">
+                    <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,0.08)" strokeWidth="4" fill="none" />
+                    <circle 
+                      cx="48" cy="48" r="40" 
+                      stroke={isLastHour ? "var(--wrong)" : theme.a} 
+                      strokeWidth="4" 
+                      fill="none" 
+                      strokeDasharray={circumference}
+                      strokeDashoffset={strokeDashoffset}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span className="font-condensed text-xl text-[#F4F4F0]">{hoursLeft}h {minutesLeft}m</span>
+                    <span className="text-[10px] text-[#A9A9B2] uppercase">left</span>
+                  </div>
+                </div>
+
+                <button 
+                  onClick={onPlay}
+                  className="btn-press w-full py-4 rounded-xl font-condensed text-xl tracking-wider text-[#101018] font-bold border"
+                  style={{ 
+                    background: "linear-gradient(135deg, " + theme.a + ", " + theme.b + ")",
+                    borderColor: theme.a
+                  }}
+                >
+                  PLAY
+                </button>
+
+                <span className="text-xs text-[#A9A9B2]">
+                  {isLastHour ? "Closes soon · Last hour" : "Closes in " + hoursLeft + "h " + minutesLeft + "m"}
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3 py-1">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-xs text-[#A9A9B2] uppercase font-semibold">Your Score</span>
+                  <span className="font-condensed text-3xl text-[#F4F4F0]">
+                    {todayAttempt?.score !== undefined ? todayAttempt.score : 0} <span className="text-lg text-[#A9A9B2]">of 7</span>
+                  </span>
+                </div>
+
+                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div 
+                    className="h-full rounded-full" 
+                    style={{ 
+                      width: Math.round((1 - progressRatio) * 100) + "%",
+                      background: "linear-gradient(90deg, " + theme.a + ", " + theme.b + ")"
+                    }} 
+                  />
+                </div>
+
+                <div className="text-xs text-[#A9A9B2] text-center pt-1">
+                  Next round at 8 PM · <span style={{ color: nextTheme.a }}>{nextTheme.name}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="liquid-card divide-y divide-white/5 overflow-hidden">
+            <button 
+              onClick={() => onOpenBoard("friends")}
+              className="w-full px-5 py-3.5 flex items-center justify-between hover:bg-white/[0.02] transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <svg className="w-4 h-4 text-[#A9A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span className="text-sm font-medium text-[#F4F4F0]">Friends, this week</span>
+              </div>
+              <span className="text-sm font-condensed font-bold" style={{ color: todayPlayed ? theme.a : "var(--text-muted)" }}>
+                {todayPlayed ? "2nd of 5" : "Play to reveal"}
+              </span>
+            </button>
+
+            <button 
+              onClick={() => onOpenBoard("city")}
+              className="w-full px-5 py-3.5 flex items-center justify-between hover:bg-white/[0.02] transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <svg className="w-4 h-4 text-[#A9A9B2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span className="text-sm font-medium text-[#F4F4F0]">
+                  {player.cityDisplay || "City"}, this month
+                </span>
+              </div>
+              <span className="text-sm font-condensed font-bold" style={{ color: todayPlayed ? theme.b : "var(--text-muted)" }}>
+                {todayPlayed ? "14th" : "Play to reveal"}
+              </span>
+            </button>
+          </div>
+
+          <div className="px-2 text-xs text-[#A9A9B2] flex items-center gap-2">
+            <span>Yesterday:</span>
+            <span className="text-[#F4F4F0] font-medium">Sam won</span>
+            <span className="w-1 h-1 rounded-full bg-white/20"></span>
+            <span style={{ color: theme.a }}>Science</span>
+          </div>
+
+          <div className="liquid-card p-4 flex flex-col gap-3">
+            <div className="flex items-center justify-between pb-1">
+              <span className="text-xs uppercase tracking-wider font-semibold text-[#A9A9B2]">Friends League</span>
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#F4F4F0]">
+                {league.code}
+              </span>
+            </div>
+
+            <div className="divide-y divide-white/5">
+              {members.map((m) => (
+                <div 
+                  key={m.id} 
+                  className={"py-2.5 flex items-center justify-between " + (m.isMe ? "bg-white/[0.03] -mx-2 px-2 rounded-lg" : "")}
+                >
+                  <div className="flex items-center gap-3">
+                    <div 
+                      className="w-8 h-8 rounded-full p-[1.5px] flex items-center justify-center text-xs font-bold font-condensed"
+                      style={{ background: "linear-gradient(135deg, " + m.gradient[0] + ", " + m.gradient[1] + ")" }}
+                    >
+                      <div className="w-full h-full rounded-full bg-[#16161A] flex items-center justify-center text-[#F4F4F0]">
+                        {m.name.charAt(0).toUpperCase()}
+                      </div>
+                    </div>
+
+                    <span className="text-sm font-medium text-[#F4F4F0]">
+                      {m.name} {m.isMe && <span className="text-xs text-[#A9A9B2]">(You)</span>}
+                    </span>
+
+                    <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-white/5 text-[#A9A9B2] font-semibold">
+                      {m.streak}d
+                    </span>
+                  </div>
+
+                  <div>
+                    {m.played ? (
+                      <span className="text-xs font-semibold" style={{ color: todayPlayed ? "var(--correct)" : "var(--text-muted)" }}>
+                        {todayPlayed ? m.score + "/7" : "Played"}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[#A9A9B2]">Not yet</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function QuizScreen({ theme, question, qIndex, total, timeLeft, selectedChoice, isAnswerLocked, onSelect }) {
+      const timerProgress = Math.max(0, Math.min(1, timeLeft / 12));
+
+      return (
+        <div className="w-full flex flex-col gap-4">
+          <div className="liquid-card p-4 flex flex-col gap-3">
+            <div className="flex items-center justify-between text-xs text-[#A9A9B2]">
+              <span className="font-semibold uppercase tracking-wider" style={{ color: theme.a }}>{theme.name}</span>
+              <span className="font-condensed text-sm text-[#F4F4F0]">Question {qIndex + 1} of {total}</span>
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 h-1.5">
+              {Array.from({ length: total }).map((_, i) => (
+                <div 
+                  key={i} 
+                  className="rounded-full transition-all"
+                  style={{ 
+                    backgroundColor: i < qIndex 
+                      ? theme.a 
+                      : i === qIndex 
+                        ? theme.b 
+                        : "rgba(255,255,255,0.1)" 
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+              <div 
+                className="h-full rounded-full transition-all duration-1000 ease-linear"
+                style={{ 
+                  width: (timerProgress * 100) + "%",
+                  backgroundColor: timeLeft <= 3 ? "var(--wrong)" : theme.a 
+                }}
+              />
+            </div>
+          </div>
+
+          <div 
+            className="liquid-card p-6 flex flex-col gap-4 border"
+            style={{ borderColor: "color-mix(in srgb, " + theme.a + " 40%, transparent)" }}
+          >
+            {theme.emoji && (
+              <div className="text-4xl text-center pb-1">{theme.emoji}</div>
+            )}
+            <h2 className="font-condensed text-2xl sm:text-3xl leading-snug text-[#F4F4F0]">
+              {question.text}
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3 mt-1">
+            {question.options.map((opt, idx) => {
+              const label = ["A", "B", "C", "D"][idx];
+              const isSelected = selectedChoice === idx;
+              const isCorrect = idx === question.correct;
+
+              let btnStyle = {
+                borderColor: "rgba(255, 255, 255, 0.08)",
+                background: "rgba(255, 255, 255, 0.03)"
+              };
+              let icon = null;
+
+              if (isAnswerLocked) {
+                if (isCorrect) {
+                  btnStyle = {
+                    borderColor: "var(--correct)",
+                    background: "rgba(61, 220, 132, 0.15)",
+                    color: "var(--text)"
+                  };
+                  icon = (
+                    <svg className="w-5 h-5 text-[var(--correct)] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  );
+                } else if (isSelected && !isCorrect) {
+                  btnStyle = {
+                    borderColor: "var(--wrong)",
+                    background: "rgba(255, 90, 95, 0.15)",
+                    color: "var(--text)"
+                  };
+                  icon = (
+                    <svg className="w-5 h-5 text-[var(--wrong)] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  );
+                }
+              }
+
+              return (
+                <button
+                  key={idx}
+                  disabled={isAnswerLocked}
+                  onClick={() => onSelect(idx)}
+                  className="btn-press min-h-[58px] px-4 py-3.5 rounded-xl border flex items-center justify-between text-left transition-all"
+                  style={btnStyle}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-condensed font-bold text-[#A9A9B2]">
+                      {label}
+                    </span>
+                    <span className="text-base font-medium leading-tight text-[#F4F4F0]">{opt}</span>
+                  </div>
+                  {icon}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function ResultScreen({ score, answers, onBack }) {
+      return (
+        <div className="w-full flex flex-col items-center py-8 gap-6 text-center">
+          <div className="liquid-card w-full p-8 flex flex-col items-center gap-6">
+            <span className="text-xs uppercase tracking-wider text-[#A9A9B2] font-semibold">Today's Result</span>
+            
+            <div className="font-condensed text-6xl text-[#F4F4F0]">
+              {score} <span className="text-2xl text-[#A9A9B2]">of 7</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {answers.slice(0, 7).map((a, i) => (
+                <div 
+                  key={i} 
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-xs border"
+                  style={{
+                    backgroundColor: a.correct ? "rgba(61, 220, 132, 0.15)" : "rgba(255, 90, 95, 0.15)",
+                    borderColor: a.correct ? "var(--correct)" : "var(--wrong)"
+                  }}
+                >
+                  {a.correct ? (
+                    <svg className="w-3.5 h-3.5 text-[var(--correct)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  ) : (
+                    <svg className="w-3.5 h-3.5 text-[var(--wrong)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <p className="text-sm text-[#A9A9B2] max-w-xs">
+              {score >= 6 ? "Exceptional round. High marks." : score >= 4 ? "Solid run today. Consistent play." : "Tough set today. Fresh round tomorrow at 8 PM."}
+            </p>
+
+            <button 
+              onClick={onBack}
+              className="btn-press w-full py-4 rounded-xl font-condensed text-lg text-[#101018] tracking-wide font-bold bg-[#F4F4F0] mt-2"
+            >
+              Back to home
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function BoardModal({ type, player, league, todayPlayed, onClose }) {
+      const isFriends = type === "friends";
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="liquid-card w-full max-w-[440px] max-h-[85vh] flex flex-col p-6 rounded-t-2xl sm:rounded-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <h3 className="font-condensed text-2xl text-[#F4F4F0]">
+                  {isFriends ? "Friends Board" : (player.cityDisplay || "City") + " Board"}
+                </h3>
+                <p className="text-xs text-[#A9A9B2]">
+                  {isFriends ? "Weekly total (resets Mon 00:00)" : "Monthly total (resets on 1st)"}
+                </p>
+              </div>
+
+              <button onClick={onClose} className="p-2 text-[#A9A9B2] hover:text-[#F4F4F0]">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div className="py-4 text-xs text-[#A9A9B2]">
+              {isFriends ? "Last week's winner: Sam (38 pts)" : "Last month's winner: Dave_LDN (182 pts)"}
+            </div>
+
+            <div className="divide-y divide-white/5 overflow-y-auto">
+              {[
+                { rank: 1, name: "Sam", pts: 29 },
+                { rank: 2, name: player.name, pts: todayPlayed ? 24 : 19, isMe: true },
+                { rank: 3, name: "Chloe", pts: 22 },
+                { rank: 4, name: "Elena", pts: 20 },
+                { rank: 5, name: "Marcus", pts: 14 }
+              ].map((entry) => (
+                <div key={entry.rank} className={"py-3 flex items-center justify-between " + (entry.isMe ? "text-[var(--a)] font-bold" : "text-[#F4F4F0]")}>
+                  <div className="flex items-center gap-3">
+                    <span className="font-condensed w-5 text-sm text-[#A9A9B2]">{entry.rank}</span>
+                    <span className="text-sm">{entry.name} {entry.isMe && "(You)"}</span>
+                  </div>
+                  <span className="font-condensed text-base">{entry.pts} pts</span>
+                </div>
+              ))}
+            </div>
+
+            <button 
+              onClick={onClose}
+              className="btn-press w-full mt-6 py-3 rounded-xl bg-white/10 text-[#F4F4F0] text-sm font-semibold"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
 </body>
 </html>
