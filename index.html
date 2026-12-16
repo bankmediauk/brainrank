@@ -12,1952 +12,746 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A10'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23C6FF3D' stroke-width='2.5'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23FFFFFF'%3EB%3C/text%3E%3C/svg%3E">
-
 <style>
-:root {
+:root{
   --bg:#0A0A10;
-  --surface:rgba(255,255,255,.045);
-  --surface-2:rgba(255,255,255,.065);
-  --border:rgba(255,255,255,.085);
-  --border-strong:rgba(255,255,255,.13);
-  --tx:#F4F4F0;
-  --tx-muted:#858591;
+  --surface:#14141C;
+  --surface2:#1B1B25;
+  --surface3:#22222D;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.15);
+  --tx:#F5F5F2;
+  --muted:#92929F;
   --lime:#C6FF3D;
   --ok:#2CD598;
   --no:#FF4772;
+  --purple:#8B7CFF;
+  --blue:#55B9FF;
+  --orange:#FFAA64;
+  --pink:#FF719B;
   --font:"Archivo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --c-play:#C6FF3D;
-  --c-space:#8B82FF;
-  --c-food:#FFAA70;
-  --c-tech:#64DDB5;
-  --c-animals:#FF83A0;
-  --c-geo:#72B9FF;
-  --glass-blur:blur(22px);
 }
-
-[data-theme="cyber"] {
-  --bg:#070913;
-  --surface:rgba(0,242,255,.045);
-  --border:rgba(0,242,255,.12);
-  --lime:#00F2FF;
-  --c-play:#00F2FF;
+[data-theme="cyber"]{
+  --bg:#070913;--surface:#0E1322;--surface2:#141D30;--surface3:#1B2940;
+  --border:rgba(0,242,255,.13);--lime:#00F2FF;--purple:#9A7BFF;
+  --blue:#00C9FF;--orange:#FF9C70;--pink:#FF75BC;
 }
-[data-theme="sunset"] {
-  --bg:#110B11;
-  --surface:rgba(255,138,61,.045);
-  --border:rgba(255,138,61,.13);
-  --lime:#FFB454;
-  --c-play:#FFB454;
+[data-theme="sunset"]{
+  --bg:#110B11;--surface:#1C111E;--surface2:#29172B;--surface3:#35203A;
+  --border:rgba(255,138,61,.14);--lime:#FFB454;--purple:#B17AFF;
+  --blue:#71B7FF;--orange:#FF8A3D;--pink:#FF668F;
 }
-[data-theme="pastel"] {
-  --bg:#14161D;
-  --surface:rgba(255,255,255,.055);
-  --border:rgba(255,255,255,.12);
-  --lime:#FEE440;
-  --c-play:#FEE440;
+[data-theme="pastel"]{
+  --bg:#14161D;--surface:#1E222D;--surface2:#282E3B;--surface3:#343C4C;
+  --border:rgba(255,255,255,.12);--lime:#FEE440;--purple:#B28AFF;
+  --blue:#67C9FF;--orange:#FFC477;--pink:#FF83C8;
 }
-[data-theme="mono"] {
-  --bg:#050505;
-  --surface:rgba(255,255,255,.05);
-  --border:rgba(255,255,255,.12);
-  --lime:#FFFFFF;
-  --c-play:#FFFFFF;
+[data-theme="mono"]{
+  --bg:#080808;--surface:#141414;--surface2:#202020;--surface3:#2B2B2B;
+  --border:rgba(255,255,255,.13);--lime:#FFFFFF;--purple:#A5A5A5;
+  --blue:#BEBEBE;--orange:#D0D0D0;--pink:#888888;
 }
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-  margin:0;
-  padding:0;
-}
-
-html,body {
-  min-height:100%;
-  background:var(--bg);
-  color:var(--tx);
-  font-family:var(--font);
-  -webkit-font-smoothing:antialiased;
-}
-
-body {
-  display:flex;
-  justify-content:center;
-  padding:env(safe-area-inset-top,0) max(17px,env(safe-area-inset-right,0)) max(30px,env(safe-area-inset-bottom,0)) max(17px,env(safe-area-inset-left,0));
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{
+  display:flex;justify-content:center;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) max(28px,env(safe-area-inset-bottom,0)) max(16px,env(safe-area-inset-left,0));
   background:
-    radial-gradient(ellipse at 12% -5%,rgba(112,98,254,.13),transparent 42%),
-    radial-gradient(ellipse at 100% 22%,rgba(198,255,61,.055),transparent 38%),
-    radial-gradient(ellipse at 50% 100%,rgba(112,98,254,.055),transparent 48%),
+    radial-gradient(ellipse at 12% 0%,rgba(139,124,255,.09),transparent 38%),
+    radial-gradient(ellipse at 95% 35%,rgba(198,255,61,.035),transparent 35%),
     var(--bg);
-  overflow-x:hidden;
 }
-
-body::before,
-body::after {
-  content:"";
-  position:fixed;
-  width:340px;
-  height:340px;
-  border-radius:50%;
-  filter:blur(100px);
-  opacity:.11;
-  pointer-events:none;
-  z-index:0;
+button,input{font:inherit}
+button{cursor:pointer}
+.app{width:100%;max-width:480px;padding:18px 0 36px;display:flex;flex-direction:column;gap:17px}
+.header-card{display:flex;align-items:center;justify-content:space-between;padding:2px 0 5px}
+.brand-lockup{display:flex;align-items:center;gap:11px}
+.brand-icon{
+  width:43px;height:43px;border-radius:13px;background:var(--surface2);
+  border:1px solid rgba(198,255,61,.5);display:grid;place-items:center;
+  box-shadow:0 0 22px rgba(198,255,61,.09),inset 0 1px 0 rgba(255,255,255,.1);
+  flex-shrink:0
 }
-body::before {
-  background:#7062FE;
-  top:-210px;
-  left:-190px;
+.brand-title-wrap{display:flex;flex-direction:column;gap:4px}
+.brand-row{display:flex;align-items:center;gap:6px;line-height:1}
+.wordmark-brain{font-size:29px;font-weight:900;font-stretch:66%;letter-spacing:-1.2px}
+.wordmark-rank{background:var(--lime);color:#101010;font-size:26px;font-weight:900;font-stretch:66%;letter-spacing:-.8px;padding:3px 6px;border-radius:5px}
+.brand-meta{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.xp-val{color:var(--lime)}
+.streak-badge{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px;font-weight:850}
+.streak-badge svg{color:var(--orange)}
+.player-bar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 15px}
+.player-kicker{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.player-input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;font-size:15px;font-weight:800;letter-spacing:.02em;outline:none;width:145px;text-align:right;padding:3px 0}
+.player-input:focus{border-color:var(--lime)}
+/* HOME LEAGUE */
+.league-card{
+  background:linear-gradient(145deg,#20202B 0%,#171720 65%,#191923 100%);
+  border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:17px;
+  position:relative;overflow:hidden;
 }
-body::after {
-  background:#C6FF3D;
-  right:-240px;
-  top:38%;
-  opacity:.055;
+.league-card:before{content:"";position:absolute;right:-65px;top:-90px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,255,.16),transparent 68%);pointer-events:none}
+.league-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.league-week{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--lime);background:rgba(198,255,61,.09);border:1px solid rgba(198,255,61,.17);border-radius:6px;padding:5px 8px}
+.league-heading{display:flex;align-items:center;gap:11px;margin:15px 0 14px;position:relative}
+.league-emblem{
+  width:45px;height:45px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(145deg,#8D7BFF,#5544B8);box-shadow:0 5px 18px rgba(104,84,220,.25);
 }
-
-.app {
-  position:relative;
-  z-index:1;
-  width:100%;
-  max-width:480px;
-  padding:19px 0 36px;
-  display:flex;
-  flex-direction:column;
-  gap:19px;
-}
-
-/* HEADER */
-
-.header-card {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:3px 1px 5px;
-}
-
-.brand-lockup {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.brand-icon {
-  width:43px;
-  height:43px;
-  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.015));
-  border:1px solid rgba(198,255,61,.42);
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  box-shadow:0 0 25px rgba(198,255,61,.09),inset 0 1px 0 rgba(255,255,255,.12);
-  flex-shrink:0;
-}
-
-.brand-title-wrap {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-
-.brand-row {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  line-height:1;
-}
-
-.wordmark-brain {
-  font-size:27px;
-  font-weight:900;
-  font-stretch:70%;
-  letter-spacing:-1.3px;
-  color:#fff;
-}
-
-.wordmark-rank {
-  background:linear-gradient(135deg,#D8FF82,#A8E82D);
-  color:#10120B;
-  font-size:23px;
-  font-weight:900;
-  font-stretch:70%;
-  letter-spacing:-.8px;
-  padding:3px 6px 2px;
-  border-radius:5px;
-}
-
-.brand-meta {
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-  color:var(--tx-muted);
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.brand-meta .xp-val { color:var(--lime); }
-
-.streak-badge {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  background:rgba(255,255,255,.045);
-  border:1px solid var(--border);
-  border-radius:999px;
-  padding:8px 12px;
-  font-size:13px;
-  font-weight:850;
-  color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-}
-.streak-badge svg { color:#FF9D5C; }
-
-/* PLAYER */
-
-.player-bar {
-  background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:13px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-}
-
-.player-kicker {
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  color:var(--tx-muted);
-}
-
-.player-input {
-  background:transparent;
-  border:none;
-  border-bottom:1px solid rgba(255,255,255,.2);
-  color:#fff;
-  font-family:var(--font);
-  font-size:15px;
-  font-weight:850;
-  letter-spacing:.02em;
-  text-align:right;
-  outline:none;
-  width:145px;
-  padding:3px 0 5px;
-}
-.player-input:focus { border-bottom-color:var(--lime); }
-
-/* GENERAL SECTION STYLING */
-
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:2px 1px 0;
-}
-
-.section-label {
-  font-size:11px;
-  font-weight:850;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--tx-muted);
-}
-
-.section-note {
-  font-size:11px;
-  font-weight:700;
-  color:var(--tx-muted);
-}
-
+.league-heading h2{font-size:22px;font-weight:900;letter-spacing:-.6px;line-height:1.05}
+.league-heading p{font-size:11px;color:var(--muted);font-weight:650;margin-top:4px}
+.league-position{margin-left:auto;text-align:right}
+.league-position strong{display:block;font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--lime);line-height:1}
+.league-position span{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.league-list{display:flex;flex-direction:column;gap:7px;position:relative}
+.league-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.045);border-radius:10px;padding:9px 10px;min-height:49px}
+.league-row.you{background:rgba(198,255,61,.075);border-color:rgba(198,255,61,.24)}
+.league-rank{width:18px;font-size:13px;font-weight:900;color:var(--muted);text-align:center}
+.league-row:nth-child(1) .league-rank{color:#FFD36A}
+.league-row:nth-child(2) .league-rank{color:#C8D2E2}
+.league-row:nth-child(3) .league-rank{color:#D99A70}
+.league-avatar{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:900;color:#111;flex-shrink:0}
+.avatar-purple{background:linear-gradient(135deg,#B7A6FF,#7865DF)}
+.avatar-orange{background:linear-gradient(135deg,#FFD08B,#FF985E)}
+.avatar-blue{background:linear-gradient(135deg,#8BD9FF,#519CEB)}
+.avatar-green{background:linear-gradient(135deg,#D9FF7D,#8FCB43)}
+.league-name{font-size:12px;font-weight:800;flex:1;min-width:0}
+.you-tag{font-size:9px;color:var(--lime);font-weight:900;letter-spacing:.08em;margin-left:4px}
+.league-points{font-size:12px;font-weight:900;white-space:nowrap}
+.league-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;position:relative}
+.league-note{font-size:10px;color:var(--muted);font-weight:650}
+.text-action{border:0;background:none;color:var(--lime);font-size:11px;font-weight:850;letter-spacing:.04em;padding:5px 0}
+.text-action span{font-size:15px;margin-left:4px}
 /* DAILY ROUND */
-
-.daily-card {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding:20px 19px 18px;
-  border-radius:19px;
-  border:1px solid rgba(198,255,61,.25);
-  background:
-    radial-gradient(ellipse at 90% 0%,rgba(198,255,61,.13),transparent 48%),
-    linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 70%);
-  box-shadow:
-    0 12px 35px rgba(0,0,0,.2),
-    inset 0 1px 0 rgba(255,255,255,.1);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
+.daily-card{
+  position:relative;overflow:hidden;border-radius:16px;padding:18px;
+  background:linear-gradient(125deg,#2A263D 0%,#211E30 48%,#1A1A26 100%);
+  border:1px solid rgba(169,151,255,.27);
+  box-shadow:0 9px 25px rgba(0,0,0,.2);
 }
-
-.daily-card::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:180px;
-  height:180px;
-  right:-70px;
-  top:-95px;
-  border-radius:50%;
-  background:rgba(198,255,61,.12);
-  filter:blur(45px);
-}
-
-.daily-topline {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:16px;
-}
-
-.daily-kicker {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  color:var(--lime);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.17em;
-  text-transform:uppercase;
-}
-
-.daily-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--lime);
-  box-shadow:0 0 11px var(--lime);
-}
-
-.daily-date {
-  font-size:10px;
-  font-weight:750;
-  color:var(--tx-muted);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-
-.daily-main {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:19px;
-}
-
-.daily-title {
-  font-size:31px;
-  line-height:1;
-  letter-spacing:-1.3px;
-  font-weight:900;
-  font-stretch:70%;
-  color:#fff;
-}
-
-.daily-category {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  margin-top:9px;
-  color:var(--lime);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.025em;
-}
-
-.daily-category-icon {
-  width:25px;
-  height:25px;
-  display:grid;
-  place-items:center;
-  border-radius:8px;
-  background:rgba(198,255,61,.1);
-  border:1px solid rgba(198,255,61,.18);
-  font-size:13px;
-}
-
-.daily-emblem {
-  width:73px;
-  height:73px;
-  flex-shrink:0;
-  border-radius:23px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,rgba(198,255,61,.15),rgba(198,255,61,.035));
-  border:1px solid rgba(198,255,61,.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 25px rgba(0,0,0,.12);
-  color:var(--lime);
-}
-
-.daily-days {
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:7px;
-  margin-bottom:17px;
-}
-
-.day-cell {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:7px;
-  padding:9px 2px 8px;
-  border:1px solid rgba(255,255,255,.055);
-  border-radius:10px;
-  background:rgba(0,0,0,.12);
-}
-
-.day-name {
-  font-size:9px;
-  font-weight:800;
-  color:var(--tx-muted);
-  text-transform:uppercase;
-}
-
-.day-mark {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:rgba(255,255,255,.14);
-}
-
-.day-cell.done .day-mark {
-  background:var(--lime);
-  box-shadow:0 0 8px rgba(198,255,61,.45);
-}
-
-.day-cell.today {
-  border-color:rgba(198,255,61,.4);
-  background:rgba(198,255,61,.075);
-}
-.day-cell.today .day-name { color:var(--lime); }
-
-.btn-daily {
-  width:100%;
-  min-height:51px;
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:12px;
-  background:linear-gradient(110deg,#D5FF75,#B8F43C);
-  color:#111509;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 16px;
-  font-family:var(--font);
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:.07em;
-  cursor:pointer;
-  box-shadow:0 5px 20px rgba(198,255,61,.12),inset 0 1px 0 rgba(255,255,255,.5);
-  transition:transform .12s,filter .12s;
-}
-.btn-daily:active { transform:scale(.985); filter:brightness(.94); }
-.btn-daily-arrow { font-size:20px; }
-
-/* WEEKLY LEAGUE */
-
-.league-card {
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  border:1px solid var(--border-strong);
-  border-radius:18px;
-  padding:18px 17px 15px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.12);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-}
-
-.league-card::after {
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  right:-105px;
-  top:-115px;
-  border-radius:50%;
-  background:rgba(112,98,254,.13);
-  filter:blur(40px);
-  pointer-events:none;
-}
-
-.league-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:15px;
-  position:relative;
-  z-index:1;
-}
-
-.league-heading-left {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.league-symbol {
-  width:37px;
-  height:37px;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,rgba(139,130,255,.3),rgba(139,130,255,.07));
-  border:1px solid rgba(139,130,255,.27);
-  color:#B7B0FF;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
-}
-
-.league-title {
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:-.35px;
-  color:#fff;
-}
-
-.league-subtitle {
-  font-size:10px;
-  color:var(--tx-muted);
-  font-weight:700;
-  margin-top:3px;
-}
-
-.league-period {
-  font-size:9px;
-  color:var(--lime);
-  background:rgba(198,255,61,.08);
-  border:1px solid rgba(198,255,61,.16);
-  border-radius:999px;
-  padding:6px 9px;
-  font-weight:850;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-
-.league-list {
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  z-index:1;
-}
-
-.league-row {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:10px 2px;
-  border-top:1px solid rgba(255,255,255,.055);
-}
-
-.league-row:first-child { border-top:0; }
-
-.league-position {
-  width:19px;
-  text-align:center;
-  font-size:12px;
-  font-weight:900;
-  color:var(--tx-muted);
-  flex-shrink:0;
-}
-
-.league-position.first { color:#F6CF72; }
-.league-position.second { color:#C5CCD8; }
-.league-position.third { color:#D69B71; }
-
-.league-avatar {
-  width:33px;
-  height:33px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  font-size:12px;
-  font-weight:900;
-  color:#fff;
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
-}
-
-.avatar-one { background:linear-gradient(145deg,#F3C86B,#A66C31); color:#21170B; }
-.avatar-two { background:linear-gradient(145deg,#8C82FF,#5147A8); }
-.avatar-three { background:linear-gradient(145deg,#F69A6D,#A84F3A); color:#24100B; }
-.avatar-four { background:linear-gradient(145deg,#5DCBA4,#267C65); color:#071C15; }
-
-.league-name {
-  flex:1;
-  min-width:0;
-  font-size:13px;
-  font-weight:750;
-  color:#EDEDF0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.league-name small {
-  color:var(--tx-muted);
-  font-size:10px;
-  font-weight:700;
-  margin-left:4px;
-}
-
-.league-points {
-  font-size:13px;
-  font-weight:900;
-  color:#fff;
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-
-.league-points span {
-  font-size:9px;
-  color:var(--tx-muted);
-  font-weight:750;
-  margin-left:2px;
-}
-
-.league-self {
-  background:rgba(198,255,61,.045);
-  border-radius:10px;
-  padding-left:7px;
-  padding-right:7px;
-  margin:2px -7px;
-  border:1px solid rgba(198,255,61,.12);
-}
-
-.league-self .league-name { color:var(--lime); }
-
-.league-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-top:1px solid rgba(255,255,255,.07);
-  margin-top:9px;
-  padding-top:13px;
-  position:relative;
-  z-index:1;
-}
-
-.league-your-rank {
-  font-size:10px;
-  color:var(--tx-muted);
-  font-weight:700;
-}
-.league-your-rank strong { color:#fff; }
-
-.btn-view-league {
-  border:0;
-  background:transparent;
-  color:var(--lime);
-  font-family:var(--font);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  cursor:pointer;
-  padding:5px 0 5px 8px;
-}
-
-/* TOPIC PRACTICE */
-
-.practice-section {
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  margin-top:1px;
-}
-
-.topic-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-
-.topic-card {
-  min-height:82px;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:12px 11px;
-  cursor:pointer;
-  border-radius:14px;
-  border:1px solid var(--border);
-  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+.daily-card:before{content:"";position:absolute;right:-60px;top:-85px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(158,139,255,.2),transparent 68%);pointer-events:none}
+.daily-card:after{content:"";position:absolute;right:18px;bottom:-65px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,61,.08),transparent 70%);pointer-events:none}
+.daily-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.daily-label{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#B9B0FF}
+.daily-date{font-size:10px;font-weight:750;color:rgba(255,255,255,.55)}
+.daily-main{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;margin:16px 0 17px}
+.daily-copy h2{font-size:27px;font-weight:900;letter-spacing:-.8px;line-height:1.02}
+.daily-category{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:6px 9px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:7px;font-size:11px;font-weight:800;color:#E6E0FF}
+.daily-symbol{width:62px;height:62px;border-radius:17px;background:linear-gradient(145deg,#A99AFF,#6555C7);display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.daily-days{display:flex;gap:6px;position:relative}
+.day{flex:1;min-width:0;text-align:center;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px 2px 7px}
+.day span{display:block;font-size:9px;font-weight:800;color:rgba(255,255,255,.48);text-transform:uppercase}
+.day i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.17);margin:6px auto 0}
+.day.done i{background:var(--lime);box-shadow:0 0 8px rgba(198,255,61,.35)}
+.day.today{border-color:rgba(198,255,61,.45);background:rgba(198,255,61,.09)}
+.day.today span{color:var(--lime)}
+.day.today i{background:var(--lime)}
+.daily-button{width:100%;margin-top:15px;border:0;border-radius:10px;background:var(--lime);color:#111;height:49px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900;letter-spacing:.04em;position:relative;transition:transform .12s,filter .12s}
+.daily-button:active{transform:scale(.985);filter:brightness(.92)}
+.daily-button .arrow{font-size:20px}
+/* TOPICS */
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:2px 1px 0}
+.section-label{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.section-caption{font-size:10px;color:var(--muted);font-weight:650}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.topic-card{
+  min-height:86px;border-radius:12px;padding:13px;display:flex;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;
   transition:transform .12s,border-color .12s,background .12s;
 }
-.topic-card:active { transform:scale(.98); }
-.topic-card:hover { border-color:rgba(255,255,255,.17); }
-
-.topic-icon-wrap {
-  width:37px;
-  height:37px;
-  flex-shrink:0;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:var(--topic-bg);
-  border:1px solid var(--topic-border);
-  color:var(--topic-color);
-}
-
-.card-space { --topic-color:#A49CFF; --topic-bg:rgba(112,98,254,.12); --topic-border:rgba(112,98,254,.19); }
-.card-food { --topic-color:#FFB58A; --topic-bg:rgba(255,138,61,.10); --topic-border:rgba(255,138,61,.18); }
-.card-tech { --topic-color:#75E2BB; --topic-bg:rgba(44,213,152,.09); --topic-border:rgba(44,213,152,.17); }
-.card-animals { --topic-color:#FF9BB2; --topic-bg:rgba(255,91,132,.09); --topic-border:rgba(255,91,132,.17); }
-.card-geo { --topic-color:#8BC9FF; --topic-bg:rgba(62,163,254,.09); --topic-border:rgba(62,163,254,.17); }
-
-.topic-text {
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  min-width:0;
-}
-
-.topic-title {
-  font-size:13px;
-  font-weight:850;
-  letter-spacing:-.1px;
-  color:#F1F1F4;
-}
-
-.topic-blurb {
-  font-size:10px;
-  line-height:1.3;
-  color:var(--tx-muted);
-  font-weight:600;
-}
-
-.topic-arrow {
-  margin-left:auto;
-  color:rgba(255,255,255,.3);
-  font-size:15px;
-  flex-shrink:0;
-}
-
-/* FOOTER */
-
-.footer-controls {
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  padding-top:15px;
-  border-top:1px solid var(--border);
-}
-
-.palette-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-
-.palette-label {
-  font-size:9px;
-  font-weight:850;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-  color:var(--tx-muted);
-}
-.palette-label strong { color:#D5D5DC; }
-
-.palette-swatches { display:flex; gap:6px; }
-
-.swatch-btn {
-  width:28px;
-  height:20px;
-  border-radius:6px;
-  border:1px solid rgba(255,255,255,.2);
-  cursor:pointer;
-  display:flex;
-  overflow:hidden;
-  padding:0;
-  background:none;
-}
-.swatch-btn.active {
-  outline:1.5px solid var(--lime);
-  outline-offset:2px;
-}
-.swatch-btn span { flex:1; height:100%; }
-
-.sound-btn {
-  background:transparent;
-  border:0;
-  color:var(--tx-muted);
-  font-family:var(--font);
-  font-size:9px;
-  font-weight:850;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  cursor:pointer;
-  text-align:center;
-  padding:3px 0;
-}
-.sound-btn:hover { color:#fff; }
-
-/* QUIZ VIEW */
-
-.quiz-screen {
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  animation:viewIn .2s ease-out;
-}
-
-.quiz-topbar {
-  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:11px;
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-}
-
-.quiz-meta-line {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--tx-muted);
-}
-#quizCategoryName { color:var(--lime); }
-
-.quiz-pips { display:flex; gap:6px; }
-.quiz-pip {
-  flex:1;
-  height:5px;
-  background:rgba(255,255,255,.1);
-  border-radius:5px;
-  transition:background .15s;
-}
-.quiz-pip.active { background:rgba(255,255,255,.7); }
-.quiz-pip.correct { background:var(--ok); }
-.quiz-pip.wrong { background:var(--no); }
-
-.timer-track {
-  height:5px;
-  background:rgba(255,255,255,.08);
-  border-radius:999px;
-  overflow:hidden;
-}
-.timer-fill {
-  height:100%;
-  width:100%;
-  background:var(--lime);
-  transition:width .1s linear;
-  border-radius:999px;
-}
-
-.question-card {
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  border:1px solid var(--border-strong);
-  border-radius:18px;
-  padding:30px 21px;
-  text-align:center;
-  min-height:175px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-}
-.question-prompt {
-  font-size:clamp(23px,6.2vw,30px);
-  font-weight:850;
-  font-stretch:70%;
-  line-height:1.16;
-  letter-spacing:-.45px;
-}
-
-.answer-list { display:flex; flex-direction:column; gap:9px; }
-
-.answer-tile {
-  width:100%;
-  min-height:59px;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border-strong);
-  border-radius:13px;
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  color:#fff;
-  font-family:var(--font);
-  font-size:15px;
-  font-weight:700;
-  cursor:pointer;
-  text-align:left;
-  transition:transform .1s,border-color .1s,background .1s;
-}
-.answer-tile:active { transform:scale(.985); }
-.answer-tile:disabled { cursor:default; }
-.answer-badge {
-  width:32px;
-  height:32px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.06);
-  border-radius:9px;
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:12px;
-  flex-shrink:0;
-  color:#C4C4CC;
-}
-.answer-tile.correct {
-  background:rgba(44,213,152,.12);
-  border-color:rgba(44,213,152,.55);
-  color:var(--ok);
-}
-.answer-tile.wrong {
-  background:rgba(255,71,114,.12);
-  border-color:rgba(255,71,114,.5);
-  color:var(--no);
-}
-
-/* LEADERBOARD VIEW */
-
-.board-screen {
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  border:1px solid var(--border-strong);
-  border-radius:18px;
-  padding:21px 17px;
-  display:flex;
-  flex-direction:column;
-  gap:17px;
-  animation:viewIn .2s ease-out;
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-}
-
-.board-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.board-title {
-  font-size:23px;
-  font-weight:900;
-  font-stretch:70%;
-  letter-spacing:-.7px;
-}
-.board-tabs {
-  display:flex;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.06);
-  border-radius:9px;
-  padding:3px;
-  gap:3px;
-}
-.board-tab {
-  background:none;
-  border:none;
-  color:var(--tx-muted);
-  font-family:var(--font);
-  font-size:10px;
-  font-weight:800;
-  padding:7px 10px;
-  border-radius:6px;
-  cursor:pointer;
-}
-.board-tab.active {
-  background:rgba(255,255,255,.13);
-  color:#fff;
-}
-.board-rows { display:flex; flex-direction:column; }
-.board-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:13px 3px;
-  border-top:1px solid var(--border);
-}
-.board-item:first-child { border-top:none; }
-.board-item-left { display:flex; align-items:center; gap:11px; }
-.board-pos {
-  width:20px;
-  font-size:14px;
-  font-weight:900;
-  color:var(--tx-muted);
-}
-.board-avatar {
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-weight:850;
-  font-size:13px;
-  color:#fff;
-  border:1px solid rgba(255,255,255,.14);
-}
-.board-user { font-size:13px; font-weight:750; }
-.board-score { font-size:14px; font-weight:900; }
-.board-item.self {
-  background:rgba(198,255,61,.045);
-  border-radius:10px;
-  padding-left:8px;
-  padding-right:8px;
-  border:1px solid rgba(198,255,61,.12);
-  margin:3px -8px;
-}
-.board-item.self .board-user,
-.board-item.self .board-score { color:var(--lime); }
-
-.btn-dark-board {
-  width:100%;
-  min-height:49px;
-  background:rgba(255,255,255,.055);
-  border:1px solid var(--border-strong);
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 15px;
-  color:#fff;
-  font-family:var(--font);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.08em;
-  cursor:pointer;
-  transition:background .12s,transform .1s;
-}
-.btn-dark-board:active { transform:scale(.985); }
-.btn-dark-board:hover { background:rgba(255,255,255,.09); }
-
+.topic-card:active{transform:scale(.98)}
+.topic-card:before{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none}
+.topic-card[data-topic="space"]:before{background:linear-gradient(135deg,var(--purple),transparent 70%)}
+.topic-card[data-topic="food"]:before{background:linear-gradient(135deg,var(--orange),transparent 70%)}
+.topic-card[data-topic="tech"]:before{background:linear-gradient(135deg,var(--ok),transparent 70%)}
+.topic-card[data-topic="animals"]:before{background:linear-gradient(135deg,var(--pink),transparent 70%)}
+.topic-card[data-topic="geo"]:before{background:linear-gradient(135deg,var(--blue),transparent 70%)}
+.topic-icon-wrap{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;position:relative}
+.topic-card[data-topic="space"] .topic-icon-wrap{background:rgba(139,124,255,.16);color:#A99AFF}
+.topic-card[data-topic="food"] .topic-icon-wrap{background:rgba(255,170,100,.14);color:var(--orange)}
+.topic-card[data-topic="tech"] .topic-icon-wrap{background:rgba(44,213,152,.13);color:var(--ok)}
+.topic-card[data-topic="animals"] .topic-icon-wrap{background:rgba(255,113,155,.13);color:var(--pink)}
+.topic-card[data-topic="geo"] .topic-icon-wrap{background:rgba(85,185,255,.13);color:var(--blue)}
+.topic-text{display:flex;flex-direction:column;gap:4px;position:relative;min-width:0}
+.topic-title{font-size:14px;font-weight:900;letter-spacing:-.2px;line-height:1.05}
+.topic-blurb{font-size:9px;font-weight:650;color:var(--muted);line-height:1.25}
+.topic-arrow{position:absolute;right:10px;top:10px;color:var(--muted);font-size:13px;font-weight:900}
+.footer-controls{display:flex;flex-direction:column;gap:13px;padding-top:14px;border-top:1px solid var(--border);margin-top:3px}
+.palette-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.palette-label{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.palette-label strong{color:var(--tx)}
+.palette-swatches{display:flex;gap:6px}
+.swatch-btn{width:29px;height:21px;border-radius:5px;border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;overflow:hidden;padding:0;background:none}
+.swatch-btn.active{outline:2px solid var(--tx);outline-offset:2px}
+.swatch-btn span{flex:1;height:100%}
+.sound-btn{background:transparent;border:0;border-top:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;padding:12px 0 2px}
+/* QUIZ */
+.quiz-screen{display:flex;flex-direction:column;gap:15px;animation:viewIn .18s ease-out}
+.quiz-topbar{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:11px}
+.quiz-meta-line{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.quiz-pips{display:flex;gap:6px}
+.quiz-pip{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:4px}
+.quiz-pip.active{background:var(--purple)}
+.quiz-pip.correct{background:var(--ok)}
+.quiz-pip.wrong{background:var(--no)}
+.timer-track{height:5px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:var(--lime);transition:width .1s linear}
+.question-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:28px 21px;text-align:center;min-height:165px;display:flex;align-items:center;justify-content:center}
+.question-prompt{font-size:clamp(23px,6.2vw,30px);font-weight:850;font-stretch:66%;line-height:1.14;letter-spacing:-.3px}
+.answer-list{display:flex;flex-direction:column;gap:9px}
+.answer-tile{width:100%;min-height:60px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 14px;display:flex;align-items:center;gap:13px;color:#fff;font-size:15px;font-weight:750;text-align:left;transition:transform .1s,border-color .1s,background .1s}
+.answer-tile:active{transform:scale(.985)}
+.answer-tile:disabled{cursor:default}
+.answer-badge{width:32px;height:32px;background:var(--surface3);border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:13px;flex-shrink:0}
+.answer-tile.correct{background:rgba(44,213,152,.12);border-color:var(--ok);color:var(--ok)}
+.answer-tile.wrong{background:rgba(255,71,114,.12);border-color:var(--no);color:var(--no)}
+/* BOARD */
+.board-screen{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 17px;display:flex;flex-direction:column;gap:16px;animation:viewIn .18s ease-out}
+.board-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.board-title{font-size:23px;font-weight:900;letter-spacing:-.6px}
+.board-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:8px;padding:3px;gap:3px}
+.board-tab{background:none;border:0;color:var(--muted);font-size:10px;font-weight:850;padding:7px 10px;border-radius:6px}
+.board-tab.active{background:var(--lime);color:#111}
+.board-subtitle{font-size:11px;color:var(--muted);font-weight:650;margin-top:-9px}
+.board-rows{display:flex;flex-direction:column}
+.board-item{display:flex;align-items:center;justify-content:space-between;padding:13px 3px;border-top:1px solid var(--border)}
+.board-item:first-child{border-top:0}
+.board-item-left{display:flex;align-items:center;gap:10px}
+.board-pos{width:22px;font-size:15px;font-weight:900;color:var(--muted)}
+.board-avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;color:#111}
+.board-user{font-size:13px;font-weight:800}
+.board-score{font-size:14px;font-weight:900}
+.btn-dark-board{width:100%;height:49px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.07em}
+.btn-dark-board:active{transform:scale(.985)}
 /* RESULTS */
-
-.results-screen {
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  border:1px solid var(--border-strong);
-  border-radius:18px;
-  padding:31px 21px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  gap:15px;
-  animation:viewIn .2s ease-out;
-}
-.res-kicker {
-  font-size:11px;
-  font-weight:850;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--tx-muted);
-}
-.res-score {
-  font-size:86px;
-  font-weight:900;
-  font-stretch:68%;
-  line-height:1;
-  color:var(--lime);
-  letter-spacing:-3px;
-}
-.res-pill {
-  font-size:13px;
-  font-weight:850;
-  color:var(--lime);
-  background:rgba(198,255,61,.08);
-  border:1px solid rgba(198,255,61,.18);
-  padding:7px 17px;
-  border-radius:999px;
-  letter-spacing:.04em;
-}
-.res-copy {
-  color:#B4B4BC;
-  font-size:13px;
-  max-width:280px;
-  line-height:1.5;
-}
-
-@keyframes viewIn {
-  from { opacity:0; transform:translateY(5px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-[hidden] { display:none !important; }
-
-@media(max-width:360px) {
-  .wordmark-brain { font-size:24px; }
-  .wordmark-rank { font-size:20px; }
-  .daily-title { font-size:27px; }
-  .daily-emblem { width:63px; height:63px; }
-  .topic-card { gap:8px; padding:10px 8px; }
-  .topic-icon-wrap { width:33px; height:33px; }
-  .topic-title { font-size:12px; }
-  .topic-blurb { font-size:9px; }
-}
+.results-screen{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:30px 21px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px;animation:viewIn .18s ease-out}
+.res-kicker{font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.res-score{font-size:86px;font-weight:900;font-stretch:64%;line-height:1;color:var(--lime);letter-spacing:-3px}
+.res-pill{font-size:13px;font-weight:900;color:var(--lime);background:rgba(198,255,61,.09);border:1px solid rgba(198,255,61,.19);padding:7px 15px;border-radius:8px}
+.res-message{color:#B4B4BC;font-size:13px;max-width:280px;line-height:1.5}
+.results-stats{display:flex;width:100%;gap:8px;margin:3px 0}
+.result-stat{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:11px 5px}
+.result-stat strong{display:block;font-size:18px;font-weight:900}
+.result-stat span{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+@keyframes viewIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+[hidden]{display:none!important}
+@media(min-width:600px){.app{padding-top:28px}.topic-card{min-height:91px}}
 </style>
 </head>
-
 <body>
 <main class="app">
+<header class="header-card">
+  <div class="brand-lockup">
+    <div class="brand-icon" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1.2.48 2.3 1.26 3.1A4.5 4.5 0 0 0 4 13.5c0 1.3.56 2.47 1.45 3.3A4.5 4.5 0 0 0 9.5 21"/>
+        <path d="M14.5 2A4.5 4.5 0 0 1 19 6.5c0 1.2-.48 2.3-1.26 3.1A4.5 4.5 0 0 1 20 13.5c0 1.3-.56 2.47-1.45 3.3A4.5 4.5 0 0 1 14.5 21"/>
+        <path d="M12 2v19M8 8c1.3 1 2.4 1 4 1M16 8c-1.3 1-2.4 1-4 1M8 15c1.3 0 2.4 0 4-1M16 15c-1.3 0-2.4 0-4-1"/>
+      </svg>
+    </div>
+    <div class="brand-title-wrap">
+      <div class="brand-row"><span class="wordmark-brain">BRAIN</span><span class="wordmark-rank">RANK</span></div>
+      <div class="brand-meta"><span id="rankTitle">Rookie</span><span>·</span><span class="xp-val"><strong id="xpDisplay">120</strong> XP</span></div>
+    </div>
+  </div>
+  <div class="streak-badge" aria-label="Current streak">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.5 3 4 5 4 9 0 3.5-2.5 6-4 8-1.5-2-4-4.5-4-8 0-4 2.5-6 4-9z"/></svg>
+    <span id="streakCount">0</span>
+  </div>
+</header>
 
-  <header class="header-card">
-    <div class="brand-lockup">
-      <div class="brand-icon" aria-hidden="true">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1.2.48 2.3 1.26 3.1A4.5 4.5 0 0 0 4 13.5c0 1.3.56 2.47 1.45 3.3A4.5 4.5 0 0 0 9.5 21"/>
-          <path d="M14.5 2A4.5 4.5 0 0 1 19 6.5c0 1.2-.48 2.3-1.26 3.1A4.5 4.5 0 0 1 20 13.5c0 1.3-.56 2.47-1.45 3.3A4.5 4.5 0 0 1 14.5 21"/>
-          <path d="M12 2v19"/>
-          <path d="M8 8c1.3 1 2.4 1 4 1"/>
-          <path d="M16 8c-1.3 1-2.4 1-4 1"/>
-          <path d="M8 15c1.3 0 2.4 0 4-1"/>
-          <path d="M16 15c-1.3 0-2.4 0-4-1"/>
+<div id="viewHome" style="display:flex;flex-direction:column;gap:15px">
+  <div class="player-bar">
+    <span class="player-kicker">YOUR PLAYER</span>
+    <input type="text" class="player-input" id="playerName" value="PLAYER" maxlength="14" spellcheck="false" aria-label="Your player name">
+  </div>
+
+  <section class="league-card">
+    <div class="league-top">
+      <span class="eyebrow">YOUR WEEKLY COMPETITION</span>
+      <span class="league-week" id="leagueWeek">WEEKLY LEAGUE</span>
+    </div>
+    <div class="league-heading">
+      <div class="league-emblem">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
         </svg>
       </div>
-      <div class="brand-title-wrap">
-        <div class="brand-row">
-          <span class="wordmark-brain">BRAIN</span>
-          <span class="wordmark-rank">RANK</span>
-        </div>
-        <div class="brand-meta">
-          <span id="rankTitle">Rookie</span>
-          <span>·</span>
-          <span class="xp-val"><strong id="xpDisplay">120</strong> XP</span>
-        </div>
+      <div><h2>Weekly League</h2><p>Climb the rankings. Beat your friends.</p></div>
+      <div class="league-position"><strong id="homePosition">#2</strong><span>Your position</span></div>
+    </div>
+    <div class="league-list" id="homeLeagueRows">
+      <div class="league-row"><span class="league-rank">1</span><div class="league-avatar avatar-orange">S</div><span class="league-name">Sam M.</span><span class="league-points">410 XP</span></div>
+      <div class="league-row you"><span class="league-rank">2</span><div class="league-avatar avatar-green">P</div><span class="league-name">PLAYER <span class="you-tag">YOU</span></span><span class="league-points">380 XP</span></div>
+      <div class="league-row"><span class="league-rank">3</span><div class="league-avatar avatar-purple">E</div><span class="league-name">Elena R.</span><span class="league-points">340 XP</span></div>
+    </div>
+    <div class="league-bottom">
+      <span class="league-note">Resets every Monday</span>
+      <button class="text-action" id="btnOpenBoard">VIEW FULL LEAGUE <span>→</span></button>
+    </div>
+  </section>
+
+  <section class="daily-card">
+    <div class="daily-top">
+      <span class="daily-label">THE DAILY ROUND</span>
+      <span class="daily-date" id="dailyDate">TODAY</span>
+    </div>
+    <div class="daily-main">
+      <div class="daily-copy">
+        <h2>Today's<br>Challenge</h2>
+        <span class="daily-category" id="dailyCategory"><span>✦</span> Geography</span>
+      </div>
+      <div class="daily-symbol" id="dailySymbol">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
       </div>
     </div>
-
-    <div class="streak-badge" aria-label="7 day streak">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2c1.5 3 4 5 4 9 0 3.5-2.5 6-4 8-1.5-2-4-4.5-4-8 0-4 2.5-6 4-9z"/>
-      </svg>
-      <span id="streakCount">7</span>
+    <div class="daily-days" id="dailyDays">
+      <div class="day"><span>Mon</span><i></i></div><div class="day"><span>Tue</span><i></i></div><div class="day"><span>Wed</span><i></i></div><div class="day"><span>Thu</span><i></i></div><div class="day"><span>Fri</span><i></i></div><div class="day"><span>Sat</span><i></i></div><div class="day"><span>Sun</span><i></i></div>
     </div>
-  </header>
+    <button class="daily-button" id="btnPlayDaily"><span id="dailyButtonText">PLAY TODAY'S ROUND</span><span class="arrow">→</span></button>
+  </section>
 
-  <!-- HOME -->
-  <div id="viewHome" style="display:flex;flex-direction:column;gap:17px;">
-
-    <div class="player-bar">
-      <span class="player-kicker">Your name</span>
-      <input type="text" class="player-input" id="playerName" value="PLAYER" maxlength="14" spellcheck="false" aria-label="Your player name">
-    </div>
-
-    <!-- DAILY ROUND -->
-    <section class="daily-card">
-      <div class="daily-topline">
-        <div class="daily-kicker"><span class="daily-dot"></span> DAILY CHALLENGE</div>
-        <div class="daily-date" id="dailyDate">TODAY</div>
-      </div>
-
-      <div class="daily-main">
-        <div>
-          <div class="daily-title">Your daily<br>round.</div>
-          <div class="daily-category">
-            <span class="daily-category-icon" id="dailyCategoryIcon">🌍</span>
-            <span id="dailyCategoryName">Geography</span>
-          </div>
-        </div>
-        <div class="daily-emblem" id="dailyEmblem" aria-hidden="true">
-          <svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path d="M2.5 12h19"/>
-            <path d="M12 2.5a15 15 0 0 1 0 19"/>
-            <path d="M12 2.5a15 15 0 0 0 0 19"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="daily-days" id="dailyDays">
-        <div class="day-cell"><span class="day-name">M</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">T</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">W</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">T</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">F</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">S</span><span class="day-mark"></span></div>
-        <div class="day-cell"><span class="day-name">S</span><span class="day-mark"></span></div>
-      </div>
-
-      <button class="btn-daily" id="btnPlayDaily">
-        <span id="dailyButtonText">PLAY TODAY'S ROUND</span>
-        <span class="btn-daily-arrow">→</span>
-      </button>
-    </section>
-
-    <!-- WEEKLY LEAGUE -->
-    <section class="league-card">
-      <div class="league-heading">
-        <div class="league-heading-left">
-          <div class="league-symbol">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>
-              <path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>
-              <path d="M9 2h6"/>
-            </svg>
-          </div>
-          <div>
-            <div class="league-title">Weekly League</div>
-            <div class="league-subtitle">Your leaderboard</div>
-          </div>
-        </div>
-        <span class="league-period">This week</span>
-      </div>
-
-      <div class="league-list" id="homeLeagueRows">
-        <div class="league-row">
-          <span class="league-position first">1</span>
-          <div class="league-avatar avatar-one">S</div>
-          <span class="league-name">Sam M.</span>
-          <span class="league-points">41 <span>PTS</span></span>
-        </div>
-        <div class="league-row league-self">
-          <span class="league-position second">2</span>
-          <div class="league-avatar avatar-two" id="homeSelfAvatar">P</div>
-          <span class="league-name" id="homeSelfName">PLAYER <small>YOU</small></span>
-          <span class="league-points" id="homeSelfScore">38 <span>PTS</span></span>
-        </div>
-        <div class="league-row">
-          <span class="league-position third">3</span>
-          <div class="league-avatar avatar-three">E</div>
-          <span class="league-name">Elena R.</span>
-          <span class="league-points">34 <span>PTS</span></span>
-        </div>
-      </div>
-
-      <div class="league-footer">
-        <span class="league-your-rank">Your position: <strong id="homeYourRank">#2</strong></span>
-        <button class="btn-view-league" id="btnOpenBoard">VIEW LEAGUE →</button>
-      </div>
-    </section>
-
-    <!-- TOPIC PRACTICE -->
-    <section class="practice-section">
-      <div class="section-heading">
-        <span class="section-label">Practice by topic</span>
-        <span class="section-note">Play at your own pace</span>
-      </div>
-
-      <div class="topic-list">
-        <div class="topic-card card-space" data-topic="space">
-          <div class="topic-icon-wrap">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
-              <circle cx="12" cy="12" r="6"/>
-            </svg>
-          </div>
-          <div class="topic-text">
-            <span class="topic-title">Space</span>
-            <span class="topic-blurb">Planets and beyond</span>
-          </div>
-          <span class="topic-arrow">›</span>
-        </div>
-
-        <div class="topic-card card-food" data-topic="food">
-          <div class="topic-icon-wrap">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-              <path d="M6 1v3M10 1v3M14 1v3"/>
-            </svg>
-          </div>
-          <div class="topic-text">
-            <span class="topic-title">Food & Drink</span>
-            <span class="topic-blurb">Food and flavours</span>
-          </div>
-          <span class="topic-arrow">›</span>
-        </div>
-
-        <div class="topic-card card-tech" data-topic="tech">
-          <div class="topic-icon-wrap">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <rect x="4" y="4" width="16" height="16" rx="2"/>
-              <rect x="9" y="9" width="6" height="6"/>
-              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-            </svg>
-          </div>
-          <div class="topic-text">
-            <span class="topic-title">Tech</span>
-            <span class="topic-blurb">Code and inventions</span>
-          </div>
-          <span class="topic-arrow">›</span>
-        </div>
-
-        <div class="topic-card card-animals" data-topic="animals">
-          <div class="topic-icon-wrap">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="11" cy="4" r="2"/>
-              <circle cx="18" cy="8" r="2"/>
-              <circle cx="20" cy="16" r="2"/>
-              <path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/>
-            </svg>
-          </div>
-          <div class="topic-text">
-            <span class="topic-title">Animals</span>
-            <span class="topic-blurb">Wildlife and nature</span>
-          </div>
-          <span class="topic-arrow">›</span>
-        </div>
-
-        <div class="topic-card card-geo" data-topic="geo">
-          <div class="topic-icon-wrap">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <div class="topic-text">
-            <span class="topic-title">Geography</span>
-            <span class="topic-blurb">Places and the planet</span>
-          </div>
-          <span class="topic-arrow">›</span>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer-controls">
-      <div class="palette-row">
-        <span class="palette-label">COLOURS · <strong id="activeThemeLabel">MIDNIGHT</strong></span>
-        <div class="palette-swatches">
-          <button class="swatch-btn active" data-theme-name="midnight" aria-label="Midnight theme"><span style="background:#101018"></span><span style="background:#C6FF3D"></span></button>
-          <button class="swatch-btn" data-theme-name="cyber" aria-label="Cyber theme"><span style="background:#070913"></span><span style="background:#00F2FF"></span></button>
-          <button class="swatch-btn" data-theme-name="sunset" aria-label="Sunset theme"><span style="background:#110B11"></span><span style="background:#FF8A3D"></span></button>
-          <button class="swatch-btn" data-theme-name="pastel" aria-label="Pastel theme"><span style="background:#14161D"></span><span style="background:#FEE440"></span></button>
-          <button class="swatch-btn" data-theme-name="mono" aria-label="Monochrome theme"><span style="background:#000000"></span><span style="background:#FFFFFF"></span></button>
-        </div>
-      </div>
-      <button class="sound-btn" id="btnToggleSound">SOUND ON</button>
-    </footer>
+  <div class="section-head">
+    <span class="section-label">PRACTICE BY TOPIC</span>
+    <span class="section-caption">Play anytime</span>
   </div>
-
-  <!-- QUIZ -->
-  <div id="viewQuiz" class="quiz-screen" hidden>
-    <div class="quiz-topbar">
-      <div class="quiz-meta-line">
-        <span id="quizCategoryName">SPACE</span>
-        <span id="quizProgressLabel">QUESTION 1 OF 7</span>
-      </div>
-      <div class="quiz-pips" id="quizPips">
-        <div class="quiz-pip active"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-        <div class="quiz-pip"></div>
-      </div>
-      <div class="timer-track"><div class="timer-fill" id="quizTimerFill"></div></div>
-    </div>
-
-    <div class="question-card">
-      <div class="question-prompt" id="questionPrompt">Which planet has the solar system's largest volcano, Olympus Mons?</div>
-    </div>
-
-    <div class="answer-list" id="answerList">
-      <button class="answer-tile"><span class="answer-badge">A</span><span class="answer-text">Venus</span></button>
-      <button class="answer-tile"><span class="answer-badge">B</span><span class="answer-text">Mars</span></button>
-      <button class="answer-tile"><span class="answer-badge">C</span><span class="answer-text">Jupiter</span></button>
-      <button class="answer-tile"><span class="answer-badge">D</span><span class="answer-text">Mercury</span></button>
-    </div>
-  </div>
-
-  <!-- LEADERBOARD -->
-  <div id="viewBoard" class="board-screen" hidden>
-    <div class="board-header">
-      <h2 class="board-title">WEEKLY LEAGUE</h2>
-      <div class="board-tabs">
-        <button class="board-tab active" id="tabFriends">Friends</button>
-        <button class="board-tab" id="tabCity">City</button>
-      </div>
-    </div>
-
-    <div class="board-rows" id="boardRows">
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">1</span>
-          <div class="board-avatar avatar-one">S</div>
-          <span class="board-user">Sam M.</span>
-        </div>
-        <span class="board-score">41 pts</span>
-      </div>
-      <div class="board-item self">
-        <div class="board-item-left">
-          <span class="board-pos">2</span>
-          <div class="board-avatar avatar-two" id="boardSelfAvatar">P</div>
-          <span class="board-user" id="boardSelfName">PLAYER (You)</span>
-        </div>
-        <span class="board-score" id="boardSelfScore">38 pts</span>
-      </div>
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">3</span>
-          <div class="board-avatar avatar-three">E</div>
-          <span class="board-user">Elena R.</span>
-        </div>
-        <span class="board-score">34 pts</span>
-      </div>
-      <div class="board-item">
-        <div class="board-item-left">
-          <span class="board-pos">4</span>
-          <div class="board-avatar avatar-four">D</div>
-          <span class="board-user">David K.</span>
-        </div>
-        <span class="board-score">29 pts</span>
-      </div>
-    </div>
-
-    <button class="btn-dark-board" id="btnCloseBoard">
-      <span>BACK TO HOME</span><span>→</span>
+  <div class="topic-list">
+    <button class="topic-card" data-topic="space">
+      <span class="topic-icon-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="6"/></svg></span>
+      <span class="topic-text"><span class="topic-title">Space</span><span class="topic-blurb">Planets & beyond</span></span><span class="topic-arrow">↗</span>
+    </button>
+    <button class="topic-card" data-topic="food">
+      <span class="topic-icon-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></span>
+      <span class="topic-text"><span class="topic-title">Food & Drink</span><span class="topic-blurb">Taste & knowledge</span></span><span class="topic-arrow">↗</span>
+    </button>
+    <button class="topic-card" data-topic="tech">
+      <span class="topic-icon-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+      <span class="topic-text"><span class="topic-title">Tech</span><span class="topic-blurb">Code & innovation</span></span><span class="topic-arrow">↗</span>
+    </button>
+    <button class="topic-card" data-topic="animals">
+      <span class="topic-icon-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/></svg></span>
+      <span class="topic-text"><span class="topic-title">Animals</span><span class="topic-blurb">Wildlife & nature</span></span><span class="topic-arrow">↗</span>
+    </button>
+    <button class="topic-card" data-topic="geo">
+      <span class="topic-icon-wrap"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="topic-text"><span class="topic-title">Geography</span><span class="topic-blurb">Places & the planet</span></span><span class="topic-arrow">↗</span>
     </button>
   </div>
 
-  <!-- RESULTS -->
-  <div id="viewResults" class="results-screen" hidden>
-    <div class="res-kicker">ROUND FINISHED</div>
-    <div class="res-score" id="resScore">6/7</div>
-    <div class="res-pill" id="resXp">+120 XP EARNED</div>
-    <p class="res-copy">Your answers are locked in. Your score has been added to your progress.</p>
-    <button class="btn-dark-board" id="btnFinishRound" style="margin-top:9px;">
-      <span>CONTINUE</span><span>→</span>
-    </button>
-  </div>
+  <footer class="footer-controls">
+    <div class="palette-row">
+      <span class="palette-label">COLOURS · <strong id="activeThemeLabel">MIDNIGHT</strong></span>
+      <div class="palette-swatches">
+        <button class="swatch-btn active" data-theme-name="midnight" aria-label="Midnight theme"><span style="background:#101018"></span><span style="background:#C6FF3D"></span></button>
+        <button class="swatch-btn" data-theme-name="cyber" aria-label="Cyber theme"><span style="background:#070913"></span><span style="background:#00F2FF"></span></button>
+        <button class="swatch-btn" data-theme-name="sunset" aria-label="Sunset theme"><span style="background:#110B11"></span><span style="background:#FF8A3D"></span></button>
+        <button class="swatch-btn" data-theme-name="pastel" aria-label="Pastel theme"><span style="background:#14161D"></span><span style="background:#FEE440"></span></button>
+        <button class="swatch-btn" data-theme-name="mono" aria-label="Monochrome theme"><span style="background:#000"></span><span style="background:#fff"></span></button>
+      </div>
+    </div>
+    <button class="sound-btn" id="btnToggleSound">SOUND ON</button>
+  </footer>
+</div>
 
+<div id="viewQuiz" class="quiz-screen" hidden>
+  <div class="quiz-topbar">
+    <div class="quiz-meta-line"><span id="quizCategoryName">SPACE</span><span id="quizProgressLabel">QUESTION 1 OF 7</span></div>
+    <div class="quiz-pips" id="quizPips">
+      <div class="quiz-pip active"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="quizTimerFill"></div></div>
+  </div>
+  <div class="question-card"><div class="question-prompt" id="questionPrompt"></div></div>
+  <div class="answer-list" id="answerList"></div>
+</div>
+
+<div id="viewBoard" class="board-screen" hidden>
+  <div class="board-header">
+    <h2 class="board-title">LEADERBOARD</h2>
+    <div class="board-tabs"><button class="board-tab active" id="tabFriends">Friends</button><button class="board-tab" id="tabCity">City</button></div>
+  </div>
+  <p class="board-subtitle" id="boardSubtitle">This week's top players</p>
+  <div class="board-rows" id="boardRows"></div>
+  <button class="btn-dark-board" id="btnCloseBoard"><span>BACK TO HOME</span><span>→</span></button>
+</div>
+
+<div id="viewResults" class="results-screen" hidden>
+  <div class="res-kicker">ROUND FINISHED</div>
+  <div class="res-score" id="resScore">6/7</div>
+  <div class="res-pill" id="resXp">+120 XP EARNED</div>
+  <div class="results-stats">
+    <div class="result-stat"><strong id="resCorrect">6</strong><span>Correct</span></div>
+    <div class="result-stat"><strong id="resAccuracy">86%</strong><span>Accuracy</span></div>
+    <div class="result-stat"><strong id="resTotalXp">240</strong><span>Total XP</span></div>
+  </div>
+  <p class="res-message" id="resMessage">Cracking round! Your answers are locked in.</p>
+  <button class="btn-dark-board" id="btnFinishRound"><span>CONTINUE</span><span>→</span></button>
+</div>
 </main>
 
 <script>
-// AUDIO
+"use strict";
 
-let soundEnabled = true;
-let audioCtx = null;
+/* QUESTION BANKS */
+const QUESTIONS={
+space:[
+{q:"Which planet has the solar system's largest volcano, Olympus Mons?",options:["Venus","Mars","Jupiter","Mercury"],ans:1},
+{q:"Approximately how long does sunlight take to reach Earth?",options:["8 seconds","8 minutes","8 hours","1 day"],ans:1},
+{q:"What is the nearest spiral galaxy to our Milky Way?",options:["Triangulum","Andromeda","Sombrero","Whirlpool"],ans:1},
+{q:"Which planet rotates on its side at an axial tilt of 98 degrees?",options:["Neptune","Uranus","Saturn","Venus"],ans:1},
+{q:"What was the first artificial satellite launched into space in 1957?",options:["Vanguard","Sputnik 1","Explorer 1","Vostok"],ans:1},
+{q:"What is the boundary around a black hole where nothing escapes?",options:["Photon Sphere","Event Horizon","Singularity","Accretion Disk"],ans:1},
+{q:"Which of Jupiter's moons is the most volcanically active body in our system?",options:["Europa","Io","Ganymede","Callisto"],ans:1}
+],
+food:[
+{q:"Where was the Caesar salad originally invented in the 1920s?",options:["Rome, Italy","Tijuana, Mexico","Paris, France","New York, USA"],ans:1},
+{q:"Which precious spice is harvested from the purple Crocus sativus flower?",options:["Cardamom","Saffron","Vanilla","Cinnamon"],ans:1},
+{q:"What type of pasta translates from Italian to 'little worms'?",options:["Spaghetti","Vermicelli","Fettuccine","Linguine"],ans:1},
+{q:"Which fruit is hailed as the 'King of Fruits' across Southeast Asia?",options:["Mango","Durian","Jackfruit","Rambutan"],ans:1},
+{q:"In traditional sushi making, what does 'Nori' refer to?",options:["Raw Tuna","Seaweed Sheet","Seasoned Rice","Pickled Ginger"],ans:1},
+{q:"Roquefort blue cheese is traditionally made from the milk of which animal?",options:["Cow","Sheep","Goat","Buffalo"],ans:1},
+{q:"What citrus oil provides Earl Grey tea with its signature aroma?",options:["Bergamot","Lemon zest","Blood Orange","Yuzu"],ans:0}
+],
+tech:[
+{q:"In what year was the original Apple iPhone released?",options:["2005","2007","2009","2010"],ans:1},
+{q:"What does HTTP stand for in internet protocol addresses?",options:["HyperText Transfer Protocol","High Tech Transmission Path","Hyperlink Text Process","Host Terminal Port"],ans:0},
+{q:"Who created the open-source Linux operating system kernel in 1991?",options:["Steve Wozniak","Linus Torvalds","Richard Stallman","Ken Thompson"],ans:1},
+{q:"Which language was originally code-named 'Mocha' by Netscape?",options:["Python","JavaScript","Ruby","Java"],ans:1},
+{q:"What standard port is used for encrypted HTTPS web traffic?",options:["80","443","8080","22"],ans:1},
+{q:"Which technology company developed TypeScript?",options:["Google","Microsoft","Meta","Apple"],ans:1},
+{q:"What does CSS stand for in web engineering?",options:["Computer Screen Styles","Cascading Style Sheets","Creative Site Syntax","Core Sheet System"],ans:1}
+],
+animals:[
+{q:"How many hearts does an octopus possess?",options:["One","Three","Four","Eight"],ans:1},
+{q:"What is the only mammal capable of sustained flapping flight?",options:["Flying Squirrel","Bat","Sugar Glider","Colugo"],ans:1},
+{q:"What colour is a polar bear's skin beneath its dense fur?",options:["White","Black","Pink","Pale Grey"],ans:1},
+{q:"Which bird has the largest wingspan of any living species?",options:["Wandering Albatross","Golden Eagle","Andean Condor","Pelican"],ans:0},
+{q:"A gathering of flamingos is formally known as what?",options:["Gaggle","Flamboyance","Symphony","Parade"],ans:1},
+{q:"Which marsupial delivers the strongest bite relative to its body mass?",options:["Kangaroo","Tasmanian Devil","Wombat","Koala"],ans:1},
+{q:"What is the world's fastest land mammal?",options:["Pronghorn","Cheetah","Springbok","Lion"],ans:1}
+],
+geo:[
+{q:"What is the smallest independent sovereign state in the world by area?",options:["Monaco","Vatican City","San Marino","Liechtenstein"],ans:1},
+{q:"Which international river flows through the highest number of countries?",options:["Nile","Danube","Amazon","Rhine"],ans:1},
+{q:"What is the planned federal capital city of Australia?",options:["Sydney","Canberra","Melbourne","Brisbane"],ans:1},
+{q:"In which massive mountain system does Mount Everest reside?",options:["Andes","Himalayas","Alps","Rockies"],ans:1},
+{q:"Which East African nation was historically known as Abyssinia?",options:["Kenya","Ethiopia","Sudan","Eritrea"],ans:1},
+{q:"What is the world's oldest and deepest freshwater lake by volume?",options:["Lake Superior","Lake Baikal","Lake Victoria","Lake Tanganyika"],ans:1},
+{q:"Which South American plateau is the driest non-polar desert on Earth?",options:["Sahara","Atacama","Gobi","Mojave"],ans:1}
+]
+};
 
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+/* APP STATE */
+const STORAGE_KEY="brainrank.v1";
+const DEFAULT_STATE={
+name:"PLAYER",xp:120,streak:0,lastPlayed:null,playedDays:[],
+dailyResults:{},theme:"midnight",sound:true,
+weeklyScores:{friends:380,city:380}
+};
+function loadState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    return {...DEFAULT_STATE,...(saved&&typeof saved==="object"?saved:{})};
+  }catch(e){return {...DEFAULT_STATE};}
+}
+let state=loadState();
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+const $=id=>document.getElementById(id);
+const views={home:$("viewHome"),quiz:$("viewQuiz"),board:$("viewBoard"),results:$("viewResults")};
+let currentTopicKey="space",questionBank=QUESTIONS.space,currentQuestionIndex=0,roundScore=0;
+let timerTimer=null,timerSeconds=12,roundMode="practice",answerLocked=false;
+let boardMode="friends",lastXpGain=0;
+
+/* DATE AND DAILY CATEGORY */
+const TOPICS=["space","food","tech","animals","geo"];
+const TOPIC_NAMES={space:"Space",food:"Food & Drink",tech:"Technology",animals:"Animals",geo:"Geography"};
+const TOPIC_SYMBOLS={
+space:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="6"/></svg>',
+food:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>',
+tech:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+animals:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/></svg>',
+geo:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+};
+function dateKey(date=new Date()){
+  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+function hashString(str){
+  let h=2166136261;
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return h>>>0;
+}
+function dailyTopic(){
+  const key=dateKey();
+  return TOPICS[hashString("brainrank-category:"+key)%TOPICS.length];
+}
+function weekStart(date=new Date()){
+  const d=new Date(date);d.setHours(0,0,0,0);
+  const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d;
+}
+function weekKey(){return dateKey(weekStart());}
+function weekLabel(){
+  const start=weekStart(),end=new Date(start);end.setDate(end.getDate()+6);
+  const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  return `${fmt(start)} – ${fmt(end)}`.toUpperCase();
+}
+function getRankTitle(xp){
+  if(xp>=2500)return"Legend";
+  if(xp>=1500)return"Master";
+  if(xp>=800)return"Expert";
+  if(xp>=350)return"Contender";
+  if(xp>=150)return"Challenger";
+  return"Rookie";
 }
 
-function playBeep(freq,type,duration,delay=0) {
-  if (!soundEnabled) return;
-  initAudio();
-  setTimeout(() => {
-    try {
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
-      gain.gain.setValueAtTime(.12,audioCtx.currentTime);
+/* SOUND */
+let audioCtx=null;
+function initAudio(){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+}
+function playBeep(freq,type,duration,delay=0){
+  if(!state.sound)return;
+  initAudio();if(!audioCtx)return;
+  setTimeout(()=>{
+    try{
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+      gain.gain.setValueAtTime(.1,audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime+duration);
-    } catch(e) {}
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.start();osc.stop(audioCtx.currentTime+duration);
+    }catch(e){}
   },delay);
 }
+function playTap(){playBeep(520,"triangle",.045);}
+function playCorrect(){playBeep(523.25,"sine",.12);playBeep(659.25,"sine",.16,80);playBeep(783.99,"sine",.2,160);}
+function playWrong(){playBeep(180,"sawtooth",.18);playBeep(140,"sawtooth",.2,110);}
 
-function playTap() { playBeep(520,"triangle",.04); }
-function playCorrect() {
-  playBeep(523.25,"sine",.12,0);
-  playBeep(659.25,"sine",.16,80);
-  playBeep(783.99,"sine",.22,160);
+/* DISPLAY */
+function updateHeader(){
+  $("xpDisplay").textContent=state.xp;
+  $("rankTitle").textContent=getRankTitle(state.xp);
+  $("streakCount").textContent=state.streak;
+  $("playerName").value=state.name;
 }
-function playWrong() {
-  playBeep(180,"sawtooth",.18,0);
-  playBeep(140,"sawtooth",.24,110);
+function applyTheme(theme){
+  state.theme=theme;
+  document.documentElement.setAttribute("data-theme",theme==="midnight"?"":theme);
+  $("activeThemeLabel").textContent=theme.toUpperCase();
+  document.querySelectorAll(".swatch-btn").forEach(b=>b.classList.toggle("active",b.dataset.themeName===theme));
+  saveState();
 }
+function updateDailyCard(){
+  const topic=dailyTopic(),today=dateKey();
+  $("dailyCategory").innerHTML=`<span>✦</span> ${TOPIC_NAMES[topic]}`;
+  $("dailySymbol").innerHTML=TOPIC_SYMBOLS[topic];
+  $("dailyDate").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}).toUpperCase();
+  const played=!!state.dailyResults[today];
+  $("dailyButtonText").textContent=played?"VIEW TODAY'S RESULT":"PLAY TODAY'S ROUND";
+  const days=$("dailyDays").children;
+  const monday=weekStart();
+  for(let i=0;i<7;i++){
+    const d=new Date(monday);d.setDate(d.getDate()+i);
+    const key=dateKey(d),el=days[i];
+    el.classList.toggle("today",key===today);
+    el.classList.toggle("done",!!state.dailyResults[key]);
+  }
+  $("leagueWeek").textContent=weekLabel();
+}
+function displayName(){return (state.name||"PLAYER").trim().toUpperCase()||"PLAYER";}
 
-// QUESTION BANKS
-
-const QUESTIONS = {
-  space: [
-    {q:"Which planet has the solar system's largest volcano, Olympus Mons?",options:["Venus","Mars","Jupiter","Mercury"],ans:1},
-    {q:"Approximately how long does sunlight take to reach Earth?",options:["8 seconds","8 minutes","8 hours","1 day"],ans:1},
-    {q:"What is the nearest spiral galaxy to our Milky Way?",options:["Triangulum","Andromeda","Sombrero","Whirlpool"],ans:1},
-    {q:"Which planet rotates on its side at an axial tilt of 98 degrees?",options:["Neptune","Uranus","Saturn","Venus"],ans:1},
-    {q:"What was the first artificial satellite launched into space in 1957?",options:["Vanguard","Sputnik 1","Explorer 1","Vostok"],ans:1},
-    {q:"What is the boundary around a black hole where nothing escapes?",options:["Photon Sphere","Event Horizon","Singularity","Accretion Disk"],ans:1},
-    {q:"Which of Jupiter's moons is the most volcanically active body in our system?",options:["Europa","Io","Ganymede","Callisto"],ans:1}
-  ],
-  food: [
-    {q:"Where was the Caesar salad originally invented in the 1920s?",options:["Rome, Italy","Tijuana, Mexico","Paris, France","New York, USA"],ans:1},
-    {q:"Which precious spice is harvested from the purple Crocus sativus flower?",options:["Cardamom","Saffron","Vanilla","Cinnamon"],ans:1},
-    {q:"What type of pasta translates from Italian to 'little worms'?",options:["Spaghetti","Vermicelli","Fettuccine","Linguine"],ans:1},
-    {q:"Which fruit is hailed as the 'King of Fruits' across Southeast Asia?",options:["Mango","Durian","Jackfruit","Rambutan"],ans:1},
-    {q:"In traditional sushi making, what does 'Nori' refer to?",options:["Raw Tuna","Seaweed Sheet","Seasoned Rice","Pickled Ginger"],ans:1},
-    {q:"Roquefort blue cheese is traditionally made from the milk of which animal?",options:["Cow","Sheep","Goat","Buffalo"],ans:1},
-    {q:"What citrus oil provides Earl Grey tea with its signature aroma?",options:["Bergamot","Lemon zest","Blood Orange","Yuzu"],ans:0}
-  ],
-  tech: [
-    {q:"In what year was the original Apple iPhone released?",options:["2005","2007","2009","2010"],ans:1},
-    {q:"What does HTTP stand for in internet protocol addresses?",options:["HyperText Transfer Protocol","High Tech Transmission Path","Hyperlink Text Process","Host Terminal Port"],ans:0},
-    {q:"Who created the open-source Linux operating system kernel in 1991?",options:["Steve Wozniak","Linus Torvalds","Richard Stallman","Ken Thompson"],ans:1},
-    {q:"Which language was originally code-named 'Mocha' by Netscape?",options:["Python","JavaScript","Ruby","Java"],ans:1},
-    {q:"What standard port is used for encrypted HTTPS web traffic?",options:["80","443","8080","22"],ans:1},
-    {q:"Which technology company developed TypeScript?",options:["Google","Microsoft","Meta","Apple"],ans:1},
-    {q:"What does CSS stand for in web engineering?",options:["Computer Screen Styles","Cascading Style Sheets","Creative Site Syntax","Core Sheet System"],ans:1}
-  ],
-  animals: [
-    {q:"How many hearts does an octopus possess?",options:["One","Three","Four","Eight"],ans:1},
-    {q:"What is the only mammal capable of sustained flapping flight?",options:["Flying Squirrel","Bat","Sugar Glider","Colugo"],ans:1},
-    {q:"What colour is a polar bear's skin beneath its dense fur?",options:["White","Black","Pink","Pale Grey"],ans:1},
-    {q:"Which bird has the largest wingspan of any living species?",options:["Wandering Albatross","Golden Eagle","Andean Condor","Pelican"],ans:0},
-    {q:"A gathering of flamingos is formally known as what?",options:["Gaggle","Flamboyance","Symphony","Parade"],ans:1},
-    {q:"Which marsupial delivers the strongest bite relative to its body mass?",options:["Kangaroo","Tasmanian Devil","Wombat","Koala"],ans:1},
-    {q:"What is the world's fastest land mammal?",options:["Pronghorn","Cheetah","Springbok","Lion"],ans:1}
-  ],
-  geo: [
-    {q:"What is the smallest independent sovereign state in the world by area?",options:["Monaco","Vatican City","San Marino","Liechtenstein"],ans:1},
-    {q:"Which international river flows through the highest number of countries?",options:["Nile","Danube","Amazon","Rhine"],ans:1},
-    {q:"What is the planned federal capital city of Australia?",options:["Sydney","Canberra","Melbourne","Brisbane"],ans:1},
-    {q:"In which massive mountain system does Mount Everest reside?",options:["Andes","Himalayas","Alps","Rockies"],ans:1},
-    {q:"Which East African nation was historically known as Abyssinia?",options:["Kenya","Ethiopia","Sudan","Eritrea"],ans:1},
-    {q:"What is the world's oldest and deepest freshwater lake by volume?",options:["Lake Superior","Lake Baikal","Lake Victoria","Lake Tanganyika"],ans:1},
-    {q:"Which South American plateau is the driest non-polar desert on Earth?",options:["Sahara","Atacama","Gobi","Mojave"],ans:1}
-  ]
-};
-
-// APP STATE
-
-const TOPIC_KEYS = ["space","food","tech","animals","geo"];
-const TOPIC_NAMES = {
-  space:"Space",
-  food:"Food & Drink",
-  tech:"Tech",
-  animals:"Animals",
-  geo:"Geography"
-};
-const TOPIC_ICONS = {
-  space:"🪐",
-  food:"🍜",
-  tech:"💻",
-  animals:"🐾",
-  geo:"🌍"
-};
-
-let currentTopicKey = "space";
-let questionBank = QUESTIONS.space;
-let currentQuestionIndex = 0;
-let roundScore = 0;
-let timerTimer = null;
-let timerSeconds = 12;
-let roundType = "practice";
-let weeklyPoints = 38;
-let totalXP = 120;
-let currentBoardTab = "friends";
-
-const viewHome = document.getElementById("viewHome");
-const viewQuiz = document.getElementById("viewQuiz");
-const viewBoard = document.getElementById("viewBoard");
-const viewResults = document.getElementById("viewResults");
-const playerNameInput = document.getElementById("playerName");
-
-const boardSelfName = document.getElementById("boardSelfName");
-const boardSelfAvatar = document.getElementById("boardSelfAvatar");
-
-// DAILY CATEGORY
-
-function getDailyTopic() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(),0,0);
-  const dayNumber = Math.floor((now-start)/86400000);
-  return TOPIC_KEYS[dayNumber % TOPIC_KEYS.length];
+/* LEAGUE DATA */
+const basePlayers=[
+  {name:"Sam M.",initial:"S",score:410,avatar:"avatar-orange"},
+  {name:"Elena R.",initial:"E",score:340,avatar:"avatar-purple"},
+  {name:"David K.",initial:"D",score:290,avatar:"avatar-blue"},
+  {name:"Mia T.",initial:"M",score:260,avatar:"avatar-orange"},
+  {name:"Alex P.",initial:"A",score:220,avatar:"avatar-purple"},
+  {name:"Jordan L.",initial:"J",score:180,avatar:"avatar-blue"}
+];
+function getLeaguePlayers(mode="friends"){
+  const youScore=mode==="friends"?(state.weeklyScores.friends||0):(state.weeklyScores.city||0);
+  const players=basePlayers.map(p=>({...p}));
+  players.push({name:displayName(),initial:displayName().charAt(0),score:youScore,avatar:"avatar-green",you:true});
+  return players.sort((a,b)=>b.score-a.score);
+}
+function renderLeague(){
+  const players=getLeaguePlayers("friends");
+  const position=players.findIndex(p=>p.you)+1;
+  $("homePosition").textContent="#"+position;
+  $("homeLeagueRows").innerHTML=players.slice(0,3).map((p,i)=>`
+    <div class="league-row ${p.you?"you":""}">
+      <span class="league-rank">${i+1}</span>
+      <div class="league-avatar ${p.avatar}">${escapeHTML(p.initial)}</div>
+      <span class="league-name">${escapeHTML(p.name)}${p.you?'<span class="you-tag">YOU</span>':""}</span>
+      <span class="league-points">${p.score} XP</span>
+    </div>`).join("");
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderBoard(){
+  const players=getLeaguePlayers(boardMode);
+  $("boardSubtitle").textContent=boardMode==="friends"?"This week's friends leaderboard":"This week's city leaderboard";
+  $("boardRows").innerHTML=players.map((p,i)=>`
+    <div class="board-item">
+      <div class="board-item-left">
+        <span class="board-pos">${i+1}</span>
+        <div class="board-avatar ${p.avatar}">${escapeHTML(p.initial)}</div>
+        <span class="board-user">${escapeHTML(p.name)}${p.you?" (You)":""}</span>
+      </div>
+      <span class="board-score">${p.score} XP</span>
+    </div>`).join("");
+  $("tabFriends").classList.toggle("active",boardMode==="friends");
+  $("tabCity").classList.toggle("active",boardMode==="city");
+}
+function showView(name){
+  Object.entries(views).forEach(([key,el])=>{el.hidden=key!==name;});
 }
 
-function getDailyDateLabel() {
-  return new Intl.DateTimeFormat("en-GB",{
-    weekday:"short",
-    day:"numeric",
-    month:"short"
-  }).format(new Date()).toUpperCase();
-}
-
-const dailyTopicKey = getDailyTopic();
-
-function setupDailyCard() {
-  document.getElementById("dailyCategoryName").textContent = TOPIC_NAMES[dailyTopicKey];
-  document.getElementById("dailyCategoryIcon").textContent = TOPIC_ICONS[dailyTopicKey];
-  document.getElementById("dailyDate").textContent = getDailyDateLabel();
-
-  const emblem = document.getElementById("dailyEmblem");
-  const icon = TOPIC_ICONS[dailyTopicKey];
-
-  const svgIcons = {
-    space:'<svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="6"/></svg>',
-    food:'<svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>',
-    tech:'<svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
-    animals:'<svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/></svg>',
-    geo:'<svg width="43" height="43" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a15 15 0 0 1 0 19"/><path d="M12 2.5a15 15 0 0 0 0 19"/></svg>'
-  };
-
-  emblem.innerHTML = svgIcons[dailyTopicKey] || icon;
-
-  const dayCells = document.querySelectorAll(".day-cell");
-  const today = new Date();
-  const mondayIndex = (today.getDay()+6)%7;
-  const names = ["M","T","W","T","F","S","S"];
-
-  dayCells.forEach((cell,index) => {
-    cell.querySelector(".day-name").textContent = names[index];
-    cell.classList.toggle("today",index === mondayIndex);
-  });
-}
-
-setupDailyCard();
-
-// PLAYER NAME
-
-function getPlayerName() {
-  return playerNameInput.value.trim().toUpperCase() || "PLAYER";
-}
-
-function updatePlayerName() {
-  const name = getPlayerName();
-  boardSelfName.textContent = `${name} (You)`;
-  boardSelfAvatar.textContent = name.charAt(0);
-  document.getElementById("homeSelfName").innerHTML = `${name} <small>YOU</small>`;
-  document.getElementById("homeSelfAvatar").textContent = name.charAt(0);
-}
-
-playerNameInput.addEventListener("input",updatePlayerName);
-
-// RANK TITLE
-
-function updateRank() {
-  let rank = "Rookie";
-  if (totalXP >= 1000) rank = "Legend";
-  else if (totalXP >= 600) rank = "Expert";
-  else if (totalXP >= 300) rank = "Pro";
-  else if (totalXP >= 150) rank = "Rising";
-  document.getElementById("rankTitle").textContent = rank;
-  document.getElementById("xpDisplay").textContent = totalXP;
-}
-
-// THEME SWITCHER
-
-document.querySelectorAll(".swatch-btn").forEach(swatch => {
-  swatch.addEventListener("click",() => {
-    playTap();
-    document.querySelectorAll(".swatch-btn").forEach(s => s.classList.remove("active"));
-    swatch.classList.add("active");
-    const theme = swatch.getAttribute("data-theme-name");
-    document.documentElement.setAttribute("data-theme",theme === "midnight" ? "" : theme);
-    document.getElementById("activeThemeLabel").textContent = theme.toUpperCase();
-  });
-});
-
-// SOUND
-
-const btnToggleSound = document.getElementById("btnToggleSound");
-
-btnToggleSound.addEventListener("click",() => {
-  soundEnabled = !soundEnabled;
-  btnToggleSound.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
-  if (soundEnabled) playTap();
-});
-
-// NAVIGATION
-
-function showHome() {
-  clearInterval(timerTimer);
-  viewQuiz.hidden = true;
-  viewBoard.hidden = true;
-  viewResults.hidden = true;
-  viewHome.hidden = false;
-}
-
-function openQuiz(topicKey,type="practice") {
+/* NAVIGATION */
+function openQuiz(topicKey,mode="practice"){
   playTap();
-
-  currentTopicKey = topicKey;
-  questionBank = QUESTIONS[topicKey] || QUESTIONS.space;
-  currentQuestionIndex = 0;
-  roundScore = 0;
-  roundType = type;
-
-  document.getElementById("quizCategoryName").textContent = TOPIC_NAMES[topicKey].toUpperCase();
-
-  viewHome.hidden = true;
-  viewBoard.hidden = true;
-  viewResults.hidden = true;
-  viewQuiz.hidden = false;
-
-  renderQuestion();
+  if(!QUESTIONS[topicKey])topicKey="space";
+  currentTopicKey=topicKey;questionBank=QUESTIONS[topicKey];
+  currentQuestionIndex=0;roundScore=0;roundMode=mode;answerLocked=false;
+  $("quizCategoryName").textContent=TOPIC_NAMES[topicKey].toUpperCase();
+  showView("quiz");renderQuestion();
 }
-
-document.getElementById("btnPlayDaily").addEventListener("click",() => {
-  openQuiz(dailyTopicKey,"daily");
+function openBoard(){
+  playTap();boardMode="friends";renderBoard();showView("board");
+}
+$("btnPlayDaily").addEventListener("click",()=>{
+  const today=dateKey();
+  if(state.dailyResults[today]){
+    const result=state.dailyResults[today];
+    $("resScore").textContent=`${result.score}/7`;
+    $("resXp").textContent=`+${result.xp} XP EARNED`;
+    $("resCorrect").textContent=result.score;
+    $("resAccuracy").textContent=Math.round(result.score/7*100)+"%";
+    $("resTotalXp").textContent=state.xp;
+    $("resMessage").textContent="You've already completed today's challenge. Come back tomorrow for a new round.";
+    showView("results");return;
+  }
+  openQuiz(dailyTopic(),"daily");
 });
+document.querySelectorAll(".topic-card").forEach(card=>{
+  card.addEventListener("click",()=>openQuiz(card.dataset.topic,"practice"));
+});
+$("btnOpenBoard").addEventListener("click",openBoard);
+$("btnCloseBoard").addEventListener("click",()=>{playTap();showView("home");});
+$("btnFinishRound").addEventListener("click",()=>{playTap();showView("home");renderHome();});
+$("tabFriends").addEventListener("click",()=>{boardMode="friends";renderBoard();playTap();});
+$("tabCity").addEventListener("click",()=>{boardMode="city";renderBoard();playTap();});
 
-document.querySelectorAll(".topic-card").forEach(card => {
-  card.addEventListener("click",() => {
-    openQuiz(card.getAttribute("data-topic"),"practice");
+/* QUIZ ENGINE */
+function renderQuestion(){
+  clearInterval(timerTimer);answerLocked=false;
+  const q=questionBank[currentQuestionIndex];
+  $("quizProgressLabel").textContent=`QUESTION ${currentQuestionIndex+1} OF ${questionBank.length}`;
+  $("questionPrompt").textContent=q.q;
+  document.querySelectorAll(".quiz-pip").forEach((pip,i)=>{
+    pip.className="quiz-pip";if(i<currentQuestionIndex)pip.classList.add("active");
+    if(i===currentQuestionIndex)pip.classList.add("active");
   });
-});
-
-document.getElementById("btnOpenBoard").addEventListener("click",() => {
-  playTap();
-  updateBoard();
-  viewHome.hidden = true;
-  viewBoard.hidden = false;
-});
-
-document.getElementById("btnCloseBoard").addEventListener("click",() => {
-  playTap();
-  showHome();
-});
-
-document.getElementById("btnFinishRound").addEventListener("click",() => {
-  playTap();
-  showHome();
-});
-
-// QUIZ ENGINE
-
-function renderQuestion() {
-  clearInterval(timerTimer);
-
-  const qData = questionBank[currentQuestionIndex];
-
-  document.getElementById("quizProgressLabel").textContent =
-    `QUESTION ${currentQuestionIndex+1} OF ${questionBank.length}`;
-
-  document.getElementById("questionPrompt").textContent = qData.q;
-
-  const pips = document.querySelectorAll(".quiz-pip");
-  pips.forEach((pip,index) => {
-    pip.className = "quiz-pip";
-    if (index < currentQuestionIndex) pip.classList.add("active");
-    if (index === currentQuestionIndex) pip.classList.add("active");
+  const list=$("answerList");list.innerHTML="";
+  ["A","B","C","D"].forEach((letter,i)=>{
+    const btn=document.createElement("button");
+    btn.className="answer-tile";
+    const badge=document.createElement("span");badge.className="answer-badge";badge.textContent=letter;
+    const text=document.createElement("span");text.textContent=q.options[i];
+    btn.append(badge,text);btn.addEventListener("click",()=>submitAnswer(i,btn));list.appendChild(btn);
   });
-
-  const answerList = document.getElementById("answerList");
-  answerList.innerHTML = "";
-  const letters = ["A","B","C","D"];
-
-  qData.options.forEach((option,index) => {
-    const button = document.createElement("button");
-    button.className = "answer-tile";
-
-    const badge = document.createElement("span");
-    badge.className = "answer-badge";
-    badge.textContent = letters[index];
-
-    const text = document.createElement("span");
-    text.textContent = option;
-
-    button.appendChild(badge);
-    button.appendChild(text);
-
-    button.addEventListener("click",() => submitAnswer(index,button));
-    answerList.appendChild(button);
-  });
-
-  timerSeconds = 12;
-  const fill = document.getElementById("quizTimerFill");
-  fill.style.width = "100%";
-
-  timerTimer = setInterval(() => {
-    timerSeconds -= .1;
-    const pct = Math.max(0,(timerSeconds/12)*100);
-    fill.style.width = `${pct}%`;
-
-    if (timerSeconds <= 0) {
-      clearInterval(timerTimer);
-      onTimeout();
-    }
+  timerSeconds=12;$("quizTimerFill").style.width="100%";
+  timerTimer=setInterval(()=>{
+    timerSeconds-=.1;
+    $("quizTimerFill").style.width=`${Math.max(0,timerSeconds/12*100)}%`;
+    if(timerSeconds<=0){clearInterval(timerTimer);onTimeout();}
   },100);
 }
-
-function submitAnswer(choiceIdx,buttonElement) {
-  clearInterval(timerTimer);
-
-  const qData = questionBank[currentQuestionIndex];
-  const allTiles = document.querySelectorAll(".answer-tile");
-  allTiles.forEach(button => button.disabled = true);
-
-  const pips = document.querySelectorAll(".quiz-pip");
-
-  if (choiceIdx === qData.ans) {
-    buttonElement.classList.add("correct");
-    playCorrect();
-    roundScore++;
-    if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("correct");
-  } else {
-    buttonElement.classList.add("wrong");
-    if (allTiles[qData.ans]) allTiles[qData.ans].classList.add("correct");
-    playWrong();
-    if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("wrong");
+function submitAnswer(choice,button){
+  if(answerLocked)return;answerLocked=true;clearInterval(timerTimer);
+  const q=questionBank[currentQuestionIndex],tiles=document.querySelectorAll(".answer-tile");
+  tiles.forEach(b=>b.disabled=true);
+  const pips=document.querySelectorAll(".quiz-pip");
+  if(choice===q.ans){
+    button.classList.add("correct");roundScore++;playCorrect();
+    if(pips[currentQuestionIndex])pips[currentQuestionIndex].classList.add("correct");
+  }else{
+    button.classList.add("wrong");if(tiles[q.ans])tiles[q.ans].classList.add("correct");
+    playWrong();if(pips[currentQuestionIndex])pips[currentQuestionIndex].classList.add("wrong");
   }
-
-  setTimeout(nextStep,1200);
+  setTimeout(nextStep,950);
 }
-
-function onTimeout() {
-  const qData = questionBank[currentQuestionIndex];
-  const allTiles = document.querySelectorAll(".answer-tile");
-
-  allTiles.forEach(button => button.disabled = true);
-  if (allTiles[qData.ans]) allTiles[qData.ans].classList.add("correct");
-
+function onTimeout(){
+  if(answerLocked)return;answerLocked=true;
+  const q=questionBank[currentQuestionIndex],tiles=document.querySelectorAll(".answer-tile");
+  tiles.forEach(b=>b.disabled=true);
+  if(tiles[q.ans])tiles[q.ans].classList.add("correct");
   playWrong();
-
-  const pips = document.querySelectorAll(".quiz-pip");
-  if (pips[currentQuestionIndex]) pips[currentQuestionIndex].classList.add("wrong");
-
-  setTimeout(nextStep,1200);
+  const pips=document.querySelectorAll(".quiz-pip");
+  if(pips[currentQuestionIndex])pips[currentQuestionIndex].classList.add("wrong");
+  setTimeout(nextStep,950);
 }
-
-function nextStep() {
+function nextStep(){
   currentQuestionIndex++;
-
-  if (currentQuestionIndex < questionBank.length) {
-    renderQuestion();
-  } else {
-    finishQuiz();
-  }
+  if(currentQuestionIndex<questionBank.length)renderQuestion();
+  else finishQuiz();
 }
-
-// LEAGUE UPDATES
-
-function updateLeagueAfterRound() {
-  // The sample league starts with the player's existing 38 points.
-  // Each correct answer adds points to the weekly total.
-  weeklyPoints += roundScore * 2;
-  updateBoard();
-}
-
-function updateBoard() {
-  const name = getPlayerName();
-  const players = [
-    {name:"Sam M.",score:41,avatar:"S",className:"avatar-one",isSelf:false},
-    {name:name,score:weeklyPoints,avatar:name.charAt(0),className:"avatar-two",isSelf:true},
-    {name:"Elena R.",score:34,avatar:"E",className:"avatar-three",isSelf:false},
-    {name:"David K.",score:29,avatar:"D",className:"avatar-four",isSelf:false}
-  ];
-
-  players.sort((a,b) => b.score-a.score);
-
-  const boardRows = document.getElementById("boardRows");
-  boardRows.innerHTML = "";
-
-  let playerRank = 0;
-
-  players.forEach((player,index) => {
-    if (player.isSelf) playerRank = index+1;
-
-    const row = document.createElement("div");
-    row.className = "board-item" + (player.isSelf ? " self" : "");
-
-    const left = document.createElement("div");
-    left.className = "board-item-left";
-
-    const position = document.createElement("span");
-    position.className = "board-pos";
-    position.textContent = index+1;
-
-    const avatar = document.createElement("div");
-    avatar.className = "board-avatar " + player.className;
-    avatar.textContent = player.avatar;
-
-    const playerName = document.createElement("span");
-    playerName.className = "board-user";
-    playerName.textContent = player.isSelf ? `${player.name} (You)` : player.name;
-
-    const score = document.createElement("span");
-    score.className = "board-score";
-    score.textContent = `${player.score} pts`;
-
-    left.append(position,avatar,playerName);
-    row.append(left,score);
-    boardRows.appendChild(row);
-  });
-
-  const homeRows = document.getElementById("homeLeagueRows");
-  homeRows.innerHTML = "";
-
-  players.slice(0,3).forEach((player,index) => {
-    const row = document.createElement("div");
-    row.className = "league-row" + (player.isSelf ? " league-self" : "");
-
-    const position = document.createElement("span");
-    position.className = "league-position " + (index===0 ? "first" : index===1 ? "second" : index===2 ? "third" : "");
-    position.textContent = index+1;
-
-    const avatar = document.createElement("div");
-    avatar.className = "league-avatar " + player.className;
-    avatar.textContent = player.avatar;
-
-    const playerName = document.createElement("span");
-    playerName.className = "league-name";
-    playerName.textContent = player.isSelf ? player.name : player.name;
-
-    if (player.isSelf) {
-      const you = document.createElement("small");
-      you.textContent = "YOU";
-      playerName.appendChild(you);
+function finishQuiz(){
+  clearInterval(timerTimer);showView("results");
+  const xpGain=roundScore*20;
+  lastXpGain=xpGain;
+  state.xp+=xpGain;
+  if(roundMode==="daily"){
+    const today=dateKey();
+    state.dailyResults[today]={score:roundScore,xp:xpGain};
+    if(state.lastPlayed!==today){
+      const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+      state.streak=state.lastPlayed===dateKey(yesterday)?state.streak+1:1;
+      state.lastPlayed=today;
     }
-
-    const points = document.createElement("span");
-    points.className = "league-points";
-    points.innerHTML = `${player.score} <span>PTS</span>`;
-
-    row.append(position,avatar,playerName,points);
-    homeRows.appendChild(row);
-  });
-
-  document.getElementById("homeSelfScore").innerHTML = `${weeklyPoints} <span>PTS</span>`;
-  document.getElementById("homeYourRank").textContent = `#${playerRank || 4}`;
-  updatePlayerName();
-}
-
-// BOARD TABS
-
-document.getElementById("tabFriends").addEventListener("click",() => {
-  currentBoardTab = "friends";
-  document.getElementById("tabFriends").classList.add("active");
-  document.getElementById("tabCity").classList.remove("active");
-  updateBoard();
-});
-
-document.getElementById("tabCity").addEventListener("click",() => {
-  currentBoardTab = "city";
-  document.getElementById("tabCity").classList.add("active");
-  document.getElementById("tabFriends").classList.remove("active");
-  updateBoard();
-});
-
-// RESULTS
-
-function finishQuiz() {
-  clearInterval(timerTimer);
-
-  viewQuiz.hidden = true;
-  viewResults.hidden = false;
-
-  document.getElementById("resScore").textContent =
-    `${roundScore}/${questionBank.length}`;
-
-  const xpGain = roundScore*20;
-  totalXP += xpGain;
-
-  document.getElementById("resXp").textContent = `+${xpGain} XP EARNED`;
-
-  if (roundType === "daily") {
-    updateLeagueAfterRound();
   }
-
-  updateRank();
+  state.weeklyScores.friends=(state.weeklyScores.friends||0)+xpGain;
+  state.weeklyScores.city=(state.weeklyScores.city||0)+xpGain;
+  saveState();updateHeader();
+  $("resScore").textContent=`${roundScore}/${questionBank.length}`;
+  $("resXp").textContent=`+${xpGain} XP EARNED`;
+  $("resCorrect").textContent=roundScore;
+  $("resAccuracy").textContent=Math.round(roundScore/questionBank.length*100)+"%";
+  $("resTotalXp").textContent=state.xp;
+  $("resMessage").textContent=roundScore===7?"Perfect round. Outstanding work.":roundScore>=5?"Cracking round. You're climbing the rankings.":roundScore>=3?"Good effort. Keep playing to improve your score.":"Every round is a chance to improve. Have another go.";
+  renderHome();
+}
+function renderHome(){
+  updateHeader();updateDailyCard();renderLeague();
 }
 
-// INITIALISE
+/* INPUTS AND SETTINGS */
+$("playerName").addEventListener("input",e=>{
+  state.name=e.target.value.slice(0,14).toUpperCase();saveState();renderLeague();
+});
+$("btnToggleSound").addEventListener("click",()=>{
+  state.sound=!state.sound;
+  $("btnToggleSound").textContent=state.sound?"SOUND ON":"SOUND OFF";
+  saveState();if(state.sound)playTap();
+});
+document.querySelectorAll(".swatch-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{playTap();applyTheme(btn.dataset.themeName);});
+});
 
-updatePlayerName();
-updateRank();
-updateBoard();
+/* STARTUP */
+function init(){
+  updateHeader();
+  applyTheme(state.theme||"midnight");
+  $("btnToggleSound").textContent=state.sound?"SOUND ON":"SOUND OFF";
+  renderHome();
+}
+init();
 </script>
 </body>
 </html>
