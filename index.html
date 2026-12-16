@@ -3,41 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0A0A10" id="metaTheme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BRAINRANK · Daily League</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D0D0F'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23C6FF3D' stroke-width='2.5'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23FFFFFF'%3EB%3C/text%3E%3C/svg%3E">
 <style>
+/* ───────────────────────── THEME TOKENS ───────────────────────── */
 :root {
   --bg: #0A0A10;
-  --surface: #12131A;
-  --surface-hover: #181924;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(255, 255, 255, 0.2);
+  --accent: #C6FF3D;
+  --accent-2: #7DFFB0;
+  --accent-ink: #0B1200;
+  --a1: 112 98 254;
+  --a2: 198 255 61;
+  --a3: 255 91 132;
 
-  /* Reserved strictly for BRAINRANK logo */
-  --brand-lime: #C6FF3D;
-
-  /* Category colors */
-  --c-geo: #3898FF;
-  --c-space: #7C6BFF;
-  --c-tech: #1DD1A1;
-  --c-food: #FF8A3D;
-  --c-animals: #FF5376;
+  --c-space: #8B7BFF;
+  --c-food: #FF9A4D;
+  --c-tech: #2CD598;
+  --c-animals: #FF6B93;
+  --c-geo: #4DB2FF;
 
   --tx: #F5F5F7;
-  --tx-2: #A1A1B2;
-  --tx-3: #626274;
-
+  --tx-2: #B4B4C2;
+  --tx-3: #7E7E8D;
+  --glass: rgba(255,255,255,.045);
+  --glass-2: rgba(255,255,255,.085);
+  --line: rgba(255,255,255,.09);
+  --line-2: rgba(255,255,255,.17);
+  --ok: #34E0A1;
+  --no: #FF5C7F;
   --amber-streak: #FFB454;
-  --ok: #1DD1A1;
-  --no: #FF4757;
 
-  --r-lg: 20px;
-  --r-md: 14px;
-  --font: "Archivo", system-ui, -apple-system, sans-serif;
+  --r-lg: 24px;
+  --r-md: 18px;
+  --font: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+[data-theme="cyber"] {
+  --bg: #060812; --accent: #00F2FF; --accent-2: #6FFFE9; --accent-ink: #021417;
+  --a1: 132 94 194; --a2: 0 242 255; --a3: 44 115 210;
+  --c-space: #9D7BFF; --c-food: #FF6F91; --c-tech: #00F2FF; --c-animals: #FF9671; --c-geo: #4C8DFF;
+}
+[data-theme="sunset"] {
+  --bg: #0F0A10; --accent: #FFB454; --accent-2: #FF7A45; --accent-ink: #1E1004;
+  --a1: 157 78 221; --a2: 255 140 40; --a3: 255 0 84;
+  --c-space: #B66BFF; --c-food: #FF7A2F; --c-tech: #FFB02E; --c-animals: #FF3D78; --c-geo: #5BA3E0;
+}
+[data-theme="pastel"] {
+  --bg: #12141B; --accent: #FEE440; --accent-2: #FFC2E0; --accent-ink: #1C1800;
+  --a1: 155 93 229; --a2: 254 228 64; --a3: 241 91 181;
+  --c-space: #B07BF0; --c-food: #FEE440; --c-tech: #00F5D4; --c-animals: #F15BB5; --c-geo: #00BBF9;
+}
+[data-theme="mono"] {
+  --bg: #000000; --accent: #FFFFFF; --accent-2: #C8C8D0; --accent-ink: #000000;
+  --a1: 255 255 255; --a2: 255 255 255; --a3: 255 255 255;
+  --c-space: #C4C4CC; --c-food: #A8A8B0; --c-tech: #E0E0E6; --c-animals: #8E8E96; --c-geo: #B4B4BC;
+}
+
+/* ───────────────────────── BASE ───────────────────────── */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); color-scheme: dark; }
 body {
@@ -49,867 +77,831 @@ body {
   color: var(--tx);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  padding: env(safe-area-inset-top, 14px) 16px max(24px, env(safe-area-inset-bottom, 20px));
+  padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0)) max(24px, env(safe-area-inset-bottom, 0)) max(16px, env(safe-area-inset-left, 0));
+  transition: background-color .4s;
 }
-
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
-input { font: inherit; color: inherit; border: 0; outline: 0; background: transparent; }
+input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
+/* Aurora background */
+.aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.aurora i { position: absolute; border-radius: 50%; will-change: transform; }
+.aurora i:nth-child(1) {
+  width: 90vmax; height: 90vmax; left: -35vmax; top: -45vmax;
+  background: radial-gradient(circle, rgb(var(--a1) / .36), transparent 62%);
+  animation: drift1 24s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(2) {
+  width: 80vmax; height: 80vmax; right: -45vmax; top: 18vh;
+  background: radial-gradient(circle, rgb(var(--a2) / .13), transparent 62%);
+  animation: drift2 28s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(3) {
+  width: 80vmax; height: 80vmax; left: -30vmax; bottom: -50vmax;
+  background: radial-gradient(circle, rgb(var(--a3) / .2), transparent 62%);
+  animation: drift3 32s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: translate3d(14vmax, 10vmax, 0) scale(1.08); } }
+@keyframes drift2 { to { transform: translate3d(-12vmax, -8vmax, 0) scale(1.12); } }
+@keyframes drift3 { to { transform: translate3d(10vmax, -12vmax, 0) scale(1.06); } }
+
 .app {
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  position: relative; z-index: 1;
+  width: 100%; max-width: 480px;
+  padding: 14px 0 28px;
+}
+.view {
+  display: flex; flex-direction: column; gap: 16px;
+  animation: viewIn .4s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
-/* ─── 1. TOPBAR & WORDMARK ─── */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0;
+/* ───────────────────────── TOPBAR & BRAND ───────────────────────── */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1.5px solid var(--line-2);
+  display: grid; place-items: center;
+  box-shadow: 0 8px 24px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
+  position: relative; overflow: hidden;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.logo::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgb(var(--a2) / .35), transparent 60%);
 }
-
-.logo-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #111218;
-  border: 1.5px solid rgba(198, 255, 61, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo-badge svg { color: var(--brand-lime); }
+.logo svg { color: var(--accent); position: relative; z-index: 1; }
 
 .wordmark {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-size: 21px; font-weight: 800; font-stretch: 115%; letter-spacing: -.02em; line-height: 1;
+  display: flex; align-items: center; gap: 4px;
+}
+.rank-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: rgba(198, 255, 61, 0.12); border: 1px solid rgba(198, 255, 61, 0.35);
+  padding: 1px 7px; border-radius: 7px; color: var(--accent);
 }
 
-.wordmark .rank-pill {
-  background: #181924;
-  border: 1px solid rgba(198, 255, 61, 0.35);
-  padding: 2px 7px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 0.9rem;
+/* ───────────────────────── PROFILE ───────────────────────── */
+.profile { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+.avatar {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  font-weight: 900; font-size: 19px; display: grid; place-items: center;
+  box-shadow: 0 10px 24px -6px rgba(198,255,61,.45);
+  flex: none;
 }
-
-.wordmark .rank-pill svg { color: var(--brand-lime); }
-
-.player-input-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  font-weight: 700;
+.profile-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.name-row { display: flex; align-items: center; gap: 8px; }
+.name-input {
+  background: none; border: 0; outline: none; padding: 0;
+  font-weight: 800; font-size: 17px; font-stretch: 110%; letter-spacing: -.02em;
+  color: var(--tx); width: 100%; min-width: 0;
 }
+.name-row svg { color: var(--tx-3); flex: none; }
 
-.player-input-pill input {
-  width: 80px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--tx);
+/* ───────────────────────── HERO / DAILY CARD ───────────────────────── */
+.hero {
+  position: relative; overflow: hidden; padding: 22px; border-radius: var(--r-lg);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(20,20,29,.95), rgba(11,11,17,.95)) padding-box,
+    linear-gradient(140deg, rgb(var(--a2) / .75), rgb(var(--a1) / .35) 45%, rgba(255,255,255,.07)) border-box;
+  box-shadow: 0 34px 60px -34px rgb(var(--a2) / .4);
+  transition: all .35s ease;
 }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 100% 0%, rgb(var(--a2) / .2), transparent 55%);
+}
+.hero > * { position: relative; }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.hero h1 { font-size: 32px; font-weight: 900; font-stretch: 112%; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; }
 
-/* ─── 2. DAILY CATEGORY CARD (CHARGES UP TOWARD MIDNIGHT) ─── */
-.daily-card {
-  position: relative;
-  border-radius: var(--r-lg);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  transition: all 0.4s ease;
+.hero.dormant {
+  border-color: rgba(255,255,255,.05);
+  box-shadow: 0 14px 30px -14px rgba(0,0,0,.6);
 }
+.hero.dormant::before {
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--charge-tc, var(--c-geo)) calc(var(--charge-op, 0.1) * 100%), transparent), transparent 65%);
+}
+.hero.dormant h1 { color: var(--tx-2) !important; }
 
-/* Charging background fill based on time until midnight */
-.daily-card-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, var(--today-color, var(--c-geo)) 0%, transparent 80%);
-  opacity: var(--charge-opacity, 0.25);
-  pointer-events: none;
-  transition: opacity 0.5s ease;
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 18px 0 18px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--tx-3); }
+.day i {
+  width: 100%; max-width: 40px; aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--accent-ink);
 }
+.day.done i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
+.day.today:not(.done) i { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 18px -4px rgb(var(--a2) / .6); }
 
-/* When completed: goes desaturated charcoal */
-.daily-card.dormant {
-  border-color: rgba(255, 255, 255, 0.04);
+.cta {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 16px 20px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  font-size: 16px; font-weight: 800; font-stretch: 110%; letter-spacing: -.01em;
+  box-shadow: 0 12px 32px -4px rgba(198,255,61,.35);
+  transition: transform .15s, box-shadow .2s;
 }
-.daily-card.dormant .daily-card-fill {
-  opacity: var(--dormant-charge, 0.04);
+.cta:active { transform: scale(.985); }
+.cta-arrow {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(0,0,0,.18); display: grid; place-items: center;
 }
-.daily-card.dormant .daily-category {
-  color: var(--tx-2);
-}
-
-.daily-meta {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.daily-label {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--tx-2);
-}
-
-.daily-countdown {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--tx-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.daily-category {
-  position: relative;
-  font-size: 2.2rem;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  text-transform: uppercase;
-  color: var(--today-color, var(--c-geo));
-  transition: color 0.3s;
-}
-
-.daily-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 16px 20px;
-  background: #181926;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--tx);
-  transition: all 0.15s ease;
-}
-
-.daily-btn:active { transform: scale(0.985); }
-
-.daily-btn.done {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.04);
-  color: var(--tx-3);
+.cta.btn-done {
+  background: rgba(255,255,255,.06) !important;
+  color: var(--tx-3) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--line);
   cursor: default;
 }
+.cta.btn-done .cta-arrow { background: rgba(255,255,255,.08); color: var(--tx-3); }
 
-.daily-btn-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--today-color, var(--c-geo));
-  color: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ───────────────────────── STANDINGS (LEAGUE ON HOME) ───────────────────────── */
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px; }
+.sec h2 { font-size: 18px; font-weight: 800; font-stretch: 110%; letter-spacing: -.02em; }
+
+.seg {
+  position: relative; display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line);
+}
+.seg button {
+  position: relative; z-index: 1; padding: 5px 14px; font-size: 12px; font-weight: 800;
+  letter-spacing: .04em; color: var(--tx-2); transition: color .2s; border-radius: 999px;
+}
+.seg button.active { color: var(--accent-ink); background: var(--accent); }
+
+.board { padding: 6px 16px; }
+.row {
+  display: flex; align-items: center; gap: 12px; padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.row:first-child { border-top-color: transparent; }
+.row.me { color: var(--accent); font-weight: 800; }
+.pos { width: 24px; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--tx-3); }
+.pos.p1 { color: #FFD166; }
+.pos.p2 { color: #CBD5E1; }
+.pos.p3 { color: #E8A06A; }
+.av {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #0A0A10; flex: none;
+}
+.nm { font-weight: 700; font-size: 15px; flex: 1; }
+.st-pill {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800;
+  color: var(--amber-streak); margin-right: 10px;
+}
+.pts { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* ───────────────────────── TOPIC CARDS ───────────────────────── */
+.topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.topic {
+  position: relative; overflow: hidden; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-height: 160px; padding: 18px 16px; border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(160deg, rgba(22,22,32,.95), rgba(13,13,20,.95)) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--tc) 55%, transparent), rgba(255,255,255,.08)) border-box;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -24px rgba(0,0,0,.6);
+  transition: transform .15s, border-color .25s, box-shadow .25s;
+}
+.topic::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--tc) 42%, transparent), transparent 60%);
+}
+.topic:active { transform: scale(.97); }
+.t-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: color-mix(in srgb, var(--tc) 22%, rgba(255,255,255,.06));
+  border: 1px solid color-mix(in srgb, var(--tc) 45%, transparent);
+  color: var(--tc); display: grid; place-items: center; margin-bottom: 2px;
+}
+.t-title { font-size: 17px; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; }
+.t-blurb { font-size: 12px; line-height: 1.35; color: var(--tx-2); flex: 1; }
+.t-best { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tx-3); }
+
+/* ───────────────────────── FOOTER & SOUND ───────────────────────── */
+.foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 2px 0; border-top: 1px solid var(--line); margin-top: 4px;
+}
+.foot-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tx-3); margin-bottom: 8px; }
+.foot-label b { color: var(--tx-2); }
+.swatches { display: flex; gap: 8px; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 999px;
+  border: 2px solid transparent; transition: transform .15s, border-color .2s;
+}
+.swatch.active { border-color: var(--tx); transform: scale(1.1); }
+.sound {
+  display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line);
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tx-2);
 }
 
-/* ─── 3. STANDINGS (CLEAN & MINIMAL) ─── */
-.section-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* ───────────────────────── QUIZ VIEW ───────────────────────── */
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--tx-2);
+}
+.q-chip {
+  padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.06);
+  border: 1px solid var(--line); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.q-count { font-size: 14px; font-weight: 800; color: var(--tx-2); font-variant-numeric: tabular-nums; }
+.pips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.pip { height: 4px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.pip.now { background: var(--accent); }
+.pip.ok { background: var(--ok); }
+.pip.no { background: var(--no); }
+
+.timer-row { display: flex; align-items: center; gap: 12px; }
+.timer { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.timer i { display: block; height: 100%; background: var(--tc, var(--accent)); transform-origin: left; }
+.time-left { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--tx-2); width: 28px; }
+
+.q-card { padding: 24px 20px; border-radius: var(--r-lg); min-height: 140px; display: flex; flex-direction: column; gap: 10px; }
+.q-tag { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--accent)); }
+.q-prompt { font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+
+.answers { display: flex; flex-direction: column; gap: 10px; }
+.answer {
+  display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 14px 18px;
+  border-radius: var(--r-md); background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  font-size: 16px; font-weight: 700; text-align: left;
+}
+.answer.correct { background: rgba(52,224,161,.18); border-color: var(--ok); color: #fff; }
+.answer.wrong { background: rgba(255,92,127,.18); border-color: var(--no); color: #fff; }
+.a-badge {
+  width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.08);
+  display: grid; place-items: center; font-weight: 800; font-size: 12px;
 }
 
-.section-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.2px;
-}
-
-.league-tabs {
-  display: flex;
-  background: #12131A;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2px;
-}
-
-.league-tab {
-  padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--tx-3);
-}
-
-.league-tab.active {
-  background: #1F212E;
-  color: var(--tx);
-}
-
-.league-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  margin-top: 10px;
-}
-
-.league-row {
-  display: flex;
-  align-items: center;
-  padding: 14px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  gap: 12px;
-}
-
-.league-row:last-child { border-bottom: 0; }
-
-.league-row.me {
-  background: rgba(198, 255, 61, 0.04);
-  border-left: 3px solid var(--brand-lime);
-}
-
-.rank-num {
-  width: 22px;
-  font-weight: 800;
-  font-size: 0.88rem;
-  color: var(--tx-3);
-}
-
-.rank-num.p1 { color: #FFD23F; }
-.rank-num.p2 { color: #E0E0E0; }
-.rank-num.p3 { color: #CD7F32; }
-
-.p-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #202230;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.85rem;
-}
-
-.p-info { flex: 1; font-weight: 700; }
-
-.p-stats {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.streak-glyph {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--amber-streak);
-}
-
-.pts {
-  font-weight: 800;
-  font-size: 1.05rem;
-  min-width: 36px;
-  text-align: right;
-}
-
-/* ─── 4. PRACTICE (COMPACT ROW) ─── */
-.practice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.practice-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 0.88rem;
-}
-
-.practice-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 8px;
-}
-
-/* ─── 5. INTERACTIVE MULTI-STYLE QUIZ ─── */
-.quiz-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0;
-}
-
-.quiz-timer {
-  height: 6px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 3px;
-  overflow: hidden;
-  margin: 10px 0 16px;
-}
-
-.quiz-timer-bar {
-  height: 100%;
-  width: 100%;
-  background: var(--active-color, var(--c-geo));
-  transform-origin: left;
-  transition: transform 0.1s linear;
-}
-
-.round-type-pill {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--tx-2);
-  margin-bottom: 6px;
-}
-
-.question-box {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 22px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.4;
-  margin-bottom: 16px;
-}
-
-/* STYLE A: TIMELINE DUEL (2 TACTILE CARDS) */
-.duel-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.duel-btn {
-  background: #171824;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 130px;
-  font-size: 1.1rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-.duel-btn:active { transform: scale(0.98); background: #222434; }
-
-/* STYLE B: HIGHER OR LOWER */
-.hl-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.hl-base {
-  background: #171824;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 16px;
-  text-align: center;
-  font-size: 1rem;
-  color: var(--tx-2);
-}
-
-.hl-base b { color: var(--tx); font-size: 1.2rem; display: block; margin-top: 4px; }
-
-.hl-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.hl-btn {
-  background: #1A1C2A;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 20px;
-  font-size: 1.15rem;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-/* STYLE C: AUDIO HOOK (SOUND CLIP) */
-.audio-action {
-  background: #1A1B28;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  margin-bottom: 14px;
-}
-
-/* STYLE D: STANDARD MULTIPLE CHOICE / OD ONE OUT */
-.options-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.opt-btn {
-  background: #171824;
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-align: left;
-  min-height: 56px;
-}
-
-.opt-btn:active { background: #222434; }
-
-.opt-btn.correct, .duel-btn.correct, .hl-btn.correct {
-  background: rgba(29, 209, 161, 0.16) !important;
-  border-color: var(--ok) !important;
-  color: #fff !important;
-}
-
-.opt-btn.wrong, .duel-btn.wrong, .hl-btn.wrong {
-  background: rgba(255, 71, 87, 0.16) !important;
-  border-color: var(--no) !important;
-  color: #fff !important;
-}
+/* ───────────────────────── RESULTS VIEW ───────────────────────── */
+.results { text-align: center; gap: 20px; padding-top: 10px; }
+.res-kicker { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.res-score { font-size: 48px; font-weight: 900; letter-spacing: -.04em; }
+.res-title { font-size: 24px; font-weight: 800; }
+.res-msg { color: var(--tx-2); font-size: 15px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { padding: 16px; text-align: center; border-radius: var(--r-md); }
+.stat b { font-size: 24px; font-weight: 800; display: block; }
+.stat span { font-size: 12px; color: var(--tx-3); text-transform: uppercase; font-weight: 800; }
+.res-actions { display: flex; flex-direction: column; gap: 10px; }
+.res-actions button { padding: 16px; border-radius: 16px; font-weight: 800; font-size: 16px; }
 </style>
 </head>
 <body>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <div class="app">
 
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo-badge" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-        </svg>
-      </div>
-      <div class="wordmark">
-        <span>BRAIN</span>
-        <span class="rank-pill">
-          RANK
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 17l10-10M17 17V7H7"/>
-          </svg>
-        </span>
-      </div>
-    </div>
-
-    <div class="player-input-pill">
-      <span style="color:var(--tx-3); font-size:0.75rem;">YOU</span>
-      <input id="inputPlayer" value="PLAYER" maxlength="12" spellcheck="false" aria-label="Player name">
-    </div>
-  </header>
-
-  <!-- HOME SCREEN -->
-  <main id="viewHome" style="display:flex; flex-direction:column; gap:22px;">
-    
-    <!-- CHARGING DAILY CARD -->
-    <section class="daily-card" id="cardDaily">
-      <div class="daily-card-fill" id="cardDailyFill"></div>
-
-      <div class="daily-meta">
-        <span class="daily-label" id="lblDailyStatus">Today's Daily Round</span>
-        <span class="daily-countdown" id="lblDailyTime">DROP: 00:00</span>
-      </div>
-
-      <h1 class="daily-category" id="lblDailyCat">GEOGRAPHY</h1>
-
-      <button class="daily-btn" id="btnPlayDaily">
-        <span id="lblDailyCta">Play Today's Round</span>
-        <div class="daily-btn-circle">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
+  <!-- ═════════ HOME ═════════ -->
+  <div id="viewHome" class="view">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 1.2.48 2.3 1.26 3.1A4.5 4.5 0 0 0 4 13.5c0 1.3.56 2.47 1.45 3.3A4.5 4.5 0 0 0 9.5 21"/>
+            <path d="M14.5 2A4.5 4.5 0 0 1 19 6.5c0 1.2-.48 2.3-1.26 3.1A4.5 4.5 0 0 1 20 13.5c0 1.3-.56 2.47-1.45 3.3A4.5 4.5 0 0 1 14.5 21"/>
+            <path d="M12 2v19"/><path d="M8 8c1.3 1 2.4 1 4 1"/><path d="M16 8c-1.3 1-2.4 1-4 1"/><path d="M8 15c1.3 0 2.4 0 4-1"/><path d="M16 15c-1.3 0-2.4 0-4-1"/>
           </svg>
         </div>
+        <div class="wordmark">BRAIN<b class="rank-badge">RANK <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l10-10M17 17V7H7"/></svg></b></div>
+      </div>
+    </header>
+
+    <section class="profile glass">
+      <div class="avatar" id="avatar">P</div>
+      <div class="profile-main">
+        <div class="name-row">
+          <input class="name-input" id="playerName" value="PLAYER" maxlength="14" spellcheck="false" autocomplete="off" aria-label="Your name">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY HERO -->
+    <section class="hero" id="heroCard">
+      <div class="hero-top">
+        <div>
+          <div class="kicker" id="heroDate">TODAY'S DAILY ROUND</div>
+          <h1 id="heroTitle">GEOGRAPHY</h1>
+        </div>
+      </div>
+      <div class="week" id="weekStrip" aria-label="This week"></div>
+      <button class="cta" id="btnPlayDaily">
+        <span id="ctaLabel">Start today's round</span>
+        <span class="cta-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
     </section>
 
-    <!-- STANDINGS (LEADERBOARD) -->
-    <section>
-      <div class="section-top">
-        <h2 class="section-title">Standings</h2>
-        <div class="league-tabs">
-          <button class="league-tab active" id="tabFriends">Friends</button>
-          <button class="league-tab" id="tabCity">City</button>
+    <!-- STANDINGS (ON HOME) -->
+    <div class="sec" style="margin-top:6px;">
+      <h2>Standings</h2>
+      <div class="seg" id="boardTabs" data-tab="friends" style="margin:0;">
+        <button class="active" data-tab="friends" id="tabFriends">Friends</button>
+        <button data-tab="city" id="tabCity">City</button>
+      </div>
+    </div>
+    <div class="board glass" id="boardRows" style="margin-bottom:4px;"></div>
+
+    <!-- PRACTICE TOPICS -->
+    <div class="sec">
+      <h2>Practice</h2>
+      <span>7 questions each</span>
+    </div>
+
+    <div class="topic-grid">
+      <button class="topic" data-topic="space" style="--tc:var(--c-space)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="6"/></svg>
+        </span>
+        <span class="t-title">Space</span>
+        <span class="t-blurb">Planets, probes and orbits</span>
+        <span class="t-best" data-best="space">Not played</span>
+      </button>
+
+      <button class="topic" data-topic="food" style="--tc:var(--c-food)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </span>
+        <span class="t-title">Food & Drink</span>
+        <span class="t-blurb">Spices, origins and craft</span>
+        <span class="t-best" data-best="food">Not played</span>
+      </button>
+
+      <button class="topic" data-topic="tech" style="--tc:var(--c-tech)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        </span>
+        <span class="t-title">Tech</span>
+        <span class="t-blurb">Chips, code and milestones</span>
+        <span class="t-best" data-best="tech">Not played</span>
+      </button>
+
+      <button class="topic" data-topic="animals" style="--tc:var(--c-animals)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3a5 5 0 0 1 5-5z"/></svg>
+        </span>
+        <span class="t-title">Animals</span>
+        <span class="t-blurb">Habitats, feats and records</span>
+        <span class="t-best" data-best="animals">Not played</span>
+      </button>
+
+      <button class="topic" data-topic="geo" style="--tc:var(--c-geo)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </span>
+        <span class="t-title">Geography</span>
+        <span class="t-blurb">Borders, peaks and islands</span>
+        <span class="t-best" data-best="geo">Not played</span>
+      </button>
+
+      <button class="topic" data-topic="wild" style="--tc:var(--accent)">
+        <span class="t-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/></svg>
+        </span>
+        <span class="t-title">Wildcard</span>
+        <span class="t-blurb">A mixed random round</span>
+        <span class="t-best" data-best="wild">Not played</span>
+      </button>
+    </div>
+
+    <footer class="foot">
+      <div>
+        <div class="foot-label">Colours · <b id="activeThemeLabel">MIDNIGHT</b></div>
+        <div class="swatches">
+          <button class="swatch active" data-theme-name="midnight" style="background:linear-gradient(135deg,#0A0A10 50%,#C6FF3D 50%)" aria-label="Midnight"></button>
+          <button class="swatch" data-theme-name="cyber" style="background:linear-gradient(135deg,#060812 50%,#00F2FF 50%)" aria-label="Cyber"></button>
+          <button class="swatch" data-theme-name="sunset" style="background:linear-gradient(135deg,#0F0A10 50%,#FFB454 50%)" aria-label="Sunset"></button>
+          <button class="swatch" data-theme-name="pastel" style="background:linear-gradient(135deg,#12141B 50%,#FEE440 50%)" aria-label="Pastel"></button>
+          <button class="swatch" data-theme-name="mono" style="background:linear-gradient(135deg,#000 50%,#fff 50%)" aria-label="Mono"></button>
         </div>
       </div>
+      <button class="sound" id="btnToggleSound" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="soundIcon"></svg>
+        <span id="soundLabel">Sound on</span>
+      </button>
+    </footer>
+  </div>
 
-      <div class="league-card" id="leagueBox">
-        <!-- Rendered by script -->
+  <!-- ═════════ QUIZ ═════════ -->
+  <div id="viewQuiz" class="view" hidden>
+    <div class="q-top">
+      <button class="icon-btn" id="btnQuit" aria-label="Quit round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="q-chip" id="quizCategoryName">GEOGRAPHY</div>
+      <div class="q-count" id="quizProgressLabel">1 / 7</div>
+    </div>
+
+    <div class="pips" id="quizPips"></div>
+
+    <div class="timer-row">
+      <div class="timer"><i id="quizTimerFill"></i></div>
+      <span class="time-left" id="timeLeft">12s</span>
+    </div>
+
+    <div class="q-card glass">
+      <div class="q-tag" id="qTag">Geography</div>
+      <div class="q-prompt" id="questionPrompt"></div>
+    </div>
+
+    <div class="answers" id="answerList"></div>
+  </div>
+
+  <!-- ═════════ RESULTS ═════════ -->
+  <div id="viewResults" class="view results" hidden>
+    <div class="res-kicker">Round complete</div>
+    <div class="res-score" id="resScore">0/7</div>
+    <h2 class="res-title" id="resTitle"></h2>
+    <p class="res-msg" id="resMsg"></p>
+
+    <div class="stats">
+      <div class="stat glass">
+        <b id="resStreak">0</b>
+        <span>Day Streak</span>
       </div>
-    </section>
-
-    <!-- PRACTICE (COMPACT) -->
-    <section>
-      <h3 style="font-size:0.9rem; color:var(--tx-2); font-weight:700;">Practice</h3>
-      <div class="practice-grid">
-        <button class="practice-btn" onclick="launchPractice('space')">
-          <span><i class="practice-dot" style="background:var(--c-space)"></i>Space</span>
-          <span style="color:var(--tx-3)">→</span>
-        </button>
-        <button class="practice-btn" onclick="launchPractice('food')">
-          <span><i class="practice-dot" style="background:var(--c-food)"></i>Food & Drink</span>
-          <span style="color:var(--tx-3)">→</span>
-        </button>
-        <button class="practice-btn" onclick="launchPractice('tech')">
-          <span><i class="practice-dot" style="background:var(--c-tech)"></i>Tech</span>
-          <span style="color:var(--tx-3)">→</span>
-        </button>
-        <button class="practice-btn" onclick="launchPractice('animals')">
-          <span><i class="practice-dot" style="background:var(--c-animals)"></i>Animals</span>
-          <span style="color:var(--tx-3)">→</span>
-        </button>
+      <div class="stat glass">
+        <b id="resScorePts">+0</b>
+        <span>Points</span>
       </div>
-    </section>
-
-  </main>
-
-  <!-- QUIZ SCREEN -->
-  <section id="viewQuiz" hidden>
-    <div class="quiz-top">
-      <button id="btnQuitQuiz" style="font-size:0.9rem; color:var(--tx-3); font-weight:700;">✕ Quit</button>
-      <span id="lblQuizHead" style="font-weight:800; text-transform:uppercase; font-size:0.85rem;">GEOGRAPHY</span>
-      <span id="lblQuizProgress" style="font-weight:800; color:var(--tx-2);">1 / 5</span>
     </div>
 
-    <div class="quiz-timer">
-      <div class="quiz-timer-bar" id="timerBar"></div>
+    <div class="res-actions">
+      <button class="cta" id="btnFinishRound">Continue to Home</button>
     </div>
-
-    <div class="round-type-pill" id="lblRoundType">TIMELINE DUEL</div>
-    <div class="question-box" id="quizPrompt">Prompt here</div>
-
-    <div id="quizContainer">
-      <!-- Dynamic Question UI (Duel, Higher/Lower, Audio, or Imposter) -->
-    </div>
-  </section>
+  </div>
 
 </div>
 
 <script>
-/* ─── DATA & REFINED QUESTION FORMATS ─── */
+(() => {
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+const dkey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const mondayOf = (d = new Date()) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(arr, r = Math.random) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ───────────── QUESTIONS ───────────── */
 const TOPICS = {
-  geo: { name: "Geography", color: "var(--c-geo)" },
-  space: { name: "Space", color: "var(--c-space)" },
-  tech: { name: "Tech", color: "var(--c-tech)" },
-  food: { name: "Food & Drink", color: "var(--c-food)" },
-  animals: { name: "Animals", color: "var(--c-animals)" }
+  space:   { name: 'Space', c: '--c-space' },
+  food:    { name: 'Food & Drink', c: '--c-food' },
+  tech:    { name: 'Tech', c: '--c-tech' },
+  animals: { name: 'Animals', c: '--c-animals' },
+  geo:     { name: 'Geography', c: '--c-geo' },
+  wild:    { name: 'Wildcard', c: '--accent' }
 };
 
-// Variety of gameplay rounds
-const QUESTIONS_GEO = [
-  {
-    type: "duel",
-    prompt: "Which came first in world history?",
-    options: ["Eiffel Tower Built (1889)", "Nintendo Founded (1889)"],
-    ans: 0, // Eiffel tower completed March 1889, Nintendo founded Sept 1889
-    explain: "Eiffel Tower in March 1889, Nintendo in September 1889 as playing cards!"
-  },
-  {
-    type: "higher_lower",
-    prompt: "Population of New Zealand",
-    base: "Ireland's population is 5.1 Million",
-    challenger: "New Zealand",
-    ans: "higher", // NZ is ~5.2M
-    explain: "New Zealand is slightly higher at 5.2M!"
-  },
-  {
-    type: "imposter",
-    prompt: "Which of these is NOT an official country name?",
-    options: ["Nauru", "Tuvalu", "Malavia", "Vanuatu"],
-    ans: 2,
-    explain: "Malavia does not exist (Malawi and Malaysia do)."
-  },
-  {
-    type: "audio",
-    prompt: "Listen to the 2-second synthesized chime. Which brand intro is this?",
-    soundFreqs: [587, 880, 1174],
-    options: ["Intel Inside", "Netflix Ta-Dum", "PlayStation 1", "Nokia Tune"],
-    ans: 0,
-    explain: "Intel's legendary three-tone audio logo."
-  },
-  {
-    type: "story",
-    prompt: "Which country actually has more ancient pyramids than Egypt?",
-    options: ["Sudan (Over 250)", "Mexico", "Peru", "Greece"],
-    ans: 0,
-    explain: "Sudan's Nubian pyramids outnumber Egypt's almost 2 to 1!"
-  }
-];
-
-const FRIENDS = [
-  { name: "Marcus", pts: 42, streak: 12 },
-  { name: "Sarah K.", pts: 38, streak: 9 },
-  { name: "David L.", pts: 34, streak: 6 },
-  { name: "Elena R.", pts: 29, streak: 4 }
-];
-
-let player = {
-  name: localStorage.getItem("br_name") || "PLAYER",
-  pts: parseInt(localStorage.getItem("br_pts") || "35", 10),
-  streak: parseInt(localStorage.getItem("br_streak") || "7", 10),
-  done: localStorage.getItem("br_done_" + new Date().toDateString()) === "1"
+const QUESTIONS = {
+  space: [
+    { q: "Which planet rotates clockwise (retrograde) on its axis?", options: ["Venus", "Mars", "Uranus", "Neptune"], ans: 0 },
+    { q: "How long does light from the Sun take to reach Earth?", options: ["8 minutes", "1 minute", "32 seconds", "1 hour"], ans: 0 },
+    { q: "Olympus Mons, the largest volcano in our solar system, is on which planet?", options: ["Mars", "Venus", "Mercury", "Jupiter"], ans: 0 },
+    { q: "What year did Apollo 11 successfully land on the Moon?", options: ["1969", "1965", "1972", "1975"], ans: 0 },
+    { q: "Which of Jupiter's moons is the most volcanically active body in the solar system?", options: ["Io", "Europa", "Ganymede", "Callisto"], ans: 0 },
+    { q: "Roughly how many Earths could fit inside the Sun?", options: ["1.3 million", "10,000", "100,000", "50 million"], ans: 0 },
+    { q: "Which came first in the Space Race?", options: ["Sputnik 1 Orbit (1957)", "NASA Founded (1958)"], ans: 0 }
+  ],
+  food: [
+    { q: "Which spice is harvested from the dried stigma of a crocus flower?", options: ["Saffron", "Cardamom", "Star Anise", "Turmeric"], ans: 0 },
+    { q: "Traditional authentic balsamic vinegar originates from which Italian city?", options: ["Modena", "Florence", "Bologna", "Parma"], ans: 0 },
+    { q: "Why was the microwave oven invented?", options: ["Radar magnetron melted a candy bar in an engineer's pocket", "Military freeze-drying experiment", "Bell Labs photo dryer", "NASA zero-gravity heater"], ans: 0 },
+    { q: "Apples, pears, and plums belong to which plant family?", options: ["Rose (Rosaceae)", "Citrus", "Nightshade", "Grass"], ans: 0 },
+    { q: "Which is the most widely consumed beverage in the world after water?", options: ["Tea", "Coffee", "Beer", "Milk"], ans: 0 },
+    { q: "Which country consumes the most chocolate per capita annually?", options: ["Switzerland", "Belgium", "Germany", "United Kingdom"], ans: 0 },
+    { q: "Was chocolate originally consumed as a liquid or solid bar?", options: ["Bitter spiced liquid by Mayans & Aztecs", "Sweetened solid bar"], ans: 0 }
+  ],
+  tech: [
+    { q: "Who sent the very first email over ARPANET in 1971?", options: ["Ray Tomlinson", "Vint Cerf", "Tim Berners-Lee", "Alan Kay"], ans: 0 },
+    { q: "What was Google's original search engine name before rebranding?", options: ["BackRub", "PageRanker", "WebSearcher", "GoCrawler"], ans: 0 },
+    { q: "Which came first in technology?", options: ["Nintendo Founded (1889)", "Eiffel Tower Completed (1889)"], ans: 1 },
+    { q: "What does the 'HTTP' acronym stand for?", options: ["Hypertext Transfer Protocol", "Hyperlink Text Transmission Path", "High Transfer Tech Program", "Hypertext Telecom Packet"], ans: 0 },
+    { q: "Which programming language was originally called 'Oak'?", options: ["Java", "Python", "Ruby", "C++"], ans: 0 },
+    { q: "In what year was the first original iPhone unveiled by Steve Jobs?", options: ["2007", "2005", "2008", "2010"], ans: 0 },
+    { q: "What was the very first video uploaded to YouTube in April 2005?", options: ["Me at the zoo", "Guitar riff", "First test video", "Cat on skateboard"], ans: 0 }
+  ],
+  animals: [
+    { q: "Which marine mammal has the densest fur of any animal on Earth?", options: ["Sea Otter", "Walrus", "Polar Bear", "Beaver"], ans: 0 },
+    { q: "How many hearts does an octopus possess?", options: ["Three", "Two", "Four", "One"], ans: 0 },
+    { q: "Which animal has higher top speed?", options: ["Wild Warthog (30 mph)", "Polar Bear Sprint (25 mph)"], ans: 0 },
+    { q: "What color is a polar bear's skin underneath its translucent fur?", options: ["Black", "Pink", "White", "Grey"], ans: 0 },
+    { q: "Which bird can fly backwards and upside down?", options: ["Hummingbird", "Swift", "Kingfisher", "Swallow"], ans: 0 },
+    { q: "A group of flamingos is officially known by what collective noun?", options: ["A Flamboyance", "A Flight", "A Shimmer", "A Colony"], ans: 0 },
+    { q: "Which animal sleeps with one eye open and half its brain awake?", options: ["Dolphin", "Cheetah", "Elephant", "Kangaroo"], ans: 0 }
+  ],
+  geo: [
+    { q: "Which country has more ancient pyramids than Egypt?", options: ["Sudan (Over 250)", "Mexico", "Peru", "Greece"], ans: 0 },
+    { q: "What is the capital city of New Zealand?", options: ["Wellington", "Auckland", "Christchurch", "Hamilton"], ans: 0 },
+    { q: "Which country borders both the Caspian Sea and Persian Gulf?", options: ["Iran", "Iraq", "Azerbaijan", "Turkmenistan"], ans: 0 },
+    { q: "Which population is higher?", options: ["New Zealand (~5.2M)", "Ireland (~5.1M)"], ans: 0 },
+    { q: "Which is the smallest independent nation state in the world by land area?", options: ["Vatican City", "Monaco", "San Marino", "Liechtenstein"], ans: 0 },
+    { q: "Mount Kilimanjaro is situated in which African country?", options: ["Tanzania", "Kenya", "Uganda", "Ethiopia"], ans: 0 },
+    { q: "Which continent is home to the most countries?", options: ["Africa (54)", "Asia (48)", "Europe (44)", "South America (12)"], ans: 0 }
+  ]
 };
 
-// Web Audio synthesizer for audio rounds
-let audioCtx;
-function playTones(freqs) {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  freqs.forEach((f, idx) => {
-    setTimeout(() => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.frequency.value = f;
-      osc.type = "sine";
-      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.35);
-    }, idx * 180);
-  });
+const POOL = Object.entries(QUESTIONS).flatMap(([topic, qs]) => qs.map((q) => ({ ...q, topic })));
+const ROUND = 7;
+const TIME = 12;
+
+/* ───────────── LEAGUE DATA ───────────── */
+const SAMPLE_BOARD = {
+  friends: [['Sam M.', 41, '#C6FF3D', 12], ['Elena R.', 34, '#FF9A4D', 8], ['David K.', 29, '#2CD598', 5]],
+  city:    [['Mia T.', 112, '#FF6B93', 19], ['Jonas L.', 97, '#4DB2FF', 14], ['Priya N.', 88, '#B07BF0', 11], ['Tom W.', 61, '#FFD166', 7], ['Ayesha B.', 47, '#6FFFE9', 4]]
+};
+
+/* ───────────── STATE ───────────── */
+const KEY = 'brainrank.v2';
+const fresh = () => ({ name: 'PLAYER', streak: 7, days: {}, best: {}, theme: 'midnight', sound: true, pts: 35 });
+function load() { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return fresh(); } }
+const S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+/* ───────────── AUDIO SYNTHESIZER ───────────── */
+let AC = null;
+function getAC() { if (!AC && window.AudioContext) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+function unlock() { const ac = getAC(); if (ac && ac.state === 'suspended') ac.resume(); }
+
+function tone(f, type = 'sine', t0 = 0, dur = 0.1, g0 = 0.12) {
+  if (!S.sound) return;
+  const ac = getAC(); if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  const start = ac.currentTime + t0;
+  g.gain.setValueAtTime(g0, start);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(start); o.stop(start + dur);
+}
+const sTap = () => tone(480, 'sine', 0, 0.05, 0.07);
+const sCorrect = () => { tone(520, 'sine', 0, 0.08, 0.12); tone(780, 'sine', 0.08, 0.14, 0.12); };
+const sWrong = () => { tone(220, 'triangle', 0, 0.15, 0.12); tone(180, 'triangle', 0.12, 0.2, 0.12); };
+
+/* ───────────── VIEWS ───────────── */
+const VIEWS = { home: $('viewHome'), quiz: $('viewQuiz'), results: $('viewResults') };
+function show(id) { Object.keys(VIEWS).forEach((k) => VIEWS[k].hidden = k !== id); }
+
+/* ───────────── LEAGUE LOGIC ───────────── */
+function boardData(tab) {
+  const rows = SAMPLE_BOARD[tab].map(([n, p, c, st]) => ({ n, p, c, st }));
+  rows.push({ n: `${S.name} (You)`, p: S.pts, me: true, st: S.streak });
+  rows.sort((a, b) => b.p - a.p || (a.me ? 1 : 0) - (b.me ? 1 : 0));
+  return rows;
 }
 
-// Today's rotating topic
-const days = ["space", "geo", "food", "tech", "animals", "geo", "space"];
-const todayKey = days[new Date().getDay()];
-const todayTopic = TOPICS[todayKey];
+function renderBoard(tab = 'friends') {
+  const tabs = $('boardTabs');
+  if (!tabs) return;
+  tabs.dataset.tab = tab;
+  tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  const el = $('boardRows');
+  if (!el) return;
+  el.innerHTML = boardData(tab).map((r, i) => `
+    <div class="row${r.me ? ' me' : ''}">
+      <span class="pos${i < 3 ? ' p' + (i + 1) : ''}">${String(i + 1).padStart(2, '0')}</span>
+      <div class="av" style="${r.me ? 'background:linear-gradient(135deg,var(--accent),var(--accent-2))' : `background:${r.c}`}">${esc(r.n.charAt(0))}</div>
+      <span class="nm">${esc(r.n)}</span>
+      <span class="st-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        ${r.st}
+      </span>
+      <span class="pts">${r.p} pts</span>
+    </div>`).join('');
+}
 
-document.getElementById("lblDailyCat").textContent = todayTopic.name;
-document.getElementById("cardDaily").style.setProperty("--today-color", todayTopic.color);
+/* ───────────── HOME RENDER & ROTATION ───────────── */
+const DAILY_ROTATION = ['geo', 'space', 'food', 'tech', 'animals', 'geo', 'space'];
 
-// Charging card calculation (Hours until midnight)
-function updateCardCharge() {
-  const now = new Date();
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const diffMs = midnight - now;
-  const hours = Math.floor(diffMs / (1000 * 60 * 60));
-  const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+function renderHome() {
+  $('avatar').textContent = S.name.charAt(0) || 'P';
+  renderBoard($('boardTabs') ? $('boardTabs').dataset.tab : 'friends');
 
-  document.getElementById("lblDailyTime").textContent = `NEXT: ${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}`;
+  const now = new Date(), today = dkey(now), done = S.days[today] !== undefined;
+  const dailyCat = DAILY_ROTATION[now.getDay()];
+  const heroCard = $('heroCard');
 
-  if (player.done) {
-    document.getElementById("cardDaily").classList.add("dormant");
-    document.getElementById("btnPlayDaily").classList.add("done");
-    document.getElementById("lblDailyCta").textContent = "Daily Completed";
-    document.getElementById("lblDailyStatus").textContent = "Charging Tomorrow's Round";
-    // Fill slowly rises from 0.05 to 0.4 as midnight gets closer
-    const charge = 0.05 + (1 - diffMs / 86400000) * 0.35;
-    document.getElementById("cardDaily").style.setProperty("--dormant-charge", charge.toFixed(2));
+  $('heroDate').textContent = "TODAY'S DAILY ROUND";
+  $('heroTitle').textContent = TOPICS[dailyCat].name.toUpperCase();
+  $('heroTitle').style.color = `var(${TOPICS[dailyCat].c})`;
+
+  if (done) {
+    heroCard.classList.add('dormant');
+    $('ctaLabel').textContent = 'Daily completed';
+    $('btnPlayDaily').classList.add('btn-done');
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const diffMs = midnight - now;
+    const nextCat = DAILY_ROTATION[(now.getDay() + 1) % 7];
+    heroCard.style.setProperty('--charge-tc', `var(${TOPICS[nextCat].c})`);
+    const charge = 0.08 + (1 - diffMs / 86400000) * 0.42;
+    heroCard.style.setProperty('--charge-op', charge.toFixed(2));
   } else {
-    document.getElementById("cardDaily").classList.remove("dormant");
-    document.getElementById("cardDaily").style.setProperty("--charge-opacity", "0.28");
+    heroCard.classList.remove('dormant');
+    $('ctaLabel').textContent = "Start today's round";
+    $('btnPlayDaily').classList.remove('btn-done');
   }
+
+  const mon = mondayOf(now), letters = 'MTWTFSS';
+  $('weekStrip').innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const k = dkey(addDays(mon, i)), d = S.days[k] !== undefined;
+    return `<div class="day${d ? ' done' : ''}${k === today ? ' today' : ''}">
+      <i>${d ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>' : letters[i]}</i>
+      <span>${letters[i]}</span>
+    </div>`;
+  }).join('');
 }
 
-updateCardCharge();
-setInterval(updateCardCharge, 60000);
+/* ───────────── ROUND GENERATION & QUIZ ───────────── */
+let round = null;
+let timerRAF = null;
 
-// Render Standings
-function renderStandings() {
-  const list = [...FRIENDS, { name: player.name + " (You)", pts: player.pts, streak: player.streak, me: true }];
-  list.sort((a, b) => b.pts - a.pts);
-
-  document.getElementById("leagueBox").innerHTML = list.map((r, i) => `
-    <div class="league-row ${r.me ? 'me' : ''}">
-      <span class="rank-num ${i === 0 ? 'p1' : i === 1 ? 'p2' : i === 2 ? 'p3' : ''}">0${i + 1}</span>
-      <div class="p-avatar">${r.name.charAt(0)}</div>
-      <div class="p-info">${r.name}</div>
-      <div class="p-stats">
-        <span class="streak-glyph">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          ${r.streak}
-        </span>
-        <span class="pts">${r.pts}</span>
-      </div>
-    </div>
-  `).join("");
+function buildRound(mode) {
+  let pool;
+  if (mode === 'daily') {
+    const dailyCat = DAILY_ROTATION[new Date().getDay()];
+    pool = shuffle(QUESTIONS[dailyCat], rng(hashStr('brainrank:' + dkey())));
+  } else if (mode === 'wild') {
+    pool = shuffle(POOL);
+  } else {
+    pool = shuffle(QUESTIONS[mode].map((q) => ({ ...q, topic: mode })));
+  }
+  return pool.slice(0, ROUND).map((q) => ({
+    q: q.q, topic: q.topic || mode,
+    opts: shuffle(q.options.map((t, i) => ({ t, ok: i === q.ans })))
+  }));
 }
 
-renderStandings();
-
-// Player Name Input
-document.getElementById("inputPlayer").value = player.name;
-document.getElementById("inputPlayer").addEventListener("input", (e) => {
-  player.name = e.target.value.trim() || "PLAYER";
-  localStorage.setItem("br_name", player.name);
-  renderStandings();
-});
-
-// Quiz Flow
-let qIndex = 0;
-let qList = [];
-let qTimer;
-
-document.getElementById("btnPlayDaily").addEventListener("click", () => {
-  if (player.done) return;
-  startQuiz(todayKey);
-});
-
-window.launchPractice = (key) => startQuiz(key);
-
-function startQuiz(key) {
-  qList = QUESTIONS_GEO;
-  qIndex = 0;
-  document.getElementById("viewHome").hidden = true;
-  document.getElementById("viewQuiz").hidden = false;
-  document.getElementById("lblQuizHead").textContent = TOPICS[key]?.name || "DAILY";
-  document.documentElement.style.setProperty("--active-color", TOPICS[key]?.color || "var(--c-geo)");
+function startRound(mode) {
+  unlock(); sTap();
+  cancelAnimationFrame(timerRAF);
+  const qs = buildRound(mode);
+  round = { mode, qs, i: 0, score: 0, locked: false };
+  $('quizCategoryName').textContent = TOPICS[mode]?.name || 'DAILY';
+  $('quizPips').innerHTML = qs.map(() => '<i class="pip"></i>').join('');
+  show('quiz');
   renderQuestion();
 }
 
 function renderQuestion() {
-  const q = qList[qIndex];
-  document.getElementById("lblQuizProgress").textContent = `${qIndex + 1} / ${qList.length}`;
-  document.getElementById("quizPrompt").textContent = q.prompt;
-  const container = document.getElementById("quizContainer");
-  container.innerHTML = "";
+  const q = round.qs[round.i];
+  round.locked = false;
+  VIEWS.quiz.style.setProperty('--tc', `var(${TOPICS[q.topic].c})`);
+  $('quizProgressLabel').innerHTML = `<b>${round.i + 1}</b> / ${round.qs.length}`;
+  $('qTag').textContent = TOPICS[q.topic].name;
+  $('questionPrompt').textContent = q.q;
+  [...$('quizPips').children].forEach((p, k) => p.classList.toggle('now', k === round.i));
 
-  // Reset & start 12s timer bar
-  const bar = document.getElementById("timerBar");
-  bar.style.transition = "none";
-  bar.style.transform = "scaleX(1)";
-  void bar.offsetWidth;
-  bar.style.transition = "transform 12s linear";
-  bar.style.transform = "scaleX(0)";
-
-  clearTimeout(qTimer);
-  qTimer = setTimeout(() => submitAnswer(-1), 12000);
-
-  // Render question by type
-  if (q.type === "duel") {
-    document.getElementById("lblRoundType").textContent = "TIMELINE DUEL";
-    container.className = "duel-grid";
-    container.innerHTML = q.options.map((opt, i) => `
-      <button class="duel-btn" onclick="submitAnswer(${i})">${opt}</button>
-    `).join("");
-  } else if (q.type === "higher_lower") {
-    document.getElementById("lblRoundType").textContent = "HIGHER OR LOWER";
-    container.className = "hl-wrap";
-    container.innerHTML = `
-      <div class="hl-base">Baseline: <b>${q.base}</b></div>
-      <div class="hl-buttons">
-        <button class="hl-btn" onclick="submitAnswer('higher')">▲ HIGHER</button>
-        <button class="hl-btn" onclick="submitAnswer('lower')">▼ LOWER</button>
-      </div>
-    `;
-  } else if (q.type === "audio") {
-    document.getElementById("lblRoundType").textContent = "AUDIO HOOK";
-    playTones(q.soundFreqs);
-    container.className = "options-col";
-    container.innerHTML = `
-      <button class="audio-action" onclick="playTones([587, 880, 1174])">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        Replay Audio
-      </button>
-      ${q.options.map((opt, i) => `
-        <button class="opt-btn" onclick="submitAnswer(${i})">
-          <span>${opt}</span>
-        </button>
-      `).join("")}
-    `;
-  } else {
-    // Imposter or Story Trivia
-    document.getElementById("lblRoundType").textContent = q.type === "imposter" ? "SPOT THE IMPOSTER" : "DAILY TRIVIA";
-    container.className = "options-col";
-    container.innerHTML = q.options.map((opt, i) => `
-      <button class="opt-btn" onclick="submitAnswer(${i})">
-        <span>${opt}</span>
-      </button>
-    `).join("");
-  }
+  const list = $('answerList');
+  list.innerHTML = '';
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.innerHTML = `<span class="a-badge">${'ABCD'[idx]}</span><span>${esc(o.t)}</span>`;
+    b.addEventListener('click', () => answer(idx));
+    list.appendChild(b);
+  });
+  startTimer();
 }
 
-window.submitAnswer = function(choice) {
-  clearTimeout(qTimer);
-  const q = qList[qIndex];
-  const isCorrect = choice === q.ans;
+function startTimer() {
+  cancelAnimationFrame(timerRAF);
+  const fill = $('quizTimerFill'), label = $('timeLeft'), t0 = performance.now();
+  const tick = () => {
+    const left = Math.max(0, TIME - (performance.now() - t0) / 1000);
+    fill.style.transform = `scaleX(${left / TIME})`;
+    label.textContent = `${Math.ceil(left)}s`;
+    if (left <= 0) answer(-1);
+    else timerRAF = requestAnimationFrame(tick);
+  };
+  timerRAF = requestAnimationFrame(tick);
+}
 
-  if (isCorrect) player.pts += 5;
+function answer(idx) {
+  if (round.locked) return;
+  round.locked = true;
+  cancelAnimationFrame(timerRAF);
 
-  // Visual feedback
-  const btns = document.querySelectorAll("#quizContainer button");
-  btns.forEach((b) => b.disabled = true);
+  const q = round.qs[round.i];
+  const btns = [...$('answerList').children];
+  const okIdx = q.opts.findIndex((o) => o.ok);
+  const correct = idx === okIdx;
+
+  if (correct) { round.score++; sCorrect(); }
+  else { sWrong(); }
+
+  btns.forEach((b, k) => {
+    if (k === okIdx) b.classList.add('correct');
+    else if (k === idx) b.classList.add('wrong');
+  });
+
+  const pip = $('quizPips').children[round.i];
+  if (pip) { pip.classList.remove('now'); pip.classList.add(correct ? 'ok' : 'no'); }
 
   setTimeout(() => {
-    qIndex++;
-    if (qIndex < qList.length) {
-      renderQuestion();
-    } else {
-      // Completed round
-      player.done = true;
-      player.streak += 1;
-      localStorage.setItem("br_streak", player.streak);
-      localStorage.setItem("br_pts", player.pts);
-      localStorage.setItem("br_done_" + new Date().toDateString(), "1");
-      document.getElementById("viewQuiz").hidden = true;
-      document.getElementById("viewHome").hidden = false;
-      updateCardCharge();
-      renderStandings();
-    }
+    round.i++;
+    if (round.i < round.qs.length) renderQuestion();
+    else finishRound();
   }, 1000);
-};
+}
 
-document.getElementById("btnQuitQuiz").addEventListener("click", () => {
-  clearTimeout(qTimer);
-  document.getElementById("viewQuiz").hidden = true;
-  document.getElementById("viewHome").hidden = false;
+function finishRound() {
+  cancelAnimationFrame(timerRAF);
+  const today = dkey();
+  if (round.mode === 'daily') {
+    S.days[today] = round.score;
+    S.streak += 1;
+    S.pts += round.score * 5;
+    save();
+  }
+  $('resScore').textContent = `${round.score}/${round.qs.length}`;
+  $('resTitle').textContent = round.score >= 5 ? 'Sharp intuition.' : 'Solid effort.';
+  $('resMsg').textContent = `You added +${round.score * 5} points to your standing.`;
+  $('resStreak').textContent = `${S.streak}`;
+  $('resScorePts').textContent = `+${round.score * 5}`;
+  show('results');
+}
+
+/* ───────────── BOOT & LISTENERS ───────────── */
+$('btnPlayDaily').addEventListener('click', () => {
+  if (S.days[dkey()] !== undefined) return;
+  startRound('daily');
 });
+
+document.querySelectorAll('.topic').forEach((t) => {
+  t.addEventListener('click', () => startRound(t.dataset.topic));
+});
+
+$('btnQuit').addEventListener('click', () => { cancelAnimationFrame(timerRAF); show('home'); });
+$('btnFinishRound').addEventListener('click', () => { sTap(); show('home'); renderHome(); });
+
+$('tabFriends').addEventListener('click', () => { sTap(); renderBoard('friends'); });
+$('tabCity').addEventListener('click', () => { sTap(); renderBoard('city'); });
+
+const nameInput = $('playerName');
+nameInput.value = S.name;
+nameInput.addEventListener('input', () => {
+  S.name = nameInput.value.trim().toUpperCase() || 'PLAYER';
+  save();
+  $('avatar').textContent = S.name.charAt(0);
+  renderBoard($('boardTabs').dataset.tab || 'friends');
+});
+
+// Sound Toggle
+$('btnToggleSound').addEventListener('click', () => {
+  S.sound = !S.sound;
+  save();
+  paintSound();
+});
+
+function paintSound() {
+  const on = S.sound;
+  $('soundLabel').textContent = on ? 'Sound on' : 'Muted';
+  $('soundIcon').innerHTML = on
+    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
+    : '<line x1="1" y1="1" x2="23" y2="23"/><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>';
+}
+
+// Themes
+document.querySelectorAll('.swatch').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    sTap();
+    document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === btn));
+    document.documentElement.dataset.theme = btn.dataset.themeName;
+    $('activeThemeLabel').textContent = btn.dataset.themeName.toUpperCase();
+  });
+});
+
+paintSound();
+renderHome();
+show('home');
+})();
 </script>
 </body>
 </html>
