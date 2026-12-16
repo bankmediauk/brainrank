@@ -61,7 +61,7 @@ body {
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 input, select { font: inherit; color: inherit; }
 
-/* Aurora background */
+/* Aurora ambient atmosphere */
 .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .aurora i { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.5; will-change: transform; }
 .aurora i:nth-child(1) { width: 90vmax; height: 90vmax; left: -30vmax; top: -40vmax; background: radial-gradient(circle, rgba(139, 123, 255, 0.25), transparent 60%); }
@@ -139,13 +139,13 @@ input, select { font: inherit; color: inherit; }
   background: rgba(255,255,255,.05); border: 1px solid var(--line);
 }
 
-/* ───────────────────────── DAILY ROUND CARD (MATCHING REFERENCE) ───────────────────────── */
+/* ───────────────────────── DAILY ROUND CARD (PERFECTED) ───────────────────────── */
 .hero {
   position: relative; overflow: hidden; padding: 22px; border-radius: var(--r-lg);
   display: flex; flex-direction: column;
 }
 
-/* Active State: Rich atmospheric category glow, exactly like your reference image */
+/* Active State: Rich atmospheric category glow */
 .hero.active {
   border: 1.5px solid color-mix(in srgb, var(--hero-tc) 45%, rgba(255,255,255,0.08));
   background:
@@ -154,14 +154,14 @@ input, select { font: inherit; color: inherit; }
   box-shadow: 0 28px 60px -25px color-mix(in srgb, var(--hero-tc) 40%, transparent);
 }
 
-/* Completed/Dormant State: Desaturated, warms up as countdown nears 8pm */
+/* Completed/Dormant State */
 .hero.dormant {
   border: 1.5px solid color-mix(in srgb, var(--next-tc) calc(var(--charge-p, 0.05) * 85%), rgba(255,255,255,0.06));
   background: linear-gradient(160deg, rgba(16,16,24,0.96), rgba(9,9,14,0.98));
   box-shadow: 0 24px 60px -25px color-mix(in srgb, var(--next-tc) calc(var(--charge-p, 0.05) * 55%), transparent);
 }
 
-/* Faint Watermark positioned at BOTTOM-RIGHT so it never overlaps the title */
+/* Faint Watermark positioned at BOTTOM-RIGHT */
 .hero-watermark {
   position: absolute; right: 14px; bottom: 12px; width: 95px; height: 95px;
   opacity: .08; color: var(--hero-tc); pointer-events: none; z-index: 1;
@@ -178,7 +178,7 @@ input, select { font: inherit; color: inherit; }
   text-transform: uppercase; color: #FFFFFF; margin-bottom: 16px;
 }
 
-/* Week Strip with glowing category dots (no ticks) */
+/* Week Strip with glowing category dots */
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 16px 0 20px 0; }
 .day {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
@@ -203,19 +203,29 @@ input, select { font: inherit; color: inherit; }
 }
 .day.today .day-lbl { color: var(--fg); font-weight: 900; }
 
-/* Crisp White Pill BEGIN Button (Exactly matching Reference Image 2) */
-.cta-begin {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; height: 52px; border-radius: 999px;
-  background: #FFFFFF; color: #080C01;
-  font-size: 15px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 10px 25px -4px rgba(255,255,255,0.25);
+/* ── TACTILE ACTION BAR (MATCHING REFERENCE IMAGE 2) ── */
+.cta-begin-tactile {
+  width: 100%; height: 58px; border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hero-tc) 85%, #FFFFFF) 0%, var(--hero-tc) 100%);
+  color: #080C01; padding: 0 10px 0 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--hero-tc) 65%, transparent);
   transition: transform .12s ease, filter .15s ease, box-shadow .15s ease;
 }
-.cta-begin:hover { filter: brightness(1.05); transform: translateY(-1px); }
-.cta-begin:active { transform: scale(.985); }
-.cta-begin svg { width: 19px; height: 19px; stroke-width: 2.8; transition: transform .18s; }
-.cta-begin:hover svg { transform: translateX(3px); }
+.cta-begin-tactile:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.cta-begin-tactile:active { transform: scale(.985); }
+.cta-begin-title {
+  font-size: 17px; font-weight: 900; letter-spacing: -.01em; color: #080C01;
+}
+.cta-begin-squircle {
+  width: 42px; height: 42px; border-radius: 13px;
+  background: #080C01; display: grid; place-items: center;
+  color: var(--hero-tc); flex: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+  transition: transform .15s ease;
+}
+.cta-begin-tactile:hover .cta-begin-squircle svg { transform: translateX(2px); }
+.cta-begin-squircle svg { width: 20px; height: 20px; stroke-width: 2.8; }
 
 /* Daily Card Bottom Metadata Bar */
 .hero-footer-bar {
@@ -231,7 +241,7 @@ input, select { font: inherit; color: inherit; }
   background: var(--hero-tc); box-shadow: 0 0 8px var(--hero-tc);
 }
 
-/* Dormant State Charge Fill & Elements (Only active when completed) */
+/* Dormant State Charge Fill & Elements */
 .hero-charging-fill {
   position: absolute; bottom: 0; left: 0; right: 0;
   height: calc(var(--charge-p, 0.05) * 100%);
@@ -259,7 +269,7 @@ input, select { font: inherit; color: inherit; }
 .countdown-lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
 .countdown-time { font-family: var(--mono); font-size: 17px; font-weight: 800; color: #FFFFFF; }
 
-/* ───────────────────────── SECTION HEADINGS ───────────────────────── */
+/* ───────────────────────── SECTION HEADINGS (CLEAN) ───────────────────────── */
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between;
   margin-top: 32px; padding: 4px 2px;
@@ -316,17 +326,37 @@ input, select { font: inherit; color: inherit; }
 .streak-pill svg { width: 11px; height: 11px; fill: var(--lime); stroke: var(--lime); }
 .pts { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--fg); text-align: right; min-width: 68px; }
 
-/* Permanent Action Buttons on Friends League */
-.league-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-.btn-action {
+/* ── LEAGUE ACTIONS: CREATE + SOLID JOIN + QUICK COPY LINK ── */
+.league-actions {
+  display: grid; grid-template-columns: 1fr 1fr 44px; gap: 8px; margin-top: 4px;
+}
+.btn-action-create {
   height: 44px; border-radius: 14px;
   background: rgba(255,255,255,.05); border: 1px solid var(--line);
   display: flex; align-items: center; justify-content: center; gap: 8px;
   font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
   transition: all .15s ease;
 }
-.btn-action:hover { background: rgba(255,255,255,.09); border-color: var(--line-light); }
-.btn-action:active { transform: scale(.98); }
+.btn-action-create:hover { background: rgba(255,255,255,.09); border-color: var(--line-light); }
+
+/* Solid prominent fill on Join League */
+.btn-action-join {
+  height: 44px; border-radius: 14px;
+  background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.24);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3); transition: all .15s ease;
+}
+.btn-action-join:hover { background: rgba(255,255,255,.18); border-color: #FFFFFF; }
+
+.btn-action-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--fg);
+  transition: all .15s ease;
+}
+.btn-action-icon:hover { background: rgba(255,255,255,.10); border-color: var(--line-light); }
+.btn-action-icon:active { transform: scale(.95); }
 
 .city-divider { height: 1px; background: var(--line); margin: 4px 0; }
 
@@ -365,7 +395,7 @@ input, select { font: inherit; color: inherit; }
   box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--c-space) 50%, transparent);
 }
 
-/* ───────────────────────── TOPIC CARDS (DISTINCT PATTERNS & MATCHED ICONS) ───────────────────────── */
+/* ───────────────────────── TOPIC CARDS ───────────────────────── */
 .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
 .topic-card {
@@ -406,7 +436,6 @@ input, select { font: inherit; color: inherit; }
 
 .topic-top { display: flex; align-items: center; justify-content: space-between; }
 
-/* Squircles & Icons Styled with Their Theme Color */
 .topic-icon-squircle {
   width: 40px; height: 40px; border-radius: 12px;
   background: color-mix(in srgb, var(--tc) 20%, rgba(255,255,255,0.06));
@@ -458,7 +487,6 @@ input, select { font: inherit; color: inherit; }
   display: grid; place-items: center; color: var(--fg);
 }
 
-/* Timeframe filter tabs (Day / Week / Month) */
 .timeframe-tabs {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   padding: 12px 20px 8px 20px; background: rgba(0,0,0,.25);
@@ -479,7 +507,7 @@ input, select { font: inherit; color: inherit; }
   -webkit-overflow-scrolling: touch;
 }
 
-/* Center Dialog Card (Create / Join / Edit Profile) */
+/* Center Dialog Card */
 .dialog-card {
   width: 90%; max-width: 400px; margin: auto;
   padding: 24px; border-radius: var(--r-lg);
@@ -532,7 +560,6 @@ input, select { font: inherit; color: inherit; }
 .q-prompt-kicker { font-size: 13px; font-weight: 800; color: var(--fg-muted); letter-spacing: .04em; }
 .q-prompt { font-size: 24px; font-weight: 900; line-height: 1.25; letter-spacing: -.02em; color: #FFFFFF; }
 
-/* Interactive Question Variants */
 .answers-grid { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .ans-btn {
   height: 56px; border-radius: 16px; padding: 0 18px;
@@ -565,7 +592,6 @@ input, select { font: inherit; color: inherit; }
 .hl-btn.correct { background: rgba(44, 213, 152, 0.25); border-color: #2CD598; }
 .hl-btn.wrong { background: rgba(255, 94, 137, 0.25); border-color: #FF5E89; }
 
-/* Audio Clip Button */
 .btn-audio-clip {
   height: 52px; border-radius: 14px;
   background: rgba(255,255,255,.06); border: 1px solid var(--line);
@@ -633,12 +659,12 @@ input, select { font: inherit; color: inherit; }
     </button>
   </section>
 
-  <!-- TODAY'S DAILY ROUND CARD (Restored to Clean Design) -->
+  <!-- TODAY'S DAILY ROUND CARD -->
   <section class="hero active" id="dailyHero">
-    <!-- Dormant Charging Fill (Only displays when completed) -->
+    <!-- Dormant Charging Fill -->
     <div class="hero-charging-fill" id="chargeFill"></div>
 
-    <!-- Category Watermark (Anchored to Bottom-Right so it never clashes with title) -->
+    <!-- Category Watermark (Anchored to Bottom-Right) -->
     <div class="hero-watermark" id="heroWatermark"></div>
 
     <!-- Active State Content -->
@@ -646,10 +672,15 @@ input, select { font: inherit; color: inherit; }
       <div class="hero-kicker" id="heroKicker">TODAY'S DAILY ROUND</div>
       <div class="hero-title" id="heroTitle">TECH</div>
       <div class="week" id="weekStrip"></div>
-      <button class="cta-begin" id="btnBeginDaily">
-        <span>BEGIN</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      
+      <!-- TACTILE ACTION BAR (MATCHING REFERENCE IMAGE 2) -->
+      <button class="cta-begin-tactile" id="btnBeginDaily">
+        <span class="cta-begin-title">Start today's round</span>
+        <div class="cta-begin-squircle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
       </button>
+
       <div class="hero-footer-bar">
         <span>Daily Reset · 8:00 PM UK</span>
         <div class="ticker-played">
@@ -693,14 +724,19 @@ input, select { font: inherit; color: inherit; }
         <span class="league-days-left" id="leagueDurationDisplay">3 Days Left</span>
       </div>
       <div class="rows-list" id="friendsList"></div>
+      
+      <!-- Actions: Create + Solid Join + Quick Copy Link -->
       <div class="league-actions">
-        <button class="btn-action" id="btnOpenCreateLeague">
+        <button class="btn-action-create" id="btnOpenCreateLeague">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Create League
         </button>
-        <button class="btn-action" id="btnOpenJoinLeague">
+        <button class="btn-action-join" id="btnOpenJoinLeague">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
           Join League
+        </button>
+        <button class="btn-action-icon" id="btnCopyInviteQuick" title="Copy Invite Link" aria-label="Copy Invite Link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         </button>
       </div>
     </div>
@@ -710,7 +746,6 @@ input, select { font: inherit; color: inherit; }
   <section>
     <div class="sec-head">
       <h2 class="sec-title" id="citySecTitle">LONDON</h2>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--fg-dim)"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
     </div>
     <div class="league-card glass">
       <div class="rows-list" id="cityPodiumList"></div>
@@ -727,7 +762,6 @@ input, select { font: inherit; color: inherit; }
   <section>
     <div class="sec-head">
       <h2 class="sec-title">1V1 VERSUS</h2>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--c-space)"><path d="m18 8 4 4-4 4M6 16l-4-4 4-4M2 12h20"/></svg>
     </div>
     <div class="versus-card" id="versusCard">
       <div class="versus-grid">
@@ -888,7 +922,7 @@ input, select { font: inherit; color: inherit; }
       </select>
     </div>
     <button class="dialog-btn-primary" onclick="confirmCreateLeague()">Start League</button>
-    <button class="btn-action" onclick="closeCreateLeague()">Cancel</button>
+    <button class="btn-action-create" style="width:100%;margin-top:4px;" onclick="closeCreateLeague()">Cancel</button>
   </div>
 </div>
 
@@ -901,11 +935,11 @@ input, select { font: inherit; color: inherit; }
       <input class="dialog-input" id="inputJoinCode" placeholder="Paste link or 6-digit code">
     </div>
     <button class="dialog-btn-primary" onclick="confirmJoinLeague()">Join League</button>
-    <button class="btn-action" onclick="closeJoinLeague()">Cancel</button>
+    <button class="btn-action-create" style="width:100%;margin-top:4px;" onclick="closeJoinLeague()">Cancel</button>
   </div>
 </div>
 
-<!-- ───────────────────────── EDIT PROFILE MODAL (WITH CITY SELECTOR) ───────────────────────── -->
+<!-- ───────────────────────── EDIT PROFILE MODAL ───────────────────────── -->
 <div class="modal-overlay" id="profileModalOverlay">
   <div class="dialog-card">
     <div class="dialog-title">Player Profile</div>
@@ -928,7 +962,7 @@ input, select { font: inherit; color: inherit; }
       </select>
     </div>
     <button class="dialog-btn-primary" onclick="saveProfileModal()">Save Details</button>
-    <button class="btn-action" onclick="closeProfileModal()">Cancel</button>
+    <button class="btn-action-create" style="width:100%;margin-top:4px;" onclick="closeProfileModal()">Cancel</button>
   </div>
 </div>
 
@@ -960,7 +994,7 @@ input, select { font: inherit; color: inherit; }
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
       <span id="resAccText">6 / 7 Correct (85%)</span>
     </div>
-    <p style="font-size:13px;color:var(--fg-dim);line-height:1.4;" id="resBonusNote">Speed Bonus earned on quick answers!</p>
+    <p style="font-size:13px;color:var(--fg-dim);line-height:1.4;">Speed Bonus earned on quick answers!</p>
     <button class="dialog-btn-primary" style="width:100%;margin-top:8px;" onclick="closeResultsModal()">Back to League</button>
   </div>
 </div>
@@ -1048,9 +1082,9 @@ const STATE = {
   todayScore: parseInt(localStorage.getItem('br_today_score') || '0', 10),
   isDoneToday: localStorage.getItem('br_done_today') === 'true',
   soundOn: localStorage.getItem('br_sound') !== 'false',
-  activeTimeframe: 'day', // 'day' | 'week' | 'month'
+  activeTimeframe: 'day',
   leagueName: localStorage.getItem('br_league_name') || 'London Creative Elite',
-  leagueDuration: localStorage.getItem('br_league_duration') || '7 Days Sprint',
+  leagueDuration: localStorage.getItem('br_league_duration') || '3 Days Left',
 
   stats: JSON.parse(localStorage.getItem('br_stats') || JSON.stringify({
     space: { c: 21, t: 25 },
@@ -1073,7 +1107,7 @@ const WATERMARKS = {
   geo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>`,
   food: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 22h8M12 15v7M8 2h8l-1.5 9a4.5 4.5 0 0 1-9 0L4 2h4z"/></svg>`,
   animals: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="15" r="4"/><circle cx="6.5" cy="9.5" r="2.5"/><circle cx="17.5" cy="9.5" r="2.5"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/></svg>`,
-  random: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>`
+  random: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`
 };
 
 /* ───────────────────────── INITIALIZATION & RENDERING ───────────────────────── */
@@ -1092,6 +1126,7 @@ function init() {
   document.getElementById('btnViewAllCity').onclick = openCityModal;
   document.getElementById('btnOpenCreateLeague').onclick = openCreateLeague;
   document.getElementById('btnOpenJoinLeague').onclick = openJoinLeague;
+  document.getElementById('btnCopyInviteQuick').onclick = copyQuickInvite;
   document.getElementById('btnVersusAction').onclick = shareDuelLink;
 
   setInterval(updateLiveCountdown, 1000);
@@ -1196,6 +1231,12 @@ function renderFriendsLeague() {
       </div>
     `;
   }).join('');
+}
+
+function copyQuickInvite() {
+  const url = `https://brainrank.app/join?league=${encodeURIComponent(STATE.leagueName)}`;
+  navigator.clipboard.writeText(url);
+  alert(`Invite link for "${STATE.leagueName}" copied to clipboard!`);
 }
 
 /* ───────────────────────── CITY LEADERBOARD (DAY / WEEK / MONTH TABS) ───────────────────────── */
@@ -1407,7 +1448,6 @@ function renderQuestion() {
   document.getElementById('qKicker').textContent = q.kicker;
   document.getElementById('qPrompt').textContent = q.prompt;
 
-  // Audio Hook Button
   const audioBtn = document.getElementById('btnPlayAudio');
   if (q.type === 'audio') {
     audioBtn.style.display = 'flex';
@@ -1416,7 +1456,6 @@ function renderQuestion() {
     audioBtn.style.display = 'none';
   }
 
-  // Timer
   quizState.timerVal = 12;
   const timerRing = document.getElementById('quizTimer');
   timerRing.textContent = '12';
@@ -1428,11 +1467,10 @@ function renderQuestion() {
     if (quizState.timerVal <= 4) timerRing.className = 'quiz-timer-ring urgent';
     if (quizState.timerVal <= 0) {
       clearInterval(quizState.timerInterval);
-      handleAnswer(-1); // Time out
+      handleAnswer(-1);
     }
   }, 1000);
 
-  // Render Option Layouts
   const container = document.getElementById('qAnswersContainer');
   if (q.type === 'duel') {
     container.innerHTML = `
@@ -1482,7 +1520,6 @@ function handleAnswer(chosenIdx) {
   if (isCorrect) {
     AudioEngine.correct();
     quizState.correctCount++;
-    // Speed bonus: Base 250 PTS + up to 250 PTS for fast answers (max 500 PTS per Question)
     const speedBonus = Math.round((quizState.timerVal / 12) * 250);
     const qPts = 250 + speedBonus;
     quizState.score += qPts;
@@ -1513,7 +1550,6 @@ function finishQuiz() {
     renderCitySection();
   }
 
-  // Update Practice stats
   const cat = quizState.category;
   if (STATE.stats[cat]) {
     STATE.stats[cat].c += quizState.correctCount;
@@ -1522,7 +1558,6 @@ function finishQuiz() {
     renderPracticeStats();
   }
 
-  // Show Results Modal
   document.getElementById('resScoreVal').textContent = quizState.score.toLocaleString();
   const pct = Math.round((quizState.correctCount / quizState.questions.length) * 100);
   document.getElementById('resAccText').textContent = `${quizState.correctCount} / ${quizState.questions.length} Correct (${pct}%)`;
