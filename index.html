@@ -2234,7 +2234,7 @@ renderDailyHero=function(){
     $('heroDormantContent').insertAdjacentHTML('beforeend',`<div class="nextart">${WATERMARKS[n]}</div>`);$('heroDormantContent').style.position='static';}
   paintClock();
 };
-function paintClock(){const {left}=clock();document.documentElement.style.setProperty('--charge-p',Math.max(.08,1-left/86400));
+let _cp=0;function paintClock(){const {left}=clock();const _n=Date.now();if(_n-_cp>20000){_cp=_n;document.documentElement.style.setProperty('--charge-p',Math.max(.08,1-left/86400));}
   if($('ch'))[['ch',left/3600|0],['cm',(left%3600)/60|0],['cs',left%60]].forEach(([i,v])=>$(i).textContent=String(v).padStart(2,'0'));}
 let seen=clock().day;setInterval(()=>{paintClock();if(clock().day!==seen){seen=clock().day;renderDailyHero();}},1000);
 updateLiveCountdown=()=>{};
@@ -2748,12 +2748,15 @@ QUESTIONS.random=CATS.flatMap(c=>QUESTIONS[c].filter(q=>!q.media));
 /*ENDVIS*/</script>
 <style>
 /* lighter graphics: big blurs are the likely cause of iPhone reloads */
-.aurora i{filter:none!important;will-change:auto!important}
-*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* phone-safe glow: aurora blobs are soft radial gradients (same look as the old blur, no giant blurred layers); glass blur kept but lighter */
+.aurora i{filter:none!important;will-change:auto!important;animation:auroraDrift 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){animation-duration:32s;animation-delay:-9s}.aurora i:nth-child(3){animation-duration:38s;animation-delay:-17s}
+@keyframes auroraDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5vmax,3vmax,0)}}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none!important}}
 .hero.active,.hero.dormant{border:0!important}
 /* finished card outline: grows from the middle both ways, colours keep flowing */
 .hero.dormant>.ring{-webkit-mask-image:linear-gradient(90deg,transparent calc(46% - var(--p)*.54),#000 calc(52% - var(--p)*.54),#000 calc(48% + var(--p)*.54),transparent calc(54% + var(--p)*.54));mask-image:linear-gradient(90deg,transparent calc(46% - var(--p)*.54),#000 calc(52% - var(--p)*.54),#000 calc(48% + var(--p)*.54),transparent calc(54% + var(--p)*.54))}
-.hero.dormant>.ring::before{background:linear-gradient(90deg,var(--next-tc),#fff,var(--next-tc),color-mix(in srgb,var(--next-tc) 40%,#000),var(--next-tc)) 0 0/200% 100%!important;filter:none;animation:flow 4s linear infinite}
+.hero.dormant>.ring::before{background:linear-gradient(90deg,color-mix(in srgb,var(--next-tc) 45%,transparent),color-mix(in srgb,var(--next-tc) 80%,transparent),color-mix(in srgb,var(--next-tc) 45%,transparent),color-mix(in srgb,var(--next-tc) 25%,transparent),color-mix(in srgb,var(--next-tc) 45%,transparent)) 0 0/200% 100%!important;filter:none;animation:flow 4s linear infinite}
 @keyframes flow{to{background-position:-200% 0}}
 .topic-icon-squircle{box-shadow:none!important}
 .league-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px!important}
