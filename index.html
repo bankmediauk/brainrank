@@ -3110,12 +3110,13 @@ duel=seed=>{mine=theirs=null;const pool=(duelCat==='random'?QUESTIONS.random:QUE
 $('goDuel').onclick=()=>{const seed=Date.now();conn.send({type:'cat',cat:duelCat});conn.send({type:'start',seed});duel(seed);};
 });
 
-/* friends leagues, shared through Supabase */
+/* friends leagues & city rankings, shared through Supabase */
 const pid=LS.getItem('br_pid')||crypto.randomUUID?.()||`${Date.now()}-${Math.random()}`;LS.setItem('br_pid',pid);
 const sb=async(path,body)=>{const h={apikey:SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
   const r=await fetch(`${SB_URL}/rest/v1/${path}`,{method:body?'POST':'GET',headers:h,body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return body?null:r.json();};
 const mine9=()=>JSON.parse(LS.getItem('br_lg')||'null');
 const esc=t=>String(t).replace(/[&<>"']/g,ch=>`&#${ch.charCodeAt(0)};`);
+
 async function syncLeague(){const L=mine9();if(!L||!SB_URL)return;
   try{const points=Object.entries(scores()).filter(([d])=>+d>=L.since).reduce((n,[,v])=>n+v,0),a=me5();
     await sb('members?on_conflict=code,player',{code:L.code,player:pid,name:STATE.playerName,icon:a.i,colour:a.c,points});
@@ -3124,6 +3125,65 @@ async function syncLeague(){const L=mine9();if(!L||!SB_URL)return;
   }catch(e){$('leagueDurationDisplay').textContent='OFFLINE';}}
 const rf9=renderFriendsLeague;
 renderFriendsLeague=()=>{rf9();const L=mine9();if(L){$('leagueNameDisplay').textContent=`${L.name} · ${L.code}`;$('leagueDurationDisplay').textContent=Math.max(0,L.since+L.days-clock().day)+' DAYS LEFT';syncLeague();}};
+
+/* city rankings sync & render */
+let cityRows = [];
+async function syncCityScores(){
+  if(!SB_URL)return;
+  const d=clock().day, pts=+scores()[d];
+  if(!pts)return;
+  const a=me5();
+  try{
+    await sb('city_scores?on_conflict=player,day',{player:pid,day:d,city:STATE.city,name:STATE.playerName,icon:a.i,colour:a.c,score:pts});
+    renderCitySection();
+  }catch(e){console.error(e);}
+}
+
+const rc9=renderCitySection;
+renderCitySection=async()=>{
+  rc9();
+  if(!SB_URL)return;
+  const d=clock().day;
+  try{
+    cityRows=await sb(`city_scores?city=eq.${encodeURIComponent(STATE.city)}&day=eq.${d}&order=score.desc&limit=100`);
+    if(!cityRows||!cityRows.length)return;
+    const podium=cityRows.slice(0,3);
+    $('cityPodiumList').innerHTML=podium.map((r,i)=>`
+      <div class="stand-row ${r.player===pid?'me':''}">
+        <div class="pos p${i+1}">${String(i+1).padStart(2,'0')}</div>
+        <div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.colour)?r.colour:'#C6FF3D'}">${ICONS[r.icon]||esc(r.name[0])}</div>
+        <div class="row-name">${esc(r.name)}</div>
+        <div></div>
+        <div class="pts">${(+r.score).toLocaleString()}</div>
+      </div>
+    `).join('');
+    const myRank=cityRows.findIndex(r=>r.player===pid),myRow=$('myCityRankRow');
+    if(myRow){
+      if(myRank>=3){
+        const me=cityRows[myRank];
+        myRow.innerHTML=`<div class="pos">${String(myRank+1).padStart(2,'0')}</div><div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(me.colour)?me.colour:'#C6FF3D'}">${ICONS[me.icon]||esc(me.name[0])}</div><div class="row-name">${esc(me.name)} (You)</div><div></div><div class="pts">${(+me.score).toLocaleString()}</div>`;
+        myRow.style.display='flex';
+      } else {
+        myRow.style.display='none';
+      }
+    }
+  }catch(e){}
+};
+
+const rcm9=renderCityModalScroll;
+renderCityModalScroll=()=>{
+  if(!cityRows||!cityRows.length)return rcm9();
+  $('city100Scroll').innerHTML=cityRows.map((r,i)=>`
+    <div class="stand-row ${r.player===pid?'me':''}">
+      <div class="pos ${i<3?'p'+(i+1):''}">${String(i+1).padStart(2,'0')}</div>
+      <div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.colour)?r.colour:'#C6FF3D'}">${ICONS[r.icon]||esc(r.name[0])}</div>
+      <div class="row-name">${esc(r.name)}${r.player===pid?' (You)':''}</div>
+      <div></div>
+      <div class="pts">${(+r.score).toLocaleString()}</div>
+    </div>
+  `).join('');
+};
+
 const need=()=>{if(SB_URL&&SB_KEY)return false;alert('Leagues need your Supabase details adding first.');return true;};
 const join=(code,name,days)=>{LS.setItem('br_lg',JSON.stringify({code,name,days,since:clock().day}));renderFriendsLeague();};
 confirmCreateLeague=async()=>{if(need())return;const code=String(10000+Math.random()*90000|0),name=$('inputLeagueName').value.trim()||'Friends League',days=+$('selectDuration').value||7;
@@ -3135,8 +3195,8 @@ openJoinLeague=()=>{$('inputJoinCode').value='';$('joinLeagueOverlay').classList
 $('inputJoinCode').placeholder='5 digit code';$('inputJoinCode').inputMode='numeric';
 $('btnOpenJoinLeague').onclick=openJoinLeague;$('btnCopyInviteQuick').onclick=inviteL;copyQuickInvite=inviteL;
 confirmJoinLeague=()=>{const c=$('inputJoinCode').value.trim();if(c)joinCode9(c);};
-const fq9=finishQuiz;finishQuiz=()=>{fq9();if(quizState.isDaily)syncLeague();};
-addEventListener('load',()=>{renderFriendsLeague();renderPracticeStats();renderDailyHero();const c=new URLSearchParams(location.search).get('league');if(c&&SB_URL&&LS.getItem('br_name'))joinCode9(c);});
+const fq9=finishQuiz;finishQuiz=()=>{fq9();if(quizState.isDaily){syncLeague();syncCityScores();}};
+addEventListener('load',()=>{renderFriendsLeague();renderCitySection();syncCityScores();renderPracticeStats();renderDailyHero();const c=new URLSearchParams(location.search).get('league');if(c&&SB_URL&&LS.getItem('br_name'))joinCode9(c);});
 </script>
 </body>
 </html>
