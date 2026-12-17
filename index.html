@@ -3110,7 +3110,7 @@ duel=seed=>{mine=theirs=null;const pool=(duelCat==='random'?QUESTIONS.random:QUE
 $('goDuel').onclick=()=>{const seed=Date.now();conn.send({type:'cat',cat:duelCat});conn.send({type:'start',seed});duel(seed);};
 });
 
-/* friends leagues & city rankings, shared through Supabase */
+/* friends leagues, shared through Supabase */
 const pid=LS.getItem('br_pid')||crypto.randomUUID?.()||`${Date.now()}-${Math.random()}`;LS.setItem('br_pid',pid);
 const sb=async(path,body)=>{const h={apikey:SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
   const r=await fetch(`${SB_URL}/rest/v1/${path}`,{method:body?'POST':'GET',headers:h,body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return body?null:r.json();};
@@ -3123,67 +3123,60 @@ async function syncLeague(){const L=mine9();if(!L||!SB_URL)return;
     const rows=await sb(`members?code=eq.${L.code}&order=points.desc&limit=50`);
     $('friendsList').innerHTML=rows.map((r,i)=>`<div class="stand-row ${r.player===pid?'me':''}"><div class="pos">${i+1}</div><div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.colour)?r.colour:'#C6FF3D'}">${ICONS[r.icon]||esc(r.name[0])}</div><div class="row-name">${esc(r.name)}</div><div></div><div class="pts">${+r.points}</div></div>`).join('');
   }catch(e){$('leagueDurationDisplay').textContent='OFFLINE';}}
-const rf9=renderFriendsLeague;
-renderFriendsLeague=()=>{rf9();const L=mine9();if(L){$('leagueNameDisplay').textContent=`${L.name} · ${L.code}`;$('leagueDurationDisplay').textContent=Math.max(0,L.since+L.days-clock().day)+' DAYS LEFT';syncLeague();}};
 
-/* city rankings sync & render */
-let cityRows = [];
+/* city rankings sync & podium */
+let cityRows=[];
 async function syncCityScores(){
   if(!SB_URL)return;
-  const d=clock().day, pts=+scores()[d];
+  const d=clock().day,pts=scores()[d]||STATE.todayScore||0,a=me5();
   if(!pts)return;
-  const a=me5();
   try{
     await sb('city_scores?on_conflict=player,day',{player:pid,day:d,city:STATE.city,name:STATE.playerName,icon:a.i,colour:a.c,score:pts});
-    renderCitySection();
-  }catch(e){console.error(e);}
+  }catch(e){console.warn('City score submit error',e);}
 }
 
-const rc9=renderCitySection;
-renderCitySection=async()=>{
-  rc9();
+async function renderCitySection(){
   if(!SB_URL)return;
   const d=clock().day;
   try{
-    cityRows=await sb(`city_scores?city=eq.${encodeURIComponent(STATE.city)}&day=eq.${d}&order=score.desc&limit=100`);
-    if(!cityRows||!cityRows.length)return;
-    const podium=cityRows.slice(0,3);
-    $('cityPodiumList').innerHTML=podium.map((r,i)=>`
+    cityRows=await sb(`city_scores?city=eq.${encodeURIComponent(STATE.city)}&day=eq.${d}&order=score.desc&limit=100`)||[];
+    const top3=cityRows.slice(0,3);
+    $('cityPodiumList').innerHTML=top3.length?top3.map((r,i)=>`
       <div class="stand-row ${r.player===pid?'me':''}">
-        <div class="pos p${i+1}">${String(i+1).padStart(2,'0')}</div>
-        <div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.colour)?r.colour:'#C6FF3D'}">${ICONS[r.icon]||esc(r.name[0])}</div>
+        <div class="pos p${i+1}">0${i+1}</div>
+        <div class="row-av" style="background:${r.colour}">${ICONS[r.icon]||esc(r.name[0])}</div>
         <div class="row-name">${esc(r.name)}</div>
-        <div></div>
-        <div class="pts">${(+r.score).toLocaleString()}</div>
-      </div>
-    `).join('');
-    const myRank=cityRows.findIndex(r=>r.player===pid),myRow=$('myCityRankRow');
-    if(myRow){
-      if(myRank>=3){
-        const me=cityRows[myRank];
-        myRow.innerHTML=`<div class="pos">${String(myRank+1).padStart(2,'0')}</div><div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(me.colour)?me.colour:'#C6FF3D'}">${ICONS[me.icon]||esc(me.name[0])}</div><div class="row-name">${esc(me.name)} (You)</div><div></div><div class="pts">${(+me.score).toLocaleString()}</div>`;
-        myRow.style.display='flex';
-      } else {
-        myRow.style.display='none';
+        <div class="pts">${(+r.score).toLocaleString()}<small style="font-size:10px;margin-left:2px;color:var(--fg-dim);">PTS</small></div>
+      </div>`).join(''):`<div class="stand-row me"><div class="pos">·</div><div class="row-av">${STATE.playerName[0]}</div><div class="row-name">${esc(STATE.playerName)} (You)</div><div class="pts">${STATE.todayScore||0}</div></div><small style="color:var(--fg-dim);padding:8px 0;display:block;">No other scores today in ${esc(STATE.city)}</small>`;
+    
+    const myIdx=cityRows.findIndex(r=>r.player===pid);
+    const myEl=$('myCityRankRow');
+    if(myEl){
+      if(myIdx>=3){
+        const me=cityRows[myIdx];
+        myEl.innerHTML=`<div class="pos">${myIdx+1}</div><div class="row-av" style="background:${me.colour}">${ICONS[me.icon]||esc(me.name[0])}</div><div class="row-name">${esc(me.name)} (You)</div><div class="pts">${(+me.score).toLocaleString()}<small style="font-size:10px;margin-left:2px;color:var(--fg-dim);">PTS</small></div>`;
+        myEl.style.display='flex';
+      }else{
+        myEl.style.display='none';
       }
     }
-  }catch(e){}
-};
+  }catch(e){console.warn('City load error',e);}
+}
 
-const rcm9=renderCityModalScroll;
-renderCityModalScroll=()=>{
-  if(!cityRows||!cityRows.length)return rcm9();
-  $('city100Scroll').innerHTML=cityRows.map((r,i)=>`
-    <div class="stand-row ${r.player===pid?'me':''}">
-      <div class="pos ${i<3?'p'+(i+1):''}">${String(i+1).padStart(2,'0')}</div>
-      <div class="row-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.colour)?r.colour:'#C6FF3D'}">${ICONS[r.icon]||esc(r.name[0])}</div>
-      <div class="row-name">${esc(r.name)}${r.player===pid?' (You)':''}</div>
-      <div></div>
-      <div class="pts">${(+r.score).toLocaleString()}</div>
-    </div>
-  `).join('');
-};
+function renderCityModalScroll(){
+  const scroll=$('city100Scroll');
+  if(!scroll)return;
+  scroll.innerHTML=cityRows.length?cityRows.map((p,i)=>`
+    <div class="stand-row ${p.player===pid?'me':''}">
+      <div class="pos ${i===0?'p1':i===1?'p2':i===2?'p3':''}">${String(i+1).padStart(2,'0')}</div>
+      <div class="row-av" style="background:${p.colour}">${ICONS[p.icon]||esc(p.name[0])}</div>
+      <div class="row-name">${esc(p.name)} ${p.player===pid?'(You)':''}</div>
+      <div class="pts">${(+p.score).toLocaleString()}<small style="font-size:10px;margin-left:2px;color:var(--fg-dim);">PTS</small></div>
+    </div>`).join(''):'<div style="padding:24px;text-align:center;color:var(--fg-dim);">No scores recorded yet today</div>';
+}
 
+const rf9=renderFriendsLeague;
+renderFriendsLeague=()=>{rf9();const L=mine9();if(L){$('leagueNameDisplay').textContent=`${L.name} · ${L.code}`;$('leagueDurationDisplay').textContent=Math.max(0,L.since+L.days-clock().day)+' DAYS LEFT';syncLeague();}};
 const need=()=>{if(SB_URL&&SB_KEY)return false;alert('Leagues need your Supabase details adding first.');return true;};
 const join=(code,name,days)=>{LS.setItem('br_lg',JSON.stringify({code,name,days,since:clock().day}));renderFriendsLeague();};
 confirmCreateLeague=async()=>{if(need())return;const code=String(10000+Math.random()*90000|0),name=$('inputLeagueName').value.trim()||'Friends League',days=+$('selectDuration').value||7;
@@ -3195,8 +3188,20 @@ openJoinLeague=()=>{$('inputJoinCode').value='';$('joinLeagueOverlay').classList
 $('inputJoinCode').placeholder='5 digit code';$('inputJoinCode').inputMode='numeric';
 $('btnOpenJoinLeague').onclick=openJoinLeague;$('btnCopyInviteQuick').onclick=inviteL;copyQuickInvite=inviteL;
 confirmJoinLeague=()=>{const c=$('inputJoinCode').value.trim();if(c)joinCode9(c);};
-const fq9=finishQuiz;finishQuiz=()=>{fq9();if(quizState.isDaily){syncLeague();syncCityScores();}};
-addEventListener('load',()=>{renderFriendsLeague();renderCitySection();syncCityScores();renderPracticeStats();renderDailyHero();const c=new URLSearchParams(location.search).get('league');if(c&&SB_URL&&LS.getItem('br_name'))joinCode9(c);});
+
+const fq9=finishQuiz;
+finishQuiz=()=>{fq9();if(quizState.isDaily){syncLeague();syncCityScores().then(renderCitySection);}};
+
+addEventListener('load',()=>{
+  renderFriendsLeague();
+  renderPracticeStats();
+  renderDailyHero();
+  renderCitySection();
+  syncCityScores();
+  const c=new URLSearchParams(location.search).get('league');
+  if(c&&SB_URL&&LS.getItem('br_name'))joinCode9(c);
+});
 </script>
 </body>
 </html>
+
