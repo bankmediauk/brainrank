@@ -7383,37 +7383,37 @@ QUESTIONS.random=all;FULLQ.random=[...all];
   reorderHome();
   setTimeout(reorderHome, 100);
 
-  // Remove League Code copy button
-  document.getElementById('lgCode')?.remove();
+    // Master UI polish: unsticky header, hide league code, style collapsible challenges
+  const masterStyle = document.createElement('style');
+  masterStyle.textContent = `
+    .topbar { position: relative !important; top: auto !important; }
+    #lgCode { display: none !important; }
+    #dcCard .tbk { cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: space-between; }
+    #dcCard .tbk::after { content: ''; display: inline-block; width: 7px; height: 7px; border-right: 2px solid rgba(255,255,255,0.6); border-bottom: 2px solid rgba(255,255,255,0.6); transform: rotate(45deg); transition: transform 0.2s ease; margin-right: 4px; }
+    #dcCard.collapsed .tbk::after { transform: rotate(-45deg); }
+    #dcCard.collapsed .dcr { display: none !important; }
+    #xpBreakdownModal.open { opacity: 1 !important; pointer-events: auto !important; display: flex !important; z-index: 100 !important; }
+  `;
+  document.body.appendChild(masterStyle);
 
   // Collapsible Daily Challenges (collapsed by default)
   const dcCard = document.getElementById('dcCard');
   if (dcCard) {
-    const head = dcCard.querySelector('.sec-head');
-    const body = dcCard.querySelector('.league-card') || dcCard.querySelector('.dc-body') || dcCard.children[1];
-    if (head && body) {
-      body.style.display = 'none';
-      head.classList.add('dc-collapsed');
-      const title = head.querySelector('.sec-title');
-      if (title && !title.querySelector('.dc-collapse-icon')) {
-        title.insertAdjacentHTML('beforeend', '<svg class="dc-collapse-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>');
+    dcCard.classList.add('collapsed');
+    dcCard.addEventListener('click', (e) => {
+      if (e.target.closest('.tbk')) {
+        dcCard.classList.toggle('collapsed');
       }
-      head.onclick = () => {
-        const isClosed = body.style.display === 'none';
-        body.style.display = isClosed ? 'block' : 'none';
-        head.classList.toggle('dc-collapsed', !isClosed);
-      };
-    }
-  }
-
-  // Profile XP Breakdown modal
-  const profileCard = document.getElementById('profileStrip');
-  if (profileCard) {
-    profileCard.addEventListener('click', (e) => {
-      if (e.target.closest('#btnEditProfileTrigger')) return;
-      showXpBreakdown();
     });
   }
+
+  // Profile XP Breakdown modal (opens when tapping XP bar or level)
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#xpBar') || e.target.closest('#lvChip')) {
+      e.stopPropagation();
+      showXpBreakdown();
+    }
+  });
 
   function showXpBreakdown() {
     let m = document.getElementById('xpBreakdownModal');
@@ -7431,11 +7431,11 @@ QUESTIONS.random=all;FULLQ.random=[...all];
             <div class="xp-breakdown-row"><span>1v1 Duel Win</span><span class="xp-val">+20 XP</span></div>
             <div class="xp-breakdown-row"><span>7-Day Streak Bonus</span><span class="xp-val">+50 XP</span></div>
           </div>
-          <button class="btn-action-create" style="width:100%" onclick="document.getElementById('xpBreakdownModal').style.display='none'">Close</button>
+          <button class="btn-action-create" style="width:100%" onclick="document.getElementById('xpBreakdownModal').classList.remove('open')">Close</button>
         </div>`;
       document.body.appendChild(m);
     }
-    m.style.display = 'flex';
+    m.classList.add('open');
   }
 
   // Speed Scoring Curve (~1s = 13 pts, ~2s = 12-11 pts, avg pace = 10 pts)
