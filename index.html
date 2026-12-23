@@ -3823,13 +3823,6 @@ Basketball:court('<rect x="5" y="5" width="90" height="54"/><line x1="50" y1="5"
 Snooker:court('<rect x="5" y="9" width="90" height="46" rx="2"/><line x1="26" y1="9" x2="26" y2="55"/><path d="M26 22A10 10 0 0 0 26 42"/>'+[[5,9],[50,9],[95,9],[5,55],[50,55],[95,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#000"/>`).join(''),'#1f6b3a')};
 ['Football|Rugby|Hockey|Handball|1','Tennis|Badminton|Squash|Volleyball|1','Basketball|Netball|Handball|Volleyball|1','Snooker|Pool|Billiards|Air hockey|2'].forEach(s=>{const a=s.split('|'),l=+a.pop();VQ('sport','NAME THE SPORT','Which sport is played here?',S[a[0]],a,l);});}
 
-/* tech: binary + light mixing */
-{const bits=s=>{const w=26,g=6,W=s.length*(w+g)-g;return SV(`0 0 ${W} 36`,[...s].map((b,i)=>b==='1'?`<rect x="${i*(w+g)}" y="4" width="${w}" height="28" rx="6" fill="#fff" stroke="none"/><rect x="${i*(w+g)+3}" y="7" width="${w-6}" height="22" rx="4" fill="var(--q)" stroke="none" style="fill:var(--q)"/>`:`<rect x="${i*(w+g)+1}" y="5" width="${w-2}" height="26" rx="6" fill="#101018" stroke="#ffffff40" stroke-width="1.5"/>`).join(''),s.length>4?290:170)};
-[['1011',11,1],['0110',6,1],['1101',13,1],['0101',5,1],['01100100',100,2],['10000001',129,2],['00110011',51,2]].forEach(([b,v,l])=>{const o=[v,v+2,v-1,v+8].map(String);,o,l);});
-const mix=(a,b,c)=>{const cs=[['#ff0000',38,40],['#00ff00',62,40],['#0000ff',50,62]],k=c?cs:cs.filter(x=>x[0]===a||x[0]===b);return SV('0 0 100 100',`<g style="mix-blend-mode:screen;isolation:isolate">`+k.map(([f,x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${f}" stroke="none" style="mix-blend-mode:screen"/>`).join('')+`</g>`,190)};
-const M=(x,y)=>SV('0 0 100 100','',0);
-[['#ff0000','#00ff00',0,'Yellow|Brown|Orange|White',1],['#00ff00','#0000ff',0,'Cyan|Purple|Teal|White',1],['#ff0000','#0000ff',0,'Magenta|Green|Orange|Brown',2],[0,0,1,'White|Black|Grey|Brown',2]].forEach(([a,b,c,o,l])=>VQ('tech','MIX THE LIGHT',c?'All three overlap. What colour of light is made?':'Two beams of light overlap. What colour do they make?',mix(a,b,c),o.split('|'),l));}
-
 /* music: keyboard + staff */
 {const kb=(hi,black)=>{let w='',b='';for(let i=0;i<7;i++)w+=`<rect x="${i*20+.5}" y="1" width="19" height="58" rx="2" fill="${!black&&i===hi?'var(--q)':'#f3f3f7'}" ${!black&&i===hi?`style="fill:var(--q)"`:''} stroke="#14141d" stroke-width="1"/>`;
  [14,34,74,94,114].forEach((x,j)=>{b+=`<rect x="${x}" y="1" width="12" height="35" rx="2" fill="${black&&j===hi?'var(--q)':'#15151f'}" ${black&&j===hi?`style="fill:var(--q)"`:''} stroke="#000" stroke-width="1"/>`});return SV('0 0 140 60',w+b,290)};
